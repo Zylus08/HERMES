@@ -15,11 +15,18 @@ from .engine import Engine
 from .fixtures_m4 import fixture_case, seed_m4_profile
 from .generic_operator import BrowserLimits
 from .ingestion import read_urls
+from .live import LiveEngine
+from .live_contract import LiveBlocked, Scope, WRITES
+from .live_ledger import LiveLedger
+from . import operations
 from .mock_portal import ORIGIN, seed_profile
 from .models import CandidateProfile, Mode, Role, ScreeningAnswer, StandingGrant, State, Weights
 from .pilot import readiness
 from .provider import ProviderConfig
-from .security import MOCK_HOST
+from .provider_setup import config_for
+from .privacy import redact
+from .resolver import resolve
+from .security import MOCK_HOST, RemoteUnavailable, UnsafeURL
 from .store import Conflict, Store
 
 
@@ -37,21 +44,38 @@ def parser() -> argparse.ArgumentParser:
     add.add_argument("urls", nargs="*")
     add.add_argument("--file", type=Path, action="append", default=[])
     add.add_argument("--clipboard", action="store_true")
-    add.add_argument("--mode", type=Mode, choices=list(Mode), default=Mode.SUPERVISED)
+    add.add_argument("--mode", type=Mode, choices=list(Mode))
     add.add_argument("--batch", type=UUID)
+    add.add_argument("--scope", type=Scope, choices=list(Scope))
+    add.add_argument("--resolve", action="store_true", help="Resolve public redirect and landing links using credentialless GETs")
     for name in ("run", "prepare", "submit"):
         run = sub.add_parser(name, help={"run": "Process the queue", "prepare": "Prepare an application without requesting submission",
                                          "submit": "Execute one already-authorized application"}[name])
-        run.add_argument("id", nargs="?" if name == "run" else None, type=UUID)
+        run.add_argument("id", nargs="?", type=UUID)
+        run.add_argument("--batch", type=UUID)
+        run.add_argument("--live", action="store_true")
         run.add_argument("--weights", type=Path)
         run.add_argument("--provider", type=Path)
+        run.add_argument("--configured-provider", action="store_true")
         run.add_argument("--semantic", action="store_true")
         run.add_argument("--limits", type=Path)
         run.add_argument("--interactive", action="store_true")
         run.add_argument("--review-seconds", type=int, choices=range(0, 121), default=0, metavar="0..120")
     sub.add_parser("list", help="List applications")
     for action in ("show", "review", "inspect", "intervention", "approve", "resume", "cancel", "reconcile", "revoke", "show-stage", "revoke-session", "usage"):
-        sub.add_parser(action).add_argument("id", type=UUID)
+        workflow = sub.add_parser(action)
+        workflow.add_argument("id", nargs="?" if action in {"review", "approve"} else None, type=UUID)
+        if action in {"show", "review", "approve", "reconcile", "revoke"}:
+            workflow.add_argument("--live", action="store_true")
+        if action in {"review", "approve"}:
+            workflow.add_argument("--batch", type=UUID)
+        if action == "approve":
+            workflow.add_argument("--manifest", action="append", default=[])
+            workflow.add_argument("--confirm-live", choices=("ALLOW-LIVE-TRANSFER-AND-SUBMIT",))
+            workflow.add_argument("--max-count", type=int)
+            workflow.add_argument("--minimum-score", type=float)
+            workflow.add_argument("--minutes", type=int, default=30)
+            workflow.add_argument("--category", action="append", default=[])
     correction = sub.add_parser("record-answer", help="Review and record a job-scoped correction for an unresolved fixture question")
     correction.add_argument("id", type=UUID)
     correction.add_argument("path", type=Path)
@@ -77,12 +101,15 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("profile-schema", help="Display the JSON schema for candidate profile imports")
     demo = sub.add_parser("demo", help="Execute three synthetic supervised ATS applications")
     demo.add_argument("--approve-mock", action="store_true", help="Authorize only the demo fixture submissions")
+    operations.parser(sub)
     return top
 
 
 def dispatch(args: argparse.Namespace, store: Store) -> object:
     channel = None if args.channel == "chromium" else args.channel
     command = args.command
+    if command in operations.NAMES:
+        return operations.dispatch(args, store)
     if command == "enqueue":
         sources = [url for entry in args.urls for url in entry.splitlines() if url.strip()]
         for file in args.file:
@@ -92,10 +119,40 @@ def dispatch(args: argparse.Namespace, store: Store) -> object:
                                         "[Console]::OutputEncoding = [Text.Encoding]::UTF8; Get-Clipboard -Raw"],
                                        check=True, capture_output=True, encoding="utf-8", timeout=10).stdout
             sources.extend(clipboard.splitlines())
-        return store.queue([url for url in sources if url.strip()], args.mode, args.batch)
+        urls = [url for url in sources if url.strip()]
+        if args.scope in WRITES | {Scope.LIVE_PREPARE}:
+            if args.resolve:
+                raise ValueError("Resolve first and enroll exact tenant URLs before selecting a write-capable scope")
+            return LiveLedger(store).enqueue(urls, args.scope, args.batch)
+        if args.scope == Scope.MOCK and any(urlsplit(url).hostname != MOCK_HOST for url in urls):
+            raise ValueError("Mock scope accepts only the synthetic fixture host")
+        if args.scope == Scope.LIVE_READ_ONLY and any(urlsplit(url).hostname == MOCK_HOST for url in urls):
+            raise ValueError("Read-only live scope accepts only public posting links")
+        stored = store.private_setting("owner-preferences") or {}
+        mode = args.mode or Mode(stored.get("mode", Mode.SUPERVISED))
+        if not args.resolve:
+            return store.queue(urls, mode, args.batch)
+        found, rejected = [], []
+        for item in urls:
+            try:
+                resolved = resolve(item)
+                if resolved.official_url:
+                    found.append(resolved.official_url)
+                else:
+                    rejected.append({"result": "unresolved", "state": resolved.state, "reason": resolved.reason})
+            except (UnsafeURL, RemoteUnavailable) as error:
+                rejected.append({"result": "blocked", "reason": str(error)})
+        return [*(store.queue(found, mode, args.batch) if found else []), *rejected]
     if command in {"run", "prepare", "submit"}:
+        if args.live or args.batch:
+            if command == "run" or args.interactive or args.weights or args.provider or args.configured_provider:
+                raise ValueError("Use prepare or execute for the static live path; browser and provider options apply to mock execution")
+            app, batch = operations.single_or_batch(args)
+            return LiveEngine(LiveLedger(store)).run(app=app, batch=batch, submit=command == "submit")
+        if command != "run" and not args.id:
+            raise ValueError("Choose an application ID or live batch")
         weights = Weights.model_validate_json(read_bounded(args.weights)) if args.weights else None
-        provider = ProviderConfig.model_validate_json(read_bounded(args.provider)) if args.provider else None
+        provider = ProviderConfig.model_validate_json(read_bounded(args.provider)) if args.provider else config_for(store) if args.configured_provider else None
         limits = BrowserLimits.model_validate_json(read_bounded(args.limits)) if args.limits else None
         app = str(args.id) if args.id else None
         row = store.get(app) if app else None
@@ -131,7 +188,7 @@ def dispatch(args: argparse.Namespace, store: Store) -> object:
         platforms = ("greenhouse", "lever", "ashby")
         return store.queue([f"{ORIGIN}/{platforms[index % 3]}/m4-{index:02d}-{args.run_id}" for index in (0, 7, 11, 20, 27, 31, 35)], Mode.SUPERVISED)
     if command == "list":
-        return store.applications()
+        return [*store.applications(), *LiveLedger(store).list()]
     if command == "stop" or command == "start":
         store.stop(command == "stop")
         return {"emergency_stop": command == "stop"}
@@ -154,13 +211,37 @@ def dispatch(args: argparse.Namespace, store: Store) -> object:
         seed_profile(store)
         items = store.queue([f"{ORIGIN}/greenhouse/standard", f"{ORIGIN}/lever/multi-step", f"{ORIGIN}/ashby/dynamic"], Mode.SUPERVISED)
         for item in items:
-            app = item["id"]
-            Engine(store, channel).run(app)
-            if args.approve_mock and store.get(app)["state"] == State.APPROVAL_REQUIRED:
-                store.approve(app)
-                Engine(store, channel).run(app)
+            demo_id = item["id"]
+            Engine(store, channel).run(demo_id)
+            if args.approve_mock and store.get(demo_id)["state"] == State.APPROVAL_REQUIRED:
+                store.approve(demo_id)
+                Engine(store, channel).run(demo_id)
         return [store.get(item["id"]) for item in items]
+    if command in {"review", "approve"} and (args.live or args.batch):
+        if command == "approve":
+            return operations.approve_live(store, args)
+        ledger = LiveLedger(store)
+        app, batch = operations.single_or_batch(args)
+        return [{"application": row, "prepared": ledger.review(row["id"]).model_dump(mode="json") if row["manifest"] else None}
+                for row in ledger.list(batch, app)]
+    if command in {"show", "reconcile", "revoke"} and args.live:
+        ledger = LiveLedger(store)
+        identity = str(args.id)
+        if command == "revoke":
+            ledger.revoke_grant(identity)
+            return {"revoked_live_grant": identity}
+        if command == "reconcile":
+            with store.worker():
+                ledger.recover()
+        return ledger.report(identity)
+    if args.id is None:
+        raise ValueError("Choose an application ID or --batch")
     app = str(args.id)
+    if command in {"resume", "cancel"}:
+        ledger = LiveLedger(store)
+        if ledger.list(app=app):
+            ledger.operator_state(app, cancel=command == "cancel")
+            return ledger.report(app)
     match command:
         case "show":
             return store.get(app)
@@ -212,8 +293,11 @@ def main() -> None:
     except (OSError, subprocess.SubprocessError):
         print("Local input or runtime prerequisite is unavailable", file=sys.stderr)
         raise SystemExit(2) from None
-    except (Conflict, ValueError) as exc:
-        print(str(exc), file=sys.stderr)
+    except (EOFError, KeyboardInterrupt):
+        print("Operator input ended before completion", file=sys.stderr)
+        raise SystemExit(2) from None
+    except (Conflict, ValueError, LiveBlocked, RemoteUnavailable) as exc:
+        print(redact(str(exc)), file=sys.stderr)
         raise SystemExit(2) from None
 
 

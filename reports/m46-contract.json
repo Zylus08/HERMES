@@ -1,0 +1,9 @@
+{
+  "mode": "implement",
+  "objective": "Add an explicit permission-scoped operational bridge, read-only URL resolution, candidate onboarding and provider diagnostics without activating an unauthorized live write.",
+  "acceptance_criteria": ["Reproduce the M4 baseline", "Authorize HTTPS static-form transport through separate tenant capability and owner consent", "Verify onboarding and fail-closed transport on synthetic contract tests", "Record actual provider and live-tenant verification independently", "Leave a clean local repository with implementation and evidence commits"],
+  "allowed_write_scope": ["hermes", "tests", "docs", "reports", "README.md"],
+  "risk": "high",
+  "decision": {"planning": "deep", "context_depth": "dependency", "verification_depth": "full", "delegation": "none", "reason_codes": ["external-actions", "privacy", "persistent-state", "workflow-compatibility"]},
+  "implementation_decision": "Implement a credentialless, explicitly described tenant static-form contract. Assemble the manifest locally and admit one exact HTTPS POST only after current platform permission and owner authorization. Leave hosted ATS forms with scripts, challenges, sessions or undocumented writes in manual handoff."
+}

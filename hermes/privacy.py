@@ -1,0 +1,87 @@
+"""Classified operator diagnostics and retention controls for live records."""
+
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+
+from .live_ledger import LiveLedger
+from .models import State, utcnow
+from .security import seal, unseal
+from .store import Store
+
+
+PATTERNS = {
+    "authorization": re.compile(r"\b(Bearer|Basic)\s+[A-Za-z0-9_.+/=-]{8,}", re.I),
+    "api-key": re.compile(r"\b(?:sk-(?:proj-)?[A-Za-z0-9_-]{12,}|AKIA[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9]{12,}|AIza[A-Za-z0-9_-]{20,})\b"),
+    "secret-parameter": re.compile(r"\b(?:password|passwd|secret|token|api[_-]?key|signature|cookie|session[_-]?id)\s*[:=]\s*(?:\"[^\"\r\n]*\"|'[^'\r\n]*'|[^\s,;&]+)", re.I),
+    "jwt": re.compile(r"\beyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\b"),
+    "url-credentials": re.compile(r"https?://[^/\s]+@", re.I),
+    "email": re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", re.I),
+}
+
+
+def redact(message: str) -> str:
+    for category, pattern in PATTERNS.items():
+        message = pattern.sub(f"[redacted {category}]", message)
+    return message
+
+
+def inspect_log(path: Path) -> dict[str, int]:
+    with path.open("rb") as source:
+        payload = source.read(2 * 1024 * 1024 + 1)
+    if len(payload) > 2 * 1024 * 1024:
+        raise ValueError("Choose a diagnostic file no larger than 2 MiB")
+    text = payload.decode("utf-8-sig", errors="replace")
+    return {name: len(pattern.findall(text)) for name, pattern in PATTERNS.items()}
+
+
+def retention(store: Store, days: int | None = None) -> dict[str, int]:
+    if days is not None and not 1 <= days <= 365:
+        raise ValueError("Live evidence retention must be 1–365 days")
+    LiveLedger(store)
+    with store.connect(write=True) as db:
+        if days is not None:
+            db.execute("INSERT OR REPLACE INTO settings VALUES('live-retention-days',?)", (str(days),))
+        saved = db.execute("SELECT value FROM settings WHERE id='live-retention-days'").fetchone()
+    return {"live_receipt_days": int(saved[0]) if saved else 30}
+
+
+def _checkpoint(store: Store) -> bool:
+    with store.connect() as db:
+        return db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0] == 0
+
+
+def prune(store: Store) -> dict:
+    LiveLedger(store)
+    now = utcnow()
+    with store.worker():
+        with store.connect(write=True) as db:
+            db.execute("PRAGMA secure_delete=ON")
+            expired = db.execute("SELECT app,evidence IS NOT NULL AS receipt FROM live_attempts WHERE evidence_expires<=?", (now.isoformat(),)).fetchall()
+            for row in expired:
+                db.execute("UPDATE live_attempts SET evidence=NULL,evidence_expires=NULL WHERE app=?", (row["app"],))
+                db.execute("UPDATE live_applications SET prepared=NULL,manifest=NULL WHERE id=?", (row["app"],))
+            sessions = db.execute("SELECT id,value FROM settings WHERE id LIKE 'm4-session:%'").fetchall()
+            stale = [row["id"] for row in sessions if datetime.fromisoformat(json.loads(unseal(row["value"]))["expires"]) <= now]
+            db.executemany("DELETE FROM settings WHERE id=?", ((item,) for item in stale))
+        return {"expired_live_evidence": sum(row["receipt"] for row in expired), "expired_live_manifests": len(expired),
+                "expired_sessions": len(stale), "wal_checkpoint_completed": _checkpoint(store)}
+
+
+def delete_owner_data(store: Store) -> dict:
+    LiveLedger(store)
+    with store.worker():
+        with store.connect(write=True) as db:
+            db.execute("PRAGMA secure_delete=ON")
+            db.execute("DELETE FROM profiles WHERE synthetic=0")
+            db.execute("DELETE FROM assets WHERE synthetic=0")
+            db.execute("DELETE FROM staging")
+            db.execute("DELETE FROM settings WHERE id IN ('owner-preferences','owner-provider-configuration') OR id LIKE 'm4-session:%'")
+            db.execute("UPDATE live_owner_grants SET revoked=1,scopes=?", (seal(b"{}"),))
+            db.execute("UPDATE live_attempts SET evidence=NULL")
+            db.execute("UPDATE live_applications SET prepared=NULL,manifest=NULL")
+            db.execute("UPDATE live_applications SET state=?,reason=? WHERE state=?", (State.SUBMISSION_AMBIGUOUS,
+                       "owner-data-deleted-after-admission-never-retry", State.SUBMISSION_IN_PROGRESS))
+        return {"owner_private_data_deleted": True, "duplicate_tombstones_kept": True,
+                "wal_checkpoint_completed": _checkpoint(store)}

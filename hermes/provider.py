@@ -63,6 +63,8 @@ class ProviderConfig(Model):
             raise ValueError("Remote field-label disclosure requires allow_remote_labels")
         if loopback and self.provider != "ollama":
             raise ValueError("Use the Ollama provider for loopback endpoints")
+        if self.api_key_env == "OPENAI_API_KEY" and url.hostname != "api.openai.com":
+            raise ValueError("The standard OpenAI credential is restricted to the official OpenAI origin")
         return self
 
 
@@ -73,6 +75,7 @@ class Usage:
     output_tokens: int = 0
     failures: int = 0
     estimated_cost: float | None = None
+    last_error: str | None = None
 
 
 class ClassifierProvider(Protocol):
@@ -133,6 +136,7 @@ class OpenAICompatibleProvider:
         key = self._key.get_secret_value()
         if config.api_key_env and not key:
             self.usage.failures += 1
+            self.usage.last_error = "credential-environment-variable-missing"
             return None
         headers = {"Content-Type": "application/json"}
         if key:
@@ -160,15 +164,20 @@ class OpenAICompatibleProvider:
                 if config.input_cost_per_million is not None and config.output_cost_per_million is not None:
                     self.usage.estimated_cost = (self.usage.input_tokens * config.input_cost_per_million
                                                  + self.usage.output_tokens * config.output_cost_per_million) / 1_000_000
-                return Proposal.model_validate_json(data["choices"][0]["message"]["content"])
+                proposal = Proposal.model_validate_json(data["choices"][0]["message"]["content"])
+                self.usage.last_error = None
+                return proposal
             except HTTPError as exc:
                 self.usage.failures += 1
+                self.usage.last_error = f"provider-http-{exc.code}"
                 if exc.code not in {408, 429, 500, 502, 503, 504}:
                     break
             except (TimeoutError, URLError, OSError):
                 self.usage.failures += 1
+                self.usage.last_error = "provider-network-or-timeout"
             except (ValidationError, ValueError, KeyError, IndexError, TypeError, AttributeError):
                 self.usage.failures += 1
+                self.usage.last_error = "provider-invalid-structured-response"
                 break
             if attempt < config.retries:
                 sleep(0.15 * 2**attempt)

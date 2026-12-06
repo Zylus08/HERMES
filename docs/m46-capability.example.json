@@ -1,0 +1,27 @@
+{
+  "id": "example-tenant-job",
+  "platform": "tenant-static",
+  "employer": "Fictional example tenant",
+  "job_id": "job-example",
+  "role": "software-engineering",
+  "title": "Software Engineer",
+  "domains": ["careers.tenant.example"],
+  "listing_url": "https://careers.tenant.example/jobs/job-example",
+  "form_url": "https://careers.tenant.example/jobs/job-example/apply?locale=en",
+  "submit_url": "https://careers.tenant.example/jobs/job-example/submit?locale=en",
+  "permission_reference": "Replace with a date-stamped reference to verified external tenant authorization",
+  "permitted_workflow": "Credentialless static HTML form and one multipart POST",
+  "operations": ["LIVE_READ_ONLY", "LIVE_PREPARE", "LIVE_SUPERVISED_SUBMIT"],
+  "restrictions": ["Illustrative expired record. Replace with the documented tenant restrictions and reviewed values."],
+  "permission_verified_on": "2000-01-01",
+  "expires_at": "2000-01-02T00:00:00Z",
+  "controls": [
+    {"name": "job_id", "kind": "hidden", "static_value": "job-example"},
+    {"name": "name", "kind": "text", "label": "Full name"},
+    {"name": "email", "kind": "email", "label": "Email address"},
+    {"name": "resume", "kind": "file", "label": "Résumé"}
+  ],
+  "requirements": [{"key": "skills", "expected": "Python", "operation": "includes", "group": "skill", "required": true}],
+  "receipt_element_id": "application-reference",
+  "receipt_prefix": "APPLICATION-"
+}

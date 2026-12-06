@@ -3,10 +3,10 @@ import io
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 from .models import Platform
-from .security import MOCK_HOST, UnsafeURL, canonical_url
+from .security import MOCK_HOST, UnsafeURL
 
 
 HOSTS = {
@@ -32,21 +32,32 @@ def posting_path(url: str, platform: Platform) -> tuple[str, str]:
     parsed = urlsplit(url)
     team = r"([A-Za-z0-9_-]{1,100})"
     identifier = r"([a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12})"
+    if platform == Platform.GREENHOUSE and parsed.path == "/embed/job_app":
+        pairs = parse_qsl(parsed.query, keep_blank_values=True)
+        values = dict(pairs)
+        board, job = values.get("for", ""), values.get("token", "")
+        if (sum(key == "for" for key, _ in pairs) != 1 or sum(key == "token" for key, _ in pairs) != 1
+                or not re.fullmatch(team, board) or not re.fullmatch(r"[0-9]{1,20}", job)):
+            raise UnsafeURL("Greenhouse embedded application requires one public board and numeric posting token")
+        return board, job
     pattern = rf"/{team}/jobs/([0-9]{{1,20}})" if platform == Platform.GREENHOUSE else rf"/{team}/{identifier}(?:/apply|/application)?"
-    match = re.fullmatch(pattern, parsed.path)
+    match = re.fullmatch(pattern, parsed.path.rstrip("/"))
     if not match:
         raise UnsafeURL("Unsupported ATS posting URL shape")
     return match[1], match[2].lower()
 
 
 def normalize(source: str) -> tuple[str, str]:
-    url = canonical_url(source)
+    from .resolver import sanitize
+
+    url = sanitize(source)
     parsed = urlsplit(url)
     platform = detect(url)
     if parsed.hostname == MOCK_HOST:
-        if platform is None or not re.fullmatch(r"/[a-z]+/[a-z][a-z0-9-]{0,39}", parsed.path):
+        path = parsed.path.rstrip("/")
+        if platform is None or parsed.query or not re.fullmatch(r"/[a-z]+/[a-z][a-z0-9-]{0,39}", path):
             raise UnsafeURL("Use a named HERMES mock posting")
-        return url, f"mock:{parsed.path}"
+        return urlunsplit((parsed.scheme, parsed.netloc, path, "", "")), f"mock:{path}"
     if platform is None:
         return url, url
     board, job = posting_path(url, platform)

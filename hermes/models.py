@@ -149,7 +149,7 @@ class Requirement(Model):
 
 
 class Job(Model):
-    platform: Platform
+    platform: Platform | Literal["tenant-static"]
     key: str
     url: str
     employer: str

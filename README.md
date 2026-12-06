@@ -1,6 +1,6 @@
 # HERMES
 
-HERMES is a Windows-first, local career application engine by Saksham Mishra. Chromium runs verified applications through synthetic Greenhouse, Lever and Ashby fixtures, including the M4 generic browser workflow. Genuine links from supported ATS hosts can be looked up through official public listing APIs, reviewed with `pilot-check` and opened for the owner with `pilot-handoff`. Live browser preparation and automated submission remain gated on a permitted tenant integration.
+HERMES is a Windows-first, local career application engine by Saksham Mishra. Chromium runs verified applications through synthetic Greenhouse, Lever and Ashby fixtures. M4.6 adds an owner setup wizard, secure public-link resolution, and separately permissioned static tenant form preparation and submission. The static transport is locally contract-tested. A genuine automatic application still requires an externally verified tenant workflow and exact owner consent.
 
 ## Installation
 
@@ -72,3 +72,8 @@ The default database is `%LOCALAPPDATA%\HERMES\hermes.sqlite3`. Keep personal so
 - [M4 ATS compatibility](docs/m4-live-ats.md)
 - [M4 rehearsal and live preflight](docs/m4-pilot.md)
 - [M4 results](reports/m4-evaluation.md)
+- [M4.6 owner quick start and genuine pilot procedure](docs/m46-owner-guide.md)
+- [M4.6 operational gap audit](docs/m46-operational-audit.md)
+- [M4.6 live capability architecture](docs/m46-live-architecture.md)
+- [M4.6 security review](docs/m46-security.md)
+- [M4.6 verification and blockers](reports/m46-evaluation.md)
