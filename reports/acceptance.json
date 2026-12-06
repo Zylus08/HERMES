@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "scopes": ["synthetic", "mock_portal", "read_only_live", "authorized_live"],
+  "gates": [
+    {"id": "M0-RUNTIME", "status": "PASS", "scope": "synthetic", "evidence": ["milestones.md", "installation-output.txt"]},
+    {"id": "M0-ARCHITECTURE-SECURITY", "status": "PASS", "scope": "synthetic", "evidence": ["../docs/architecture.md", "../docs/threat-model.md", "../docs/mock-portals.md", "../docs/roadmap.md"]},
+    {"id": "M1-PROFILE-STAGING-PROTECTION", "status": "PASS", "scope": "synthetic", "evidence": ["gravitas-test-output.txt", "../tests/test_core.py"]},
+    {"id": "M1-SCREENING", "status": "PARTIAL", "scope": "mock_portal", "evidence": ["gravitas-test-output.txt", "../tests/test_browser.py"], "limit": "Exact matches and reviewed aliases only. Rich review workflow and semantic equivalence are deferred."},
+    {"id": "M2-QUEUE-CAPACITY", "status": "PASS", "scope": "synthetic", "numerator": 100, "denominator": 100, "evidence": ["queue-benchmark-output.txt", "../tests/test_core.py"]},
+    {"id": "M2-URL-REDIRECTS", "status": "PARTIAL", "scope": "synthetic", "evidence": ["gravitas-test-output.txt", "../tests/test_core.py", "../tests/test_browser.py"], "limit": "Official same-host API redirects and controlled fixture redirects. No generic shortlink resolution or extension ingestion."},
+    {"id": "M3-MOCK-COMPLETION", "status": "PASS", "scope": "mock_portal", "numerator": 3, "denominator": 3, "limit": "Three canonical eligible supervised fixtures, excluding intentional intervention and fault cases.", "evidence": ["mock-demo-output.txt", "gravitas-test-output.txt"]},
+    {"id": "M3-MOCK-VERIFIED-SUBMISSION", "status": "PASS", "scope": "mock_portal", "numerator": 3, "denominator": 3, "limit": "Receipt requires exact match with approved submitted values and PDF hash.", "evidence": ["mock-demo-output.txt", "../tests/test_browser.py"]},
+    {"id": "M3-UNKNOWN-REQUIRED-FIELDS", "status": "PASS", "scope": "mock_portal", "numerator": 3, "denominator": 3, "limit": "Unfamiliar question, material relocation change and legal declaration fixtures.", "evidence": ["gravitas-test-output.txt", "../tests/test_browser.py"]},
+    {"id": "M3-APPROVAL-REVOCATION-INJECTION", "status": "PASS", "scope": "mock_portal", "evidence": ["gravitas-test-output.txt", "../tests/test_browser.py"], "limit": "Covered supervised approval, changed manifest, emergency stop, standing cap, grant revocation before admission and injected external form action."},
+    {"id": "M3-CRASH-RECOVERY", "status": "PASS", "scope": "mock_portal", "numerator": 4, "denominator": 4, "limit": "Injected process interruption at four checkpoints. Does not model power loss, disk corruption or a live ATS response.", "evidence": ["gravitas-test-output.txt", "../tests/test_browser.py"]},
+    {"id": "M3-AMBIGUITY-AND-DUPLICATES", "status": "PASS", "scope": "mock_portal", "evidence": ["gravitas-test-output.txt", "../tests/test_browser.py"], "limit": "Zero duplicate verified receipts across tested requeues/restarts. One generic HTTP 200 fixture remains ambiguous."},
+    {"id": "M3-REDACTION", "status": "PARTIAL", "scope": "mock_portal", "evidence": ["gravitas-test-output.txt", "../tests/test_browser.py"], "limit": "Verified private values excluded from routine application output. Formal credential-pattern redaction and retention controls are deferred."},
+    {"id": "M3-OFFICIAL-LISTING-READ", "status": "PASS", "scope": "read_only_live", "numerator": 3, "denominator": 3, "limit": "One global direct job link per ATS. No live browser form or submission measurements.", "evidence": ["live-read-output.txt", "../scripts/smoke_live.py"]},
+    {"id": "M3-LIVE-BROWSER-AND-SUBMIT", "status": "BLOCKED", "scope": "authorized_live", "limit": "Requires a consenting ATS or employer test tenant, a verified permitted workflow and explicit owner authorization."},
+    {"id": "M4-M12-RELEASE-CERTIFICATION", "status": "NOT_TESTED", "scope": "authorized_live", "evidence": ["../docs/roadmap.md"]}
+  ]
+}

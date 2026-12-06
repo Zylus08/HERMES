@@ -1,0 +1,2 @@
+100 URL inserts in one WAL transaction; 7 fresh SQLite databases; no network or browser
+median_ms=12.27 min_ms=10.56 max_ms=13.11
