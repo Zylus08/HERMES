@@ -1,0 +1,10 @@
+Language: python
+Command:  E:/HERMES/.venv/Scripts/python.exe -m pytest -q
+Source:   explicit --cmd
+Running...
+------------------------------------------------------------
+..........................................                               [100%]
+42 passed in 85.72s (0:01:25)
+
+------------------------------------------------------------
+VERDICT: PASS

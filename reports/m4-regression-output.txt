@@ -1,0 +1,64 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 50 items
+
+tests/test_browser.py::test_full_application_with_review_persistence_and_evidence[greenhouse-standard] PASSED [  2%]
+tests/test_browser.py::test_full_application_with_review_persistence_and_evidence[lever-multi-step] PASSED [  4%]
+tests/test_browser.py::test_full_application_with_review_persistence_and_evidence[ashby-dynamic] PASSED [  6%]
+tests/test_browser.py::test_browser_gates_and_batch_continues PASSED     [  8%]
+tests/test_browser.py::test_http_ok_is_not_a_confirmation_and_never_retries PASSED [ 10%]
+tests/test_browser.py::test_restart_reconciles_crash_without_a_second_submission[before-reservation-SUBMISSION_VERIFIED-1] PASSED [ 12%]
+tests/test_browser.py::test_restart_reconciles_crash_without_a_second_submission[after-reservation-SUBMISSION_AMBIGUOUS-0] PASSED [ 14%]
+tests/test_browser.py::test_restart_reconciles_crash_without_a_second_submission[after-browser-submit-SUBMISSION_VERIFIED-1] PASSED [ 16%]
+tests/test_browser.py::test_restart_reconciles_crash_without_a_second_submission[after-confirmation-SUBMISSION_VERIFIED-1] PASSED [ 18%]
+tests/test_browser.py::test_changed_profile_invalidates_approval_and_emergency_stop_blocks_execution PASSED [ 20%]
+tests/test_browser.py::test_standing_grants_enforce_scope_limit_and_revocation PASSED [ 22%]
+tests/test_browser.py::test_revocation_after_reservation_prevents_request_admission PASSED [ 24%]
+tests/test_browser.py::test_verified_screening_answer_can_resume_a_paused_fixture PASSED [ 26%]
+tests/test_core.py::test_unsafe_urls[http://jobs.lever.co/x/y] PASSED    [ 28%]
+tests/test_core.py::test_unsafe_urls[https://localhost] PASSED           [ 30%]
+tests/test_core.py::test_unsafe_urls[https://127.0.0.1/x] PASSED         [ 32%]
+tests/test_core.py::test_unsafe_urls[https://[::1]/] PASSED              [ 34%]
+tests/test_core.py::test_unsafe_urls[https://public.example@localhost/] PASSED [ 36%]
+tests/test_core.py::test_unsafe_urls[https://user:pass@jobs.lever.co/a/b] PASSED [ 38%]
+tests/test_core.py::test_unsafe_urls[https://jobs.lever.co:9443/a/b] PASSED [ 40%]
+tests/test_core.py::test_unsafe_urls[https://7f000001/] PASSED           [ 42%]
+tests/test_core.py::test_unsafe_urls[https://127.000.000.001/] PASSED    [ 44%]
+tests/test_core.py::test_unsafe_urls[https://service.corp.internal/] PASSED [ 46%]
+tests/test_core.py::test_unsafe_urls[https://jobs.lever.co/a/%2f] PASSED [ 48%]
+tests/test_core.py::test_unsafe_urls[https://jobs.lever.co/a/../] PASSED [ 50%]
+tests/test_core.py::test_unsafe_urls[https://jobs.lever.co/a/%252e] PASSED [ 52%]
+tests/test_core.py::test_unsafe_urls[https://jobs.lever.co\\@192.168.0.1/] PASSED [ 54%]
+tests/test_core.py::test_greenhouse_aliases_have_one_fingerprint PASSED  [ 56%]
+tests/test_core.py::test_no_private_dns_or_outside_public_hosts PASSED   [ 58%]
+tests/test_core.py::test_public_redirect_is_revalidated_before_connecting PASSED [ 60%]
+tests/test_core.py::test_batch_size_duplicates_persistence_and_worker_lock PASSED [ 62%]
+tests/test_core.py::test_import_files[txt-https://example.com/job\nhttps://example.com/other] PASSED [ 64%]
+tests/test_core.py::test_import_files[json-{"urls": ["https://example.com/job", "https://example.com/other"]}] PASSED [ 66%]
+tests/test_core.py::test_import_files[csv-info,url\nA,https://example.com/job\nB,https://example.com/other] PASSED [ 68%]
+tests/test_core.py::test_staging_is_private_and_never_promotes_claims[pdf] PASSED [ 70%]
+tests/test_core.py::test_staging_is_private_and_never_promotes_claims[docx] PASSED [ 72%]
+tests/test_core.py::test_staging_is_private_and_never_promotes_claims[md] PASSED [ 74%]
+tests/test_core.py::test_staging_is_private_and_never_promotes_claims[json] PASSED [ 76%]
+tests/test_core.py::test_staging_is_private_and_never_promotes_claims[txt] PASSED [ 78%]
+tests/test_core.py::test_versioned_verified_profiles_and_resume_isolation PASSED [ 80%]
+tests/test_core.py::test_cancellation_and_state_validation PASSED        [ 82%]
+tests/test_core.py::test_live_feed_parsers_require_content_and_preserve_unknown_availability PASSED [ 84%]
+tests/test_m4.py::test_contextual_reuse_never_crosses_material_terms PASSED [ 86%]
+tests/test_m4.py::test_provider_is_typed_minimized_and_cannot_invent_answers PASSED [ 88%]
+tests/test_m4.py::test_openai_compatible_schema_usage_and_no_candidate_payload PASSED [ 90%]
+tests/test_m4.py::test_generic_dynamic_widgets_submissions_and_approval_binding PASSED [ 92%]
+tests/test_m4.py::test_scope_change_and_safe_intervention_and_correction PASSED [ 94%]
+tests/test_m4.py::test_owner_intervention_session_persistence_expiration_and_revocation PASSED [ 96%]
+tests/test_m4.py::test_browser_closure_recovery_keeps_batch_moving PASSED [ 98%]
+tests/test_m4.py::test_pilot_preflight_is_read_only PASSED               [100%]
+
+======================= 50 passed in 175.58s (0:02:55) ========================
