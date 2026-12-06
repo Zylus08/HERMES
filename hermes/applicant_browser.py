@@ -15,6 +15,7 @@ from .applicant_policy import BrowserBlocked, BrowserIntervention, BrowserManife
 from .browser import Intervention
 from .candidate import select_resume
 from .classification import Resolver
+from .complex_forms import sections
 from .generic_operator import apply_action, plan
 from .models import Availability, Job, State
 from .perception import Control, SAFE_NAME, discover, state_key, visible_errors
@@ -27,6 +28,7 @@ from .security import sha256
 NEXT = re.compile(r"^(Apply|Start application|Continue|Continue to application|Continue to review|Next|Review application)$", re.I)
 AUTH = re.compile(r"^(Sign in|Log in|Complete fixture sign-in|Continue sign-in|Continue authentication)$", re.I)
 OwnerAction = Callable[[Page], bool]
+Checkpoint = Callable[[str, str, str], None]
 
 
 def _stable(field: Control) -> dict:
@@ -52,26 +54,48 @@ def _hidden(form: Locator) -> tuple[tuple[str, str], ...]:
     return tuple(secret.items())
 
 
-def _submit_control(form: Locator) -> Locator:
-    controls = [control for control in form.get_by_role("button").all()
-                if control.is_visible() and control.get_attribute("type") == "submit"]
-    if (len(controls) != 1 or not controls[0].is_enabled()
+def _submit_control(form: Locator, *, ready: bool = True) -> Locator:
+    controls = form.locator('button[type="submit"],input[type="submit"]').all()
+    if (len(controls) != 1 or ready and (not controls[0].is_visible() or not controls[0].is_enabled())
             or any(controls[0].get_attribute(name) is not None for name in
                    ("name", "formaction", "formmethod", "formtarget", "formenctype", "formnovalidate"))):
         raise BrowserBlocked("The page does not expose one eligible native submit button")
     return controls[0]
 
 
-def _applicant_form(page: Page, permission: BrowserPermission, bridge: BrowserBridge, owner: OwnerAction | None) -> Locator:
+def _active_step(form: Locator) -> str:
+    visible = form.locator("[data-application-step]:visible")
+    if visible.count() != 1:
+        raise BrowserIntervention("Application must expose a single active section")
+    return visible.get_attribute("data-application-step") or ""
+
+
+def _stages(form: Locator) -> tuple[str, ...]:
+    stages = tuple(node.get_attribute("data-application-step") or "" for node in form.locator("[data-application-step]").all())
+    if stages and (len(stages) > 10 or len(set(stages)) != len(stages) or stages[-1] != "review"
+                   or any(not re.fullmatch(r"[a-z][a-z0-9-]{0,39}", stage) for stage in stages) or _active_step(form) != stages[0]):
+        raise BrowserIntervention("Application sections need owner review before stepping through this form")
+    return stages
+
+
+def _applicant_form(page: Page, permission: BrowserPermission, bridge: BrowserBridge, owner: OwnerAction | None,
+                    checkpoint: Checkpoint) -> Locator:
+    checkpoint("entry", "inspect-reviewed-pages", "inspect")
     page.goto(permission.entry_url, wait_until="domcontentloaded")
     visited: set[str] = set()
     for _ in range(6):
         if page.url in visited or page.url not in permission.approved_reads or len(page.frames) != 1:
             raise BrowserIntervention("Unexpected page transition or frame. Continue by manual handoff")
         visited.add(page.url)
+        marker = page.locator("[data-owner-checkpoint]:visible")
+        owner_stage = marker.get_attribute("data-owner-checkpoint") if marker.count() == 1 else None
+        if owner_stage in {"account-creation", "email-verification", "session-expired"}:
+            checkpoint(owner_stage, "complete-in-owner-browser", "owner-intervention")
+            raise BrowserIntervention(f"{owner_stage.replace('-', ' ').capitalize()} required. Resume inspection after completing the owner handoff")
         login = page.get_by_role("link", name=AUTH)
         password_control = page.locator('input[type="password"]').count()
         if login.count() or password_control or page.locator('[data-challenge], input[autocomplete="one-time-code"]').count():
+            checkpoint("authentication", "complete-reviewed-owner-sign-in", "owner-intervention")
             permitted = login.count() == 1 and urljoin(page.url, login.get_attribute("href") or "") in permission.auth_reads
             if not owner or not permitted or "auth" not in permission.operations or password_control:
                 raise BrowserIntervention("Authentication required. Use the owner checkpoint for an approved link or complete it in manual handoff")
@@ -87,6 +111,7 @@ def _applicant_form(page: Page, permission: BrowserPermission, bridge: BrowserBr
         if form.count() == 1 and form.locator('button[type="submit"],input[type="submit"]').count():
             return form
         if form.count() and form.locator("input:visible,textarea:visible,select:visible").count():
+            checkpoint("intermediate-transfer", "complete-in-owner-browser", "separate-transfer-authorization")
             raise BrowserIntervention("An intermediate application form needs a separate approved workflow")
         choices = [link for link in page.get_by_role("link", name=NEXT).all() if link.is_visible()]
         if len(choices) != 1 or urljoin(page.url, choices[0].get_attribute("href") or "") not in permission.approved_reads:
@@ -138,6 +163,10 @@ class NativeOperator:
 
     def _one(self, browser: Browser, app: str, stage: str) -> None:
         bridge = None
+
+        def checkpoint(name: str, next_action: str, requires: str) -> None:
+            self.ledger.checkpoint(app, name, next_action, requires=requires)
+
         try:
             permission = self.ledger.permission(app)
             permission.check({"inspect": "inspect", "fill": "fill", "submit": "submit"}[stage])
@@ -152,21 +181,23 @@ class NativeOperator:
                 page = context.new_page()
                 bridge.page = page
                 context.route("**/*", bridge.route)
-                form = _applicant_form(page, permission, bridge, self.owner)
+                form = _applicant_form(page, permission, bridge, self.owner, checkpoint)
                 if "session" in permission.operations:
                     self._save_session(app, permission, page, bridge)
                 served = bridge.cache.get(page.url)
                 if not served:
                     raise BrowserIntervention("Application page provenance could not be captured")
-                manifest, document = self._observe(page, form, permission, sha256(served.body), bool(bridge.validated_cookies()))
+                session = bridge.validated_cookies()
+                manifest, document = self._observe(page, form, permission, sha256(served.body), session)
                 previous = self.ledger.get(app)["digest"]
                 self.ledger.save(app, manifest)
+                checkpoint("manifest-review", "resolve-missing-fields" if manifest.unresolved else "review-current-manifest", "owner-approval")
                 if stage == "inspect" or previous != manifest.digest() or stage == "submit" and manifest.unresolved:
                     self._hold(page)
                     return
                 self.ledger.confirm_fill(app, manifest, submit=stage == "submit")
-                bridge.freeze(bridge.validated_cookies())
-                self._fill(form, manifest, document, lambda: self.ledger.confirm_fill(app, manifest, submit=stage == "submit"))
+                bridge.freeze(session)
+                self._fill(form, manifest, document, lambda: self.ledger.confirm_fill(app, manifest, submit=stage == "submit"), checkpoint)
                 if stage == "fill":
                     state = State.HUMAN_INPUT_REQUIRED if manifest.unresolved else State.FORM_COMPLETED
                     self.ledger.report_state(app, state, "browser-filled-in-isolated-review-session")
@@ -175,6 +206,7 @@ class NativeOperator:
                 if manifest.unresolved or _shape(form, page, permission) != manifest.destination or _hidden(form) != manifest.hidden:
                     raise BrowserIntervention("Browser contents changed or still require human review")
                 button = _submit_control(form)
+                checkpoint("submit", "check-destination-receipt", "exact-submit-approval")
                 self._checkpoint("before-native-submit")
                 bridge.arm = (manifest, lambda: self.ledger.admit(app, manifest))
                 with page.expect_response(lambda response: response.request.method == "POST" and response.url == manifest.destination, timeout=5000):
@@ -182,12 +214,15 @@ class NativeOperator:
                 bridge.arm = None
                 self._checkpoint("after-native-submit")
                 self._finish(app, permission, manifest, page, bridge)
+                checkpoint("confirmation", "review-recorded-outcome", "none")
             finally:
                 context.close()
         except (BrowserError, BrowserBlocked, Intervention, ValueError) as error:
             if bridge and bridge.attempt:
                 self.ledger.finish(app, bridge.attempt, None, ambiguous=True)
             else:
+                if isinstance(error, BrowserIntervention) and str(error).startswith("Session expired"):
+                    self.ledger.revoke_session(app)
                 reason = bridge.error if bridge and bridge.error else str(error)
                 state = State.HUMAN_INPUT_REQUIRED if isinstance(error, (BrowserIntervention, Intervention)) else State.APPROVAL_REQUIRED if isinstance(error, BrowserBlocked) and "owner approval" in str(error) else State.BLOCKED
                 self.ledger.report_state(app, state, reason if not isinstance(error, BrowserError) or (bridge and bridge.error) else "browser-closed-or-navigation-blocked")
@@ -207,9 +242,10 @@ class NativeOperator:
             page.wait_for_timeout(200)
 
     def _observe(self, page: Page, form: Locator, permission: BrowserPermission, document_digest: str,
-                 session_bound: bool) -> tuple[BrowserManifest, bytes]:
+                 session: str) -> tuple[BrowserManifest, bytes]:
         target = _shape(form, page, permission)
-        _submit_control(form)
+        stages = _stages(form)
+        _submit_control(form, ready=not stages)
         official_job = official(page.url)
         if (official_job is None or official_job[1] != permission.key) and page.locator(f'[data-job-id="{permission.job_id}"]').count() != 1:
             raise BrowserIntervention("Applicant page job identity does not match the reviewed permission")
@@ -222,7 +258,7 @@ class NativeOperator:
         backend = build_provider(self.provider)
         resolver = Resolver(profile, job, semantic=backend is not None, provider=backend)
         resume = select_resume(profile, permission.role)
-        observed = discover(form, page.url)
+        observed = discover(form, page.url, hidden_options=bool(stages))
         planned, unresolved = [], []
         for field in observed:
             resolution = resolver.resolve(field)
@@ -240,25 +276,31 @@ class NativeOperator:
         if fields & {name for name, _ in hidden}:
             raise BrowserIntervention("Overlapping hidden and visible applicant fields")
         public_text = page.locator("body").inner_text()[:25000]
-        signature = sha256(json.dumps([permission.key, page.url, target, document_digest, public_text, [field.review_record() for field in observed]],
+        signature = sha256(json.dumps([permission.key, page.url, target, document_digest, sha256(session.encode()) if session else "",
+                                      public_text, [field.review_record() for field in observed]],
                                       sort_keys=True).encode())
         document = self.ledger.store.asset(resume) if resume and any(item.action.action == "upload" for item in planned) else b""
         manifest = BrowserManifest(permission=permission.id, permission_digest=permission.digest(), key=permission.key,
                                    page_url=page.url, destination=target, revision=profile.revision,
                                    resume_id=resume.id if document and resume else None, resume_sha256=sha256(document) if document else None,
                                    fields=tuple(planned), hidden=hidden, unresolved=tuple(unresolved), form_digest=signature,
-                                   review_text=redact(public_text), session_bound=session_bound)
+                                   review_text=redact(public_text), session_bound=bool(session), stages=stages,
+                                   sections=sections(observed, {field.field.id for field in planned}) if stages else ())
         return manifest, document
 
-    def _fill(self, form: Locator, manifest: BrowserManifest, document: bytes, check: Callable[[], None]) -> None:
+    def _fill(self, form: Locator, manifest: BrowserManifest, document: bytes, check: Callable[[], None], checkpoint: Checkpoint) -> None:
         known = {item.field.id: item for item in manifest.fields}
         seen: set[str] = set()
         deadline = monotonic() + 25
-        for _ in range(10):
+        step = 0
+        for _ in range(10 + 3 * len(manifest.stages)):
             if monotonic() >= deadline or self.ledger.store.stopped():
                 raise BrowserBlocked("Browser fill stopped or timed out")
-            fields = discover(form, manifest.page_url)
-            signature = state_key(fields, 0)
+            fields = discover(form, manifest.page_url, hidden_options=bool(manifest.stages))
+            active = _active_step(form) if manifest.stages else "application"
+            if manifest.stages and active != manifest.stages[step]:
+                raise BrowserIntervention("Unexpected application section. Review this step manually")
+            signature = state_key(fields, step)
             if signature in seen:
                 raise BrowserIntervention("Repeated browser form state needs review")
             seen.add(signature)
@@ -280,7 +322,24 @@ class NativeOperator:
             if not changed:
                 if visible_errors(form) or any(item.error for item in fields if item.visible and item.id in known):
                     raise BrowserIntervention("Browser validation reports a field needing review")
-                return
+                if not manifest.stages or active == "review":
+                    checkpoint("review", "verify-prepared-fields", "exact-manifest")
+                    return
+                if any(field.visible and field.id not in known and (field.required or field.sensitivity == "review") for field in fields):
+                    checkpoint(active, "complete-unresolved-fields", "owner-intervention")
+                    raise BrowserIntervention("This application section requires owner review")
+                panel = form.locator(f'[data-application-step="{active}"]')
+                next_button = panel.get_by_role("button", name=NEXT, exact=True)
+                if (next_button.count() != 1 or next_button.get_attribute("type") != "button"
+                        or not next_button.is_enabled() or any(next_button.get_attribute(name) is not None for name in ("formaction", "form", "formmethod"))):
+                    checkpoint(active, "complete-in-owner-browser", "separate-transfer-authorization")
+                    raise BrowserIntervention("The next section requires a separate reviewed action")
+                checkpoint(active, "advance-in-isolated-browser", "exact-manifest")
+                check()
+                next_button.click()
+                step += 1
+                if form.page.url != manifest.page_url:
+                    raise BrowserIntervention("A section tried to leave the reviewed application page")
         raise BrowserIntervention("Browser action limit reached")
 
     def _finish(self, app: str, permission: BrowserPermission, manifest: BrowserManifest, page: Page, bridge: BrowserBridge) -> None:

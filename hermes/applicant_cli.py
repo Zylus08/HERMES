@@ -6,6 +6,7 @@ from playwright.sync_api import Error as BrowserError, Page
 
 from .applicant_browser import NativeOperator
 from .applicant_ledger import ApplicantLedger
+from .applicant_packet import packet
 from .applicant_policy import BrowserBlocked, BrowserPermission
 from .applicant_workflow import export_resume, intake
 from .candidate import read_bounded
@@ -45,6 +46,12 @@ def parser(sub) -> None:
     handoff = operations.add_parser("handoff", help="Review the saved checklist, optionally open your normal browser")
     handoff.add_argument("id", type=UUID)
     handoff.add_argument("--open", action="store_true")
+    packet_cmd = operations.add_parser("packet", help="Render a private applicant handoff packet")
+    packet_cmd.add_argument("id", type=UUID)
+    packet_cmd.add_argument("--format", choices=("text", "html", "json"), default="text")
+    packet_cmd.add_argument("--output", type=Path)
+    packet_cmd.add_argument("--resume", type=Path)
+    packet_cmd.add_argument("--open", action="store_true")
     export = operations.add_parser("export-resume")
     export.add_argument("id", type=UUID)
     export.add_argument("path", type=Path)
@@ -136,16 +143,23 @@ def dispatch(args, store: Store) -> object:
                 blocked.append({"id": identity, "reason": str(exc)})
         return {"approved": approved, "blocked": blocked, "submit": submit}
     app = str(args.id)
-    if name == "handoff":
+    if name in {"handoff", "packet"}:
         review = ledger.review(app)
+        result = packet(ledger, app, args.format, args.output) if name == "packet" else review
+        if name == "packet" and args.resume:
+            export_resume(ledger, app, args.resume)
         if args.open:
             import webbrowser
 
             open_url = review["checklist"].get("handoff_url")
             if not open_url or sanitize(open_url) != open_url:
                 raise BrowserBlocked("No safe manual applicant URL is recorded")
-            review["opened_in_normal_browser"] = webbrowser.open(open_url)
-        return review
+            opened = webbrowser.open(open_url)
+            if isinstance(result, dict):
+                result["opened_in_normal_browser"] = opened
+            elif not opened:
+                print("The browser could not be opened. Use the application URL in your packet.", file=sys.stderr)
+        return result
     if name == "export-resume":
         return export_resume(ledger, app, args.path)
     if name == "manual-confirm":

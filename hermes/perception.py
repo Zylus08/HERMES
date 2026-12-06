@@ -82,7 +82,7 @@ def control_locator(form: Locator, field: Control) -> Locator:
     return form.locator(f'[name="{field.name}"]')
 
 
-def discover(form: Locator, scope: str) -> tuple[Control, ...]:
+def discover(form: Locator, scope: str, *, hidden_options: bool = False) -> tuple[Control, ...]:
     rows = form.locator('input, textarea, select, [role="combobox"], [contenteditable=true]').evaluate_all(PROBE)
     if len(rows) > MAX_CONTROLS:
         raise ValueError("Form exceeds controlled field limit")
@@ -92,7 +92,7 @@ def discover(form: Locator, scope: str) -> tuple[Control, ...]:
             continue
         if row["kind"] == "radio":
             label = row["label"]
-            row["options"] = [{"label": label, "value": row["wire"], "enabled": row["enabled"] and row["visible"]}]
+            row["options"] = [{"label": label, "value": row["wire"], "enabled": row["enabled"] and (row["visible"] or hidden_options)}]
             row["label"] = row["legend"] or label
         row.pop("wire")
         name = row["name"]
@@ -101,7 +101,10 @@ def discover(form: Locator, scope: str) -> tuple[Control, ...]:
         row["id"] = sha256(f"{scope}:{stable}".encode()).hexdigest()[:24]
         row["locator_strategy"] = "form-control-name" if SAFE_NAME.fullmatch(name) else "review"
         row["confidence"] = 1 if row["label"] else 0.5 if row["autocomplete"] else 0
-        row["sensitivity"] = "review" if kind == "password" or REVIEW_WORDS.search(f'{row["label"]} {row["legend"]} {row["context"]}') else "personal"
+        credential = re.fullmatch(r"certifications?(?: \d{1,2})?", row["legend"], re.I) and row["label"].casefold() in {
+            "credential name", "credential issuer", "credential issue date", "issuing organization"}
+        group = "" if credential else row["legend"]
+        row["sensitivity"] = "review" if kind == "password" or REVIEW_WORDS.search(f'{row["label"]} {group} {row["context"]}') else "personal"
         field = Control.model_validate(row)
         previous = fields.get(stable)
         if previous and kind == "radio":

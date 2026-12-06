@@ -7,9 +7,11 @@ from uuid import UUID, uuid4
 
 from .adapters import ADAPTERS
 from .applicant_ledger import ApplicantLedger
+from .applicant_packet import private_export
 from .applicant_policy import BrowserBlocked, BrowserPermission, Level
 from .candidate import match_job, select_resume
 from .models import Availability, Job, Role, State, Weights
+from .portal_catalog import recognize
 from .resolver import Resolution, resolve, sanitize
 from .security import RemoteUnavailable, UnsafeURL, sha256
 
@@ -54,7 +56,7 @@ def _artifact(ledger: ApplicantLedger, job: Job, role: Role | None, handoff: str
         unresolved.append("Register a verified résumé for the target role")
     if not job.requirements:
         unresolved.append("Review job requirements. The public listing did not supply verified structured eligibility rules")
-    return {"posting": job.model_dump(mode="json"), "handoff_url": handoff, "profile_revision": owner.revision,
+    return {"posting": job.model_dump(mode="json"), "portal_family": recognize(handoff).family, "handoff_url": handoff, "profile_revision": owner.revision,
             "selected_role": role, "resume": resume.model_dump(mode="json") if resume else None, "facts": verified,
             "reviewed_job_answers": exact_answers, "draft_for_review": draft, "match": fit.model_dump(mode="json"),
             "compatibility_assessed": bool(job.requirements), "unresolved": unresolved, "candidate_data_transmitted": False}
@@ -88,7 +90,9 @@ def intake(ledger: ApplicantLedger, sources: list[str], *, role: Role | None = N
                     if offer.apply_url:
                         handoff = offer.apply_url
                 else:
-                    offer = _unrecognized_job(link, opportunity.canonical_key, urlsplit(link).hostname or "Employer", selected)
+                    posting = opportunity.posting or {}
+                    offer = _unrecognized_job(handoff, opportunity.canonical_key, posting.get("employer") or urlsplit(handoff).hostname or "Employer", selected)
+                    offer = offer.model_copy(update={"role": posting.get("role", offer.role), "description": posting.get("description", ""), "apply_url": handoff})
                     status = {"EXPIRED": Availability.CLOSED, "AUTHENTICATION_REQUIRED": Availability.AUTHENTICATION,
                               "RETRYABLE": Availability.TEMPORARY, "INACCESSIBLE": Availability.INACCESSIBLE, "ACCESS_BLOCKED": Availability.INACCESSIBLE}
                     if opportunity.state in status:
@@ -122,6 +126,6 @@ def export_resume(ledger: ApplicantLedger, app: str, target: Path) -> dict:
     data = ledger.store.asset(match)
     if sha256(data) != match.sha256 or target.suffix.casefold() != ".pdf":
         raise BrowserBlocked("The registered PDF or export destination cannot be verified")
-    with target.open("xb") as file:
+    with private_export(target, ledger).open("xb") as file:
         file.write(data)
     return {"exported": str(target), "sha256": match.sha256}

@@ -62,6 +62,9 @@ def plan(field: Control, resolution: Resolution) -> FillAction | None:
             return None
         return FillAction(field_id=field.id, action="check" if answer.value.casefold() == "yes" else "uncheck",
                           values=("on",) if answer.value.casefold() == "yes" else ())
+    limit = field.constraints.get("maxlength", "")
+    if limit.isdecimal() and len(values[0].encode("utf-16-le")) // 2 > int(limit):
+        return None
     return FillAction(field_id=field.id, action="fill", values=values)
 
 

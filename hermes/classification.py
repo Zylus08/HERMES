@@ -2,6 +2,7 @@ import re
 from dataclasses import dataclass
 
 from .candidate import normalized_question
+from .complex_forms import GROUP, normalize
 from .models import AnswerUsed, CandidateProfile, Category, Fact, Job, REVIEW_ONLY, ScreeningAnswer
 from .perception import Control
 from .provider import ClassifierProvider, Embeddings, Hint, LocalEmbeddings
@@ -12,14 +13,19 @@ ALIASES = {
     "name": ("Full name", "Applicant name", "Name as shown on your résumé"),
     "email": ("Email", "Email address", "E-mail", "Contact email"), "phone": ("Phone", "Telephone", "Phone number", "Mobile number"),
     "address.street": ("Street address", "Mailing address"), "address.city": ("City", "City of residence"),
+    "address.region": ("State or province", "State", "Region", "Province"), "address.country": ("Country", "Country of residence"),
+    "address.postal": ("Postal code", "Zip code", "ZIP"),
     "portfolio.url": ("Portfolio", "Portfolio URL", "Personal website"), "github.url": ("GitHub", "GitHub URL"),
     "linkedin.url": ("LinkedIn", "LinkedIn profile URL"), "skills": ("Technical skills", "Programming languages"),
     "experience.years": ("Years of experience", "Years of professional experience"),
     "availability.start": ("Earliest start date", "Available from", "Start date"),
     "education.degree": ("Degree", "Degree type"), "education.school": ("University", "Institution", "School"),
     "education.graduation": ("Graduation date", "Expected graduation date"), "education.gpa": ("GPA", "Grade point average"),
+    "education.start": ("Education start date",), "education.field": ("Field of study", "Major"),
     "employment.company": ("Employer", "Company name", "Organization"), "employment.title": ("Job title", "Position title"),
     "employment.start": ("Employment start date", "Date joined"), "employment.end": ("Employment end date", "Date left"),
+    "certification.name": ("Credential name",), "certification.issuer": ("Credential issuer", "Issuing organization"),
+    "certification.date": ("Credential issue date",),
     "resume": ("Résumé", "Resume", "CV", "Curriculum vitae", "Upload resume", "Upload your résumé"),
     "cover-letter": ("Cover letter", "Upload cover letter"),
 }
@@ -59,26 +65,23 @@ class Resolution:
 
 
 def _scope_key(key: str, control: Control) -> str:
-    group = re.fullmatch(r"(education|employment)\s+(\d{1,2})", normalized_question(control.legend))
-    if group and key.startswith(f"{group[1]}."):
-        return f"{group[1]}.{int(group[2]) - 1}.{key.split('.', 1)[1]}"
+    group = GROUP.fullmatch(normalized_question(control.legend))
+    if group and group[2] and int(group[2]) > 0:
+        prefix = group[1].removesuffix("s") if group[1].startswith("certification") else group[1]
+        if key.startswith(f"{prefix}."):
+            return f"{prefix}.{int(group[2]) - 1}.{key.split('.', 1)[1]}"
     return key
 
 
-def _as_answer(control: Control, key: str, fact: Fact, method: str) -> Resolution:
-    value = fact.value
-    if isinstance(value, tuple):
-        text = ", ".join(value)
-        values = value
-    elif isinstance(value, bool):
-        text = "Yes" if value else "No"
-        values = None
-    else:
-        text = str(value)
-        values = None
+def _as_answer(control: Control, key: str, fact: Fact, method: str, facts: dict[str, Fact]) -> Resolution:
+    values = normalize(key, control, fact, facts)
+    if values is None:
+        return Resolution(key, "normalization-review")
+    text = ", ".join(values)
+    supporting = facts.get(f"{key}_scale") if key.endswith(".gpa") else None
     return Resolution(key, method, AnswerUsed(name=control.name, question=control.label or key, value=text,
-                                               category=category(key), facts=(fact.id,), resolution=method,
-                                               submitted_values=values))
+                                               category=category(key), facts=(fact.id, supporting.id) if supporting else (fact.id,),
+                                               resolution=method, submitted_values=values if isinstance(fact.value, tuple) and control.kind in {"select", "radio", "combobox"} else None))
 
 
 class Resolver:
@@ -137,7 +140,7 @@ class Resolver:
             return Resolution(key, method)
         fact = self.facts.get(key)
         if fact and fact.sensitivity != "sensitive" and self._kind_allows(key, control):
-            return _as_answer(control, key, fact, method)
+            return _as_answer(control, key, fact, method, self.facts)
         return Resolution(key, "missing-fact")
 
     def _reviewed(self, entry: ScreeningAnswer, control: Control) -> bool:
@@ -161,7 +164,7 @@ class Resolver:
             return key == "resume"
         if field.kind in {"email", "tel", "url"}:
             return key == {"email": "email", "tel": "phone"}.get(field.kind, key) and (field.kind != "url" or key.endswith(".url"))
-        return field.kind in {"text", "number", "date", "textarea", "select", "combobox", "checkbox", "radio", "search"}
+        return field.kind in {"text", "number", "date", "month", "textarea", "select", "combobox", "checkbox", "radio", "search"}
 
     @staticmethod
     def _proposal_keys(label: str, control: Control) -> set[str]:

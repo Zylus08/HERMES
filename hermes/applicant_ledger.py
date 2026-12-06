@@ -154,6 +154,13 @@ class ApplicantLedger:
             if row and row[0] not in FINAL:
                 self._move(db, app, state, reason)
 
+    def checkpoint(self, app: str, stage: str, next_action: str, *, requires: str = "none") -> None:
+        with self.store.connect(write=True) as db:
+            row = db.execute("SELECT state FROM applicant_jobs WHERE id=?", (app,)).fetchone()
+            if row:
+                db.execute("INSERT INTO applicant_events(app,state,reason,occurred) VALUES(?,?,?,?)",
+                           (app, row[0], f"checkpoint:{stage}:{next_action}:{requires}", utcnow().isoformat()))
+
     def approve(self, app: str, digest: str, *, submit: bool) -> None:
         with self.store.connect(write=True) as db:
             row = db.execute("SELECT * FROM applicant_jobs WHERE id=?", (app,)).fetchone()
@@ -266,6 +273,12 @@ class ApplicantLedger:
             item["evidence"] = json.loads(unseal(attempt["evidence"])) if attempt["evidence"] and expires > utcnow() else None
         if manual:
             item["owner_evidence"] = json.loads(unseal(manual[0]))
+        checkpoints = [event for event in item["events"] if event["reason"].startswith("checkpoint:")]
+        if checkpoints:
+            latest = checkpoints[-1]
+            _, stage, next_action, requires = latest["reason"].split(":", 3)
+            item["checkpoint"] = {"stage": stage, "next_action": next_action, "authorization": requires,
+                                  "occurred": latest["occurred"], "recovery": "reopen-reviewed-entry-and-recheck-manifest"}
         return item
 
     def session(self, app: str, permission: BrowserPermission) -> dict | None:
@@ -281,5 +294,8 @@ class ApplicantLedger:
             db.execute("DELETE FROM applicant_grants WHERE app=?", (app,))
 
     def save_session(self, app: str, permission: BrowserPermission, storage: dict) -> None:
+        existing = self.session(app, permission)
+        if existing == storage:
+            return
         self.store.set_private_setting(f"{SESSION_PREFIX}{permission.id}:{app}", {"permission": permission.digest(),
             "expires": min(permission.expires_at, utcnow() + timedelta(minutes=permission.session_minutes)).isoformat(), "storage": storage})

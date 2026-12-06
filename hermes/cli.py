@@ -291,7 +291,11 @@ def interactive_challenge(page: Page, kind: str) -> bool:
 def main() -> None:
     args = parser().parse_args()
     try:
-        output(dispatch(args, Store(args.db)))
+        result = dispatch(args, Store(args.db))
+        if getattr(args, "applicant_command", None) == "packet" and isinstance(result, str):
+            print(result)
+        else:
+            output(result)
     except ValidationError as exc:
         print(f"Invalid input ({exc.error_count()} schema errors)", file=sys.stderr)
         raise SystemExit(2) from None

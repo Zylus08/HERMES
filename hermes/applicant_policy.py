@@ -9,9 +9,11 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, Field, model_validator
 
+from .complex_forms import FormSection
 from .generic_operator import FillAction
 from .models import AnswerUsed, Model, Role, utcnow
 from .perception import Control
+from .portal_catalog import recognize
 from .resolver import official, sanitize
 from .security import MOCK_HOST, sha256
 
@@ -73,6 +75,9 @@ class BrowserPermission(Model):
         posting = official(self.posting_url)
         if posting and posting[1].rsplit(":", 1)[-1] != self.job_id.lower():
             raise ValueError("Browser permission posting does not match its official job identifier")
+        identity = recognize(self.posting_url).identity
+        if not posting and identity and identity.rsplit(":", 1)[-1].rsplit("/", 1)[-1].casefold() != self.job_id.casefold():
+            raise ValueError("Browser permission posting does not match the recognized job identifier")
         return self
 
     @property
@@ -82,7 +87,7 @@ class BrowserPermission(Model):
     @property
     def key(self) -> str:
         match = official(self.posting_url)
-        return match[1] if match else f"tenant-static:{urlsplit(self.posting_url).hostname}:{self.job_id}"
+        return match[1] if match else recognize(self.posting_url).identity or f"tenant-static:{urlsplit(self.posting_url).hostname}:{self.job_id}"
 
     def check(self, operation: str) -> None:
         if not self.current or operation not in self.operations:
@@ -119,6 +124,9 @@ class BrowserManifest(Model):
     form_digest: str
     review_text: str
     session_bound: bool
+    sections: tuple[FormSection, ...] = ()
+    stages: tuple[str, ...] = ()
 
     def digest(self) -> str:
-        return sha256(self.model_dump_json().encode())
+        exclude = {key for key in ("sections", "stages") if not getattr(self, key)}
+        return sha256(self.model_dump_json(exclude=exclude).encode())

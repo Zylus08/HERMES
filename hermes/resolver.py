@@ -1,6 +1,7 @@
 """Public link resolution, with no browser, cookies, credentials or candidate data."""
 
 import http.client
+import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -8,7 +9,8 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qsl, unquote, urljoin, urlsplit, urlunsplit
 
 from .ingestion import detect, normalize
-from .models import Model, Platform
+from .models import Model, Platform, utcnow
+from .portal_catalog import recognize
 from .security import MOCK_HOST, PinnedHTTPS, RemoteUnavailable, UnsafeURL, checked_url
 
 
@@ -100,18 +102,52 @@ class Resolution(Model):
     state: str
     reason: str
     hops: tuple[str, ...] = ()
+    family: str | None = None
+    posting: dict[str, str] | None = None
 
 
 class Links(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.urls: list[str] = []
+        self.postings: list[dict] = []
+        self._json: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "script" and values.get("type") == "application/ld+json" and len(self.postings) < 10:
+            self._json = []
         href = values.get("href") if tag == "a" or (tag == "link" and values.get("rel") == "canonical") else values.get("src") if tag == "iframe" else None
         if href and len(self.urls) < 100:
             self.urls.append(href)
+
+    def handle_data(self, data: str) -> None:
+        if self._json is not None:
+            self._json.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag != "script" or self._json is None:
+            return
+        source, self._json = "".join(self._json), None
+        if len(source) > 200_000:
+            return
+        try:
+            value = json.loads(source)
+        except (RecursionError, ValueError):
+            return
+        records = value.get("@graph", [value]) if isinstance(value, dict) else value
+        if isinstance(records, list):
+            self.postings.extend(row for row in records[:50] if isinstance(row, dict) and row.get("@type") == "JobPosting")
+
+
+def _posting(parser: Links) -> dict[str, str] | None:
+    if len(parser.postings) != 1:
+        return None
+    row = parser.postings[0]
+    org = row.get("hiringOrganization")
+    entries = (("role", row.get("title"), 300), ("description", row.get("description"), 30000),
+               ("employer", org.get("name") if isinstance(org, dict) else None, 300), ("valid_through", row.get("validThrough"), 40))
+    return {key: val.strip()[:limit] for key, val, limit in entries if isinstance(val, str) and val.strip()}
 
 
 def official(source: str) -> tuple[str, str, Platform, str] | None:
@@ -155,6 +191,7 @@ def resolve(source: str, fetch: Callable[[str], HTTPResult] | None = None, *, ma
             return Resolution(url=current, official_url=url, canonical_key=key, platform=platform, page_type=kind,
                               state="RESOLVED", reason="official-posting-identity", hops=tuple(visited))
         result = fetch(current)
+        portal = recognize(current)
         if result.status in REDIRECTS:
             if not result.location:
                 raise UnsafeURL("Redirect without a destination")
@@ -164,8 +201,8 @@ def resolve(source: str, fetch: Callable[[str], HTTPResult] | None = None, *, ma
             continue
         if result.status in {404, 410, 401, 403, 429} or result.status >= 500:
             status = {404: "INACCESSIBLE", 410: "EXPIRED", 401: "AUTHENTICATION_REQUIRED", 403: "ACCESS_BLOCKED", 429: "RETRYABLE"}
-            return Resolution(url=current, canonical_key=current, page_type="landing", state=status.get(result.status, "RETRYABLE"),
-                              reason=f"public-http-{result.status}", hops=tuple(visited))
+            return Resolution(url=current, canonical_key=portal.identity or current, page_type=portal.page, state=status.get(result.status, "RETRYABLE"),
+                              reason=f"public-http-{result.status}", hops=tuple(visited), family=portal.family)
         parser = Links()
         if result.status == 200 and result.media in {"text/html", "application/xhtml+xml"}:
             parser.feed(result.body.decode("utf-8", errors="replace"))
@@ -183,6 +220,12 @@ def resolve(source: str, fetch: Callable[[str], HTTPResult] | None = None, *, ma
             url, key, platform, kind = next(iter(candidates.values()))
             return Resolution(url=current, official_url=url, canonical_key=key, platform=platform, page_type=kind,
                               state="RESOLVED", reason="single-official-link-on-public-page", hops=tuple(visited))
+        if portal.identity and not candidates:
+            posting = _posting(parser)
+            deadline = (posting or {}).get("valid_through", "")[:10]
+            expired = re.fullmatch(r"\d{4}-\d{2}-\d{2}", deadline) and deadline < utcnow().date().isoformat()
+            return Resolution(url=current, canonical_key=portal.identity, page_type=portal.page, family=portal.family, posting=posting,
+                              state="EXPIRED" if expired else "RESOLVED", reason="recognized-portal-manual-application", hops=tuple(visited))
         reason = "multiple-postings-choose-an-exact-link" if candidates else "no-supported-posting-link-use-manual-handoff"
-        return Resolution(url=current, canonical_key=initial, page_type="landing", state="UNSUPPORTED", reason=reason, hops=tuple(visited))
+        return Resolution(url=current, canonical_key=initial, page_type="landing", state="UNSUPPORTED", reason=reason, hops=tuple(visited), family=portal.family)
     raise UnsafeURL("Public redirect limit reached")
