@@ -1,0 +1,10 @@
+{
+  "mode": "implement",
+  "objective": "Generalize the browser workflow, verify heterogeneous offline and mock execution, and establish evidence for a permitted live pilot.",
+  "acceptance_criteria": ["Reproduce and preserve 42 baseline tests", "Deliver typed perception and independently verified dynamic mock forms", "Run a 100-entry heterogeneous benchmark in deterministic and AI-assisted modes", "Keep external form writes disabled without platform and owner approval", "Commit implementation and reproducible acceptance evidence locally"],
+  "allowed_write_scope": ["hermes", "tests", "scripts", "docs", "reports", "README.md", "pyproject.toml"],
+  "risk": "high",
+  "difficulty": "deep",
+  "decision": {"planning": "deep", "context_depth": "dependency", "verification_depth": "full", "delegation": "none", "reason_codes": ["external-action-boundary", "state-recovery", "browser-fixture-generalization"]},
+  "boundary": "Keep the legacy ATS fixtures and public listing readers operational. Exercise new generic browser execution against controlled forms with an independent fixture-side receipt. Explicitly distinguish the owner-controlled rehearsal from live permission and evidence."
+}

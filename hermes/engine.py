@@ -1,15 +1,20 @@
 from contextlib import ExitStack
+from dataclasses import asdict
+from datetime import datetime, timedelta
 from typing import Callable
 from urllib.parse import urlsplit
 
-from playwright.sync_api import Browser, Error as BrowserError, sync_playwright
+from playwright.sync_api import Browser, Error as BrowserError, Page, Playwright, sync_playwright
 
 from .adapters import ADAPTERS
 from .browser import BrowserOperator, Intervention, mock_session
 from .candidate import match_job, select_resume
+from .fixtures_m4 import GenericFixture, fixture_case
+from .generic_operator import BrowserLimits, Challenge, GenericOperator, Observed
 from .ingestion import detect
 from .mock_portal import MockPortal
-from .models import Availability, Job, Mode, State, Weights
+from .models import Availability, Job, Mode, State, Weights, utcnow
+from .provider import ProviderConfig, build_provider
 from .security import MOCK_HOST, UnsafeURL, sha256
 from .store import SUBMISSION, Conflict, Store
 
@@ -20,22 +25,36 @@ class TemporaryListing(RuntimeError):
 
 class Engine:
     def __init__(self, store: Store, channel: str | None = "chrome", weights: Weights | None = None,
-                 fault: Callable[[str], None] | None = None):
+                 fault: Callable[[str], None] | None = None, *, semantic: bool = False,
+                 provider_config: ProviderConfig | None = None, limits: BrowserLimits | None = None,
+                 headless: bool = True, challenge: Challenge | None = None,
+                 observer: Callable[[str, GenericFixture], Observed | None] | None = None,
+                 review_seconds: int = 0, prepare_only: bool = False):
         self.store = store
         self.channel = channel
         self.weights = weights or Weights()
         self.fault = fault
+        self.semantic = semantic
+        self.provider_config = provider_config
+        self.limits = limits
+        self.headless = headless
+        self.challenge = challenge
+        self.observer = observer
+        self.review_seconds = review_seconds
+        self.prepare_only = prepare_only
 
     def run(self, only: str | None = None) -> list[dict]:
         with self.store.worker(), ExitStack() as resources:
             self.store.recover()
             browser: Browser | None = None
+            playwright: Playwright | None = None
 
             def get_browser() -> Browser:
-                nonlocal browser
+                nonlocal browser, playwright
                 if browser is None or not browser.is_connected():
-                    playwright = resources.enter_context(sync_playwright())
-                    browser = playwright.chromium.launch(channel=self.channel, headless=True, chromium_sandbox=True, timeout=15_000)
+                    if playwright is None:
+                        playwright = resources.enter_context(sync_playwright())
+                    browser = playwright.chromium.launch(channel=self.channel, headless=self.headless, chromium_sandbox=True, timeout=15_000)
                     resources.callback(browser.close)
                 return browser
 
@@ -66,9 +85,23 @@ class Engine:
                 self._extract(app, job)
                 store.move(app, State.UNSUPPORTED, "live-form-execution-disabled")
                 return
-            portal = MockPortal(adapter, url, store)
-            with mock_session(browser(), portal) as page:
-                operator = BrowserOperator(page, adapter, portal)
+            case = fixture_case(url)
+            portal = GenericFixture(adapter, url, store, case) if case is not None else MockPortal(adapter, url, store)
+            session_key = f"m4-session:{app}"
+            stored = store.private_setting(session_key) if isinstance(portal, GenericFixture) else None
+            fresh = bool(stored and stored["url"] == url and datetime.fromisoformat(stored["expires"]) > utcnow())
+            if isinstance(portal, GenericFixture):
+                portal.owner_interaction = self.challenge is not None
+                portal.session_active = fresh
+            provider = build_provider(self.provider_config) if case is not None else None
+            with mock_session(browser(), portal, stored["storage"] if fresh else None) as page:
+                operator: BrowserOperator
+                if isinstance(portal, GenericFixture):
+                    operator = GenericOperator(page, adapter, portal, semantic=self.semantic, provider=provider, limits=self.limits,
+                                               observed=self.observer(app, portal) if self.observer else None,
+                                               challenge=self._session_callback(session_key, url))
+                else:
+                    operator = BrowserOperator(page, adapter, portal)
                 job = operator.extract(url)
                 self._extract(app, job)
                 candidate = store.profile(synthetic=True)
@@ -88,11 +121,29 @@ class Engine:
                 form = operator.enter()
                 store.move(app, State.FORM_DISCOVERED)
                 store.move(app, State.FORM_IN_PROGRESS)
-                prepared = operator.prepare(form, job, candidate, resume, document)
+                try:
+                    prepared = operator.prepare(form, job, candidate, resume, document)
+                finally:
+                    if provider:
+                        key = f"m4-usage:{app}"
+                        usage = asdict(provider.usage)
+                        previous = store.private_setting(key) or {}
+                        for metric in ("calls", "input_tokens", "output_tokens", "failures", "estimated_cost"):
+                            if usage[metric] is not None:
+                                usage[metric] += previous.get(metric) or 0
+                        store.set_private_setting(key, usage)
                 manifest = sha256((job.model_dump_json() + match.model_dump_json() + prepared.model_dump_json()).encode())
                 store.metadata(app, manifest=manifest, prepared=prepared)
                 store.move(app, State.FORM_COMPLETED)
-                if row["mode"] == Mode.COPILOT:
+                if row["mode"] == Mode.COPILOT or self.prepare_only:
+                    if not self.headless and self.review_seconds:
+                        try:
+                            page.wait_for_timeout(self.review_seconds * 1000)
+                        except BrowserError:
+                            if not page.is_closed():
+                                raise
+                    if row["mode"] != Mode.COPILOT:
+                        store.move(app, State.APPROVAL_REQUIRED, "prepared-for-review")
                     return
                 self._fault("before-reservation")
                 store.move(app, State.READY_TO_SUBMIT)
@@ -112,7 +163,7 @@ class Engine:
         except Intervention as stop:
             state = State(store.get(app)["state"])
             if state in SUBMISSION:
-                store.move(app, State.SUBMISSION_AMBIGUOUS, "submission-interrupted")
+                store.intervene(app, State.SUBMISSION_AMBIGUOUS, stop.code, stop.question)
             elif state != State.CANCELLED:
                 store.intervene(app, stop.state, stop.code, stop.question)
         except BrowserError:
@@ -145,3 +196,17 @@ class Engine:
     def _fault(self, checkpoint: str) -> None:
         if self.fault:
             self.fault(checkpoint)
+
+    def _session_callback(self, key: str, url: str) -> Challenge | None:
+        if self.challenge is None:
+            return None
+        handler = self.challenge
+
+        def capture(page: Page, kind: str) -> bool:
+            if not handler(page, kind) or not page.url.endswith("/owner-session"):
+                return False
+            self.store.set_private_setting(key, {"url": url, "expires": (utcnow() + timedelta(minutes=20)).isoformat(),
+                                                 "storage": page.context.storage_state()})
+            return True
+
+        return capture

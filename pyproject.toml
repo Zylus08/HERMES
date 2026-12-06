@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8,<10", "hypothesis>=6,<7"]
+test = ["pytest>=8,<10", "hypothesis>=6,<7", "psutil>=5.9,<9"]
 
 [project.scripts]
 hermes = "hermes.cli:main"

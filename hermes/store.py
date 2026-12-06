@@ -11,7 +11,7 @@ from uuid import UUID, uuid4
 
 from .candidate import MAX_DOCUMENT, extract_document, read_bounded, staged_claims
 from .ingestion import normalize
-from .models import CandidateProfile, Job, Match, Mode, Prepared, Resume, Role, StandingGrant, State, utcnow
+from .models import CandidateProfile, Job, Match, Mode, Prepared, REVIEW_ONLY, Resume, Role, ScreeningAnswer, StandingGrant, State, utcnow
 from .security import MOCK_HOST, seal, sha256, unseal
 
 
@@ -224,6 +224,8 @@ class Store:
     def metadata(self, app: str, *, job: Job | None = None, match: Match | None = None,
                  manifest: str | None = None, prepared: Prepared | None = None) -> None:
         with self.connect(write=True) as db:
+            if manifest is not None:
+                db.execute("UPDATE grants SET revoked=1 WHERE app=? AND manifest<>?", (app, manifest))
             db.execute("""
                 UPDATE applications SET job=COALESCE(?,job), match=COALESCE(?,match), manifest=COALESCE(?,manifest),
                     prepared=COALESCE(?,prepared) WHERE id=?
@@ -255,6 +257,43 @@ class Store:
     def stopped(self) -> bool:
         with self.connect() as db:
             return self._stopped(db)
+
+    def set_private_setting(self, key: str, payload: object) -> None:
+        with self.connect(write=True) as db:
+            db.execute("INSERT OR REPLACE INTO settings VALUES (?,?)", (key, seal(json.dumps(payload).encode())))
+
+    def private_setting(self, key: str) -> Any:
+        with self.connect() as db:
+            row = db.execute("SELECT value FROM settings WHERE id=?", (key,)).fetchone()
+        return json.loads(unseal(row[0])) if row else None
+
+    def revoke_session(self, app: str) -> None:
+        with self.connect(write=True) as db:
+            self._row(db, app)
+            db.execute("DELETE FROM settings WHERE id=?", (f"m4-session:{app}",))
+
+    @staticmethod
+    def _session_current(db: sqlite3.Connection, app: str, url: str) -> bool:
+        row = db.execute("SELECT value FROM settings WHERE id=?", (f"m4-session:{app}",)).fetchone()
+        if not row:
+            return False
+        session = json.loads(unseal(row[0]))
+        return bool(session["url"] == url and datetime.fromisoformat(session["expires"]) > utcnow())
+
+    def record_screening_answer(self, app: str, answer: ScreeningAnswer) -> int:
+        row = self.get(app)
+        job = row["job"]
+        intervention = self.intervention(app)
+        if (urlsplit(row["url"]).hostname != MOCK_HOST or not job or row["state"] != State.HUMAN_INPUT_REQUIRED
+                or not intervention["question"] or answer.question != intervention["question"]
+                or answer.category in REVIEW_ONLY or answer.sensitivity == "sensitive"):
+            raise Conflict("Answer corrections require this application's unresolved question and reviewed, reusable facts")
+        profile = self.profile(synthetic=True)
+        if not set(answer.facts) <= {fact.id for fact in profile.facts if fact.current() and fact.sensitivity != "sensitive"}:
+            raise Conflict("The answer requires current, non-sensitive verified fact references")
+        approved = answer.model_copy(update={"scope": job["key"], "reuse": "exact", "equivalents": ()})
+        existing = tuple(item for item in profile.answers if (item.question, item.scope) != (approved.question, approved.scope))
+        return self.save_profile(profile.model_copy(update={"answers": (*existing, approved)})).revision
 
     def profile(self, synthetic: bool = False) -> CandidateProfile:
         with self.connect() as db:
@@ -317,8 +356,10 @@ class Store:
             row = self._row(db, app)
             if row["state"] != State.APPROVAL_REQUIRED or row["mode"] != Mode.SUPERVISED or not row["manifest"]:
                 raise Conflict("Application has no supervised approval checkpoint")
-            db.execute("INSERT INTO grants(id,app,manifest,expires,remaining) VALUES (?,?,?,?,1)",
-                       (grant, app, row["manifest"], (utcnow() + timedelta(minutes=30)).isoformat()))
+            approved = utcnow()
+            db.execute("INSERT INTO grants(id,app,manifest,scope,expires,remaining) VALUES (?,?,?,?,?,1)",
+                       (grant, app, row["manifest"], json.dumps({"approved_at": approved.isoformat(), "scope": "mock-application"}),
+                        (approved + timedelta(minutes=30)).isoformat()))
             self._move(db, app, State.QUEUED, "approval-recorded")
         return grant
 
@@ -345,6 +386,12 @@ class Store:
                     or row["state"] != State.READY_TO_SUBMIT or row["manifest"] != manifest
                     or match.hard_failures or match.hard_unknown or job.key != prepared.job_key):
                 return None
+            binding = prepared.submission_scope
+            if binding is not None and (binding.employer != job.employer or binding.job_key != job.key or binding.job_url != row["url"]
+                                        or binding.destination != row["url"] + "/submit" or binding.declarations):
+                return None
+            if binding and binding.session_required and not self._session_current(db, app, row["url"]):
+                return None
             current_revision = db.execute("SELECT MAX(revision) FROM profiles WHERE synthetic=1").fetchone()[0]
             if current_revision != prepared.profile_revision:
                 return None
@@ -353,7 +400,7 @@ class Store:
                     continue
                 if row["mode"] == Mode.SUPERVISED:
                     allowed = grant["app"] == app and grant["manifest"] == manifest
-                elif not grant["scope"]:
+                elif grant["app"] or not grant["scope"]:
                     allowed = False
                 else:
                     scope = StandingGrant.model_validate_json(grant["scope"])
@@ -373,14 +420,22 @@ class Store:
         with self.connect(write=True) as db:
             if self._stopped(db):
                 return None
-            result = db.execute("""
-                UPDATE attempts SET request_admitted=1 WHERE id=? AND request_admitted=0
-                AND EXISTS (SELECT 1 FROM grants g WHERE g.id=attempts.grant_id AND g.revoked=0
-                    AND julianday(g.expires)>julianday(?))
-                RETURNING data
-                """, (attempt, utcnow().isoformat()))
-            row = result.fetchone()
-            return Prepared.model_validate_json(unseal(row[0])) if row else None
+            row = db.execute("""
+                SELECT a.data, a.app, p.url FROM attempts a JOIN grants g ON g.id=a.grant_id
+                JOIN applications p ON p.id=a.app
+                WHERE a.id=? AND a.request_admitted=0 AND g.revoked=0 AND julianday(g.expires)>julianday(?)
+                AND p.state=?
+                """, (attempt, utcnow().isoformat(), State.SUBMISSION_IN_PROGRESS)).fetchone()
+            if not row or urlsplit(row["url"]).hostname != MOCK_HOST:
+                return None
+            prepared = Prepared.model_validate_json(unseal(row["data"]))
+            if db.execute("SELECT MAX(revision) FROM profiles WHERE synthetic=1").fetchone()[0] != prepared.profile_revision:
+                return None
+            scope = prepared.submission_scope
+            if scope and scope.session_required and not self._session_current(db, row["app"], row["url"]):
+                return None
+            db.execute("UPDATE attempts SET request_admitted=1 WHERE id=?", (attempt,))
+            return prepared
 
     def record_receipt(self, attempt: str, job_key: str) -> str:
         reference = f"HERMES-{uuid4().hex.upper()}"

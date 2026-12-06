@@ -1,7 +1,7 @@
 import re
 from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import Iterator, Literal
+from typing import Any, Iterator, Literal
 from urllib.parse import urljoin, urlsplit
 
 from playwright.sync_api import Browser, Locator, Page, Route
@@ -95,8 +95,8 @@ def choose(field: Field, candidate: CandidateProfile, job: Job) -> FieldAction |
 
 
 @contextmanager
-def mock_session(browser: Browser, portal: MockPortal) -> Iterator[Page]:
-    context = browser.new_context(service_workers="block", accept_downloads=False, permissions=[])
+def mock_session(browser: Browser, portal: MockPortal, storage_state: Any = None) -> Iterator[Page]:
+    context = browser.new_context(service_workers="block", accept_downloads=False, permissions=[], storage_state=storage_state)
     context.set_default_timeout(3500)
     context.set_default_navigation_timeout(6500)
     try:
@@ -107,7 +107,8 @@ def mock_session(browser: Browser, portal: MockPortal) -> Iterator[Page]:
             request = route.request
             parsed = urlsplit(request.url)
             if (f"{parsed.scheme}://{parsed.netloc}" != ORIGIN or parsed.query or parsed.fragment
-                    or request.resource_type != "document" or request.frame != page.main_frame):
+                    or request.resource_type != "document"
+                    or (request.frame != page.main_frame and not portal.frame_allowed(parsed.path))):
                 route.abort()
                 return
             if request.method == "GET":
@@ -129,7 +130,8 @@ def mock_session(browser: Browser, portal: MockPortal) -> Iterator[Page]:
             else:
                 route.abort()
                 return
-            route.fulfill(status=response.status, headers={"Content-Security-Policy": POLICY,
+            policy = POLICY.replace("frame-ancestors 'none'", "frame-src 'self'; frame-ancestors 'self'") if portal.frame_allowed(portal.path + "/frame") else POLICY
+            route.fulfill(status=response.status, headers={"Content-Security-Policy": policy,
                                                            "Referrer-Policy": "no-referrer", "Cache-Control": "no-store"},
                           content_type="text/html; charset=utf-8", body=response.body)
 

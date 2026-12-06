@@ -233,6 +233,8 @@ class AnswerUsed(Model):
     question: str
     value: str
     submitted_value: str | None = None
+    submitted_values: tuple[str, ...] | None = None
+    resolution: str = "deterministic"
     category: Category
     facts: tuple[UUID, ...]
     answer_id: UUID | None = None
@@ -244,3 +246,15 @@ class Prepared(Model):
     resume: Resume
     fields: tuple[str, ...]
     answers: tuple[AnswerUsed, ...]
+    submission_scope: "SubmissionScope | None" = None
+
+
+class SubmissionScope(Model):
+    employer: str
+    job_key: str
+    job_url: str
+    form_url: str
+    destination: str
+    submission_scope: Literal["mock-application"] = "mock-application"
+    declarations: tuple[str, ...] = ()
+    session_required: bool = False

@@ -55,6 +55,9 @@ class MockPortal:
         self.attempt: str | None = None
         self.job_key = f"mock:{self.path}"
 
+    def frame_allowed(self, path: str) -> bool:
+        return False
+
     def get(self, path: str) -> Response:
         if path not in {self.path, self.path + "/application", self.path + "/listing"} or self.scenario not in SCENARIOS:
             return page("<h1>Fixture missing</h1>", 404)
