@@ -1,0 +1,27 @@
+{
+  "provider": "openai-compatible",
+  "model": "gpt-4.1-mini",
+  "host": "api.openai.com",
+  "credential_environment_variable": "OPENAI_API_KEY",
+  "labels_allowed": true,
+  "state": "UNAVAILABLE",
+  "usage": {
+    "calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "failures": 1,
+    "estimated_cost": null,
+    "last_error": "provider-http-401"
+  },
+  "cases": [
+    {
+      "scenario": "unfamiliar-email",
+      "typed_response": false,
+      "matching_field": false,
+      "review_requested": null,
+      "fact_claim_supplied": false
+    }
+  ],
+  "candidate_data_transmitted": false,
+  "local_context_guard": true
+}
