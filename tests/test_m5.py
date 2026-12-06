@@ -45,7 +45,13 @@ def test_public_url_families_without_permitting_transfers(url, family, identity)
 
 @pytest.fixture
 def established(tmp_path):
-    ledger = ApplicantLedger(Store(tmp_path / "applicant.sqlite3"))
+    ledger, permission = complex_applicant(Store(tmp_path / "applicant.sqlite3"))
+    app = intake(ledger, [permission.posting_url])["applications"][0]["id"]
+    return ledger, permission, app
+
+
+def complex_applicant(store):
+    ledger = ApplicantLedger(store)
     values = {"name": "Taylor Example", "email": "taylor@example.invalid", "address.0.street": "12 Example Way",
               "address.0.country": "USA", "address.0.region": "CA", "employment.0.company": "Example Systems",
               "employment.0.start": "2022-07-09", "employment.1.company": "Archive Lab", "education.0.school": "Example University",
@@ -61,8 +67,7 @@ def established(tmp_path):
                                    expires_at=utcnow() + timedelta(hours=1), operations=frozenset({"inspect", "fill", "submit", "session", "auth"}),
                                    receipt_id="receipt", receipt_prefix="COMPLEX-", cookie_names=("owner_session",))
     ledger.register(permission)
-    app = intake(ledger, [permission.posting_url])["applications"][0]["id"]
-    return ledger, permission, app
+    return ledger, permission
 
 
 def _owner(page):

@@ -9,8 +9,10 @@ from .adapters import ADAPTERS
 from .applicant_ledger import ApplicantLedger
 from .applicant_packet import private_export
 from .applicant_policy import BrowserBlocked, BrowserPermission, Level
+from .career_documents import generate, recommend
 from .candidate import match_job, select_resume
-from .models import Availability, Job, Role, State, Weights
+from .job_intelligence import evaluate, extract, role_for
+from .models import Availability, CandidateProfile, Job, Role, State, Weights
 from .portal_catalog import recognize
 from .resolver import Resolution, resolve, sanitize
 from .security import RemoteUnavailable, UnsafeURL, sha256
@@ -34,8 +36,10 @@ def _unrecognized_job(url: str, key: str, employer: str, role: Role | None) -> J
                role=role.value if role else "Role awaiting review", category=role, availability=Availability.UNKNOWN)
 
 
-def _artifact(ledger: ApplicantLedger, job: Job, role: Role | None, handoff: str) -> dict:
-    owner = ledger.store.profile()
+def _artifact(owner: CandidateProfile, job: Job, role: Role | None, handoff: str, weights: Weights | None = None,
+              description_origin: str = "public-listing") -> dict:
+    job = job.model_copy(update={"category": role or role_for(job)})
+    role = job.category
     facts = owner.general_facts()
     resume = select_resume(owner, role) if role is not None else None
     fit = match_job(job, owner, Weights())
@@ -55,11 +59,22 @@ def _artifact(ledger: ApplicantLedger, job: Job, role: Role | None, handoff: str
     elif resume is None:
         unresolved.append("Register a verified résumé for the target role")
     if not job.requirements:
-        unresolved.append("Review job requirements. The public listing did not supply verified structured eligibility rules")
-    return {"posting": job.model_dump(mode="json"), "portal_family": recognize(handoff).family, "handoff_url": handoff, "profile_revision": owner.revision,
+        unresolved.append("Review source job requirements and any uncertain interpretations")
+    analysis = extract(job)
+    match = evaluate(job, analysis, owner, weights=weights)
+    verified_ids = {item.id for item in facts.values() if item.sensitivity != "sensitive"}
+    exact_answers = [row for row in exact_answers if set(row["facts"]) <= {str(identity) for identity in verified_ids}]
+    drafts = [generate(job, analysis, owner, match, kind="cover-letter", length="short").model_dump(mode="json")] if owner.revision and job.description else []
+    documents = list(dict.fromkeys(str(item.value) for item in analysis.criteria if item.category == "document"))
+    return {"posting": job.model_dump(mode="json"), "portal_family": recognize(handoff).family, "handoff_url": handoff,
+            "profile_revision": owner.revision, "description_origin": description_origin,
             "selected_role": role, "resume": resume.model_dump(mode="json") if resume else None, "facts": verified,
             "reviewed_job_answers": exact_answers, "draft_for_review": draft, "match": fit.model_dump(mode="json"),
-            "compatibility_assessed": bool(job.requirements), "unresolved": unresolved, "candidate_data_transmitted": False}
+            "analysis": analysis.model_dump(mode="json"), "intelligence": match.model_dump(mode="json"),
+            "resume_recommendation": recommend(job, owner, match), "supporting_drafts": drafts,
+            "required_documents": documents or ["Review the portal’s document requirements"],
+            "compatibility_assessed": any(item.priority != "information" for item in analysis.criteria) or bool(job.requirements),
+            "unresolved": list(dict.fromkeys([*unresolved, *match.missing_information])), "candidate_data_transmitted": False}
 
 
 def intake(ledger: ApplicantLedger, sources: list[str], *, role: Role | None = None,
@@ -107,11 +122,50 @@ def intake(ledger: ApplicantLedger, sources: list[str], *, role: Role | None = N
                 state, reason = State.AUTHENTICATION_REQUIRED, "posting-requires-owner-authentication"
             elif offer.availability == Availability.TEMPORARY:
                 state, reason = State.FAILED_RETRYABLE, "posting-temporarily-unavailable"
-            apps.append(ledger.add(batch, offer.key, offer.url, permission, level, state, reason, _artifact(ledger, offer, selected_role, handoff)))
+            apps.append(ledger.add(batch, offer.key, offer.url, permission, level, state, reason, _artifact(profile, offer, selected_role, handoff)))
         except (UnsafeURL, RemoteUnavailable, BrowserBlocked) as error:
             # Never echo the raw rejected input, which can contain credential fragments.
             apps.append({"result": "blocked", "level": Level.L0, "reason": str(error)})
     return {"batch": batch, "applications": apps}
+
+
+def analyze_batch(ledger: ApplicantLedger, rows: list[dict], *, prepare: bool = False, weights: Weights | None = None,
+                  description: str | None = None, role: Role | None = None, provider=None) -> list[dict]:
+    if description is not None and len(rows) != 1:
+        raise ValueError("A description file must be scoped to one applicant ID")
+    owner = ledger.store.profile()
+    results = []
+    for row in rows:
+        identity = row["id"]
+        try:
+            old = ledger.review(identity)["checklist"]
+            if not old.get("posting"):
+                raise BrowserBlocked("Posting preparation is unavailable after data deletion")
+            job = Job.model_validate(old["posting"])
+            target_role = job.category
+            origin = old.get("description_origin", "previously-stored")
+            if role:
+                if row["permission"] and ledger.permission(identity).role != role:
+                    raise BrowserBlocked("The selected role differs from this application’s reviewed permission")
+                target_role = role
+            if description is not None:
+                job = job.model_copy(update={"description": description})
+                origin = "owner-supplied"
+            if target_role != job.category:
+                job = job.model_copy(update={"category": target_role})
+            if prepare:
+                updated = _artifact(owner, job, target_role, old["handoff_url"], weights, origin)
+                invalidate = old["profile_revision"] != owner.revision or old["posting"] != updated["posting"]
+                ledger.refresh_checklist(identity, updated, invalidate=invalidate)
+                result = {key: updated[key] for key in ("analysis", "intelligence", "resume", "unresolved", "required_documents")}
+            else:
+                analysis = extract(job, provider if origin == "public-listing" else None)
+                match = evaluate(job, analysis, owner, weights=weights)
+                result = {"analysis": analysis.model_dump(mode="json"), "intelligence": match.model_dump(mode="json")}
+            results.append({"id": identity, "result": "prepared" if prepare else "matched", **result})
+        except (BrowserBlocked, ValueError) as error:
+            results.append({"id": identity, "result": "blocked", "reason": str(error)})
+    return results
 
 
 def export_resume(ledger: ApplicantLedger, app: str, target: Path) -> dict:

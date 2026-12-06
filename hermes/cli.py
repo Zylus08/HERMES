@@ -11,7 +11,7 @@ from playwright.sync_api import Error as BrowserError, Page
 from pydantic import ValidationError
 
 from .candidate import read_bounded
-from . import applicant_cli
+from . import applicant_cli, career_cli
 from .applicant_policy import BrowserBlocked
 from .engine import Engine
 from .fixtures_m4 import fixture_case, seed_m4_profile
@@ -105,6 +105,7 @@ def parser() -> argparse.ArgumentParser:
     demo.add_argument("--approve-mock", action="store_true", help="Authorize only the demo fixture submissions")
     operations.parser(sub)
     applicant_cli.parser(sub)
+    career_cli.parser(sub)
     return top
 
 
@@ -113,6 +114,8 @@ def dispatch(args: argparse.Namespace, store: Store) -> object:
     command = args.command
     if command == "applicant":
         return applicant_cli.dispatch(args, store)
+    if command in career_cli.NAMES:
+        return career_cli.dispatch(args, store)
     if command in operations.NAMES:
         return operations.dispatch(args, store)
     if command == "enqueue":

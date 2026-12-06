@@ -8,10 +8,11 @@ from .applicant_browser import NativeOperator
 from .applicant_ledger import ApplicantLedger
 from .applicant_packet import packet
 from .applicant_policy import BrowserBlocked, BrowserPermission
-from .applicant_workflow import export_resume, intake
+from .applicant_workflow import analyze_batch, export_resume, intake
 from .candidate import read_bounded
 from .ingestion import read_urls
-from .models import Role
+from .models import Role, Weights
+from .provider import build_provider
 from .provider_setup import config_for
 from .resolver import sanitize
 from .store import Store
@@ -36,6 +37,16 @@ def parser(sub) -> None:
         command = operations.add_parser(name)
         command.add_argument("id", nargs="?", type=UUID)
         command.add_argument("--batch", type=UUID)
+    for name in ("match", "prepare"):
+        operation = operations.add_parser(name, help="Evaluate verified evidence and prepare private applicant materials")
+        operation.add_argument("id", nargs="?", type=UUID)
+        operation.add_argument("--batch", type=UUID)
+        operation.add_argument("--weights", type=Path)
+        if name == "prepare":
+            operation.add_argument("--description", type=Path)
+            operation.add_argument("--role", type=Role, choices=list(Role))
+        else:
+            operation.add_argument("--configured-provider", action="store_true")
     grant = operations.add_parser("approve", help="Record separate owner consent for an exact reviewed action plan")
     grant.add_argument("id", nargs="?", type=UUID)
     grant.add_argument("--batch", type=UUID)
@@ -108,7 +119,7 @@ def dispatch(args, store: Store) -> object:
             return {"registered": permission.id, "job_key": permission.key}
         ledger.revoke(args.permission_id)
         return {"revoked": args.permission_id}
-    if name in {"work", "review", "report", "approve"}:
+    if name in {"work", "review", "report", "approve", "match", "prepare"}:
         app, batch = _selection(args)
         if name == "work":
             if args.interactive_auth and args.headless:
@@ -124,6 +135,12 @@ def dispatch(args, store: Store) -> object:
             return [ledger.review(row["id"]) for row in rows]
         if name == "report":
             return [ledger.report(row["id"]) for row in rows]
+        if name in {"match", "prepare"}:
+            weights = Weights.model_validate_json(read_bounded(args.weights)) if args.weights else None
+            provider = build_provider(config_for(store)) if getattr(args, "configured_provider", False) else None
+            description = read_bounded(args.description).decode("utf-8-sig")[:30_000] if getattr(args, "description", None) else None
+            return analyze_batch(ledger, rows, prepare=name == "prepare", weights=weights, description=description,
+                                 role=getattr(args, "role", None), provider=provider)
         submit = args.confirm == "SUBMIT-REVIEWED-FORM"
         if app:
             if len(args.manifest) != 1:

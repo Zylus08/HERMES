@@ -86,7 +86,7 @@ def delete_owner_data(store: Store) -> dict:
             db.execute("DELETE FROM profiles WHERE synthetic=0")
             db.execute("DELETE FROM assets WHERE synthetic=0")
             db.execute("DELETE FROM staging")
-            db.execute("DELETE FROM settings WHERE id IN ('owner-preferences','owner-provider-configuration') OR id LIKE 'm4-session:%' OR id LIKE 'm47-session:%'")
+            db.execute("DELETE FROM settings WHERE id IN ('owner-preferences','owner-provider-configuration') OR id LIKE 'm4-session:%' OR id LIKE 'm47-session:%' OR id LIKE 'm6-intervention:%' OR id LIKE 'm6-draft:%'")
             db.execute("UPDATE live_owner_grants SET revoked=1,scopes=?", (seal(b"{}"),))
             db.execute("UPDATE live_attempts SET evidence=NULL")
             db.execute("UPDATE live_applications SET prepared=NULL,manifest=NULL")

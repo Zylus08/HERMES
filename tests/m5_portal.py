@@ -29,7 +29,7 @@ FORM = '''<main data-job-id="complex"><h1>Systems engineer</h1><p>Returning appl
 <button type="button" data-next>Next</button></section>
 <section data-application-step="screening" hidden><fieldset><legend>Screening</legend><label>City <input name="city" required></label>
 <div id="condition" hidden><label>Earliest start date <input type="date" name="start" required></label></div></fieldset>
-<fieldset><legend>Disclosures</legend><p>Voluntary questions are completed by the applicant when requested.</p>VOLUNTARY</fieldset>
+<div>CONTEXTUAL</div><fieldset><legend>Disclosures</legend><p>Voluntary questions are completed by the applicant when requested.</p>VOLUNTARY</fieldset>
 <button type="button" data-next>Review application</button></section>
 <section data-application-step="review" hidden><h2>Review applicant details</h2><button type="submit">Submit application</button></section>
 </form></main><script>
@@ -59,12 +59,13 @@ EXPECTED = {"posting": b"complex", "candidate": b"Taylor Example", "street": b"1
 
 
 class ComplexPortal(Portal):
-    def __init__(self, resume, *, ambiguous=False, voluntary=False):
+    def __init__(self, resume, *, ambiguous=False, voluntary=False, contextual=False):
         super().__init__(resume)
         self.checkpoint = "account-creation"
         self.valid = False
         self.ambiguous = ambiguous
         self.voluntary = voluntary
+        self.contextual = contextual
 
     def transport(self, method, url, body, headers):
         result = super().transport(method, url, body, headers)
@@ -81,7 +82,8 @@ class ComplexPortal(Portal):
             pairs = [(part.get_param("name", header="content-disposition"), part.get_payload(decode=True)) for part in message.iter_parts()]
             received = dict(pairs)
             document = received.pop("document", b"")
-            self.valid = len(pairs) == len(received) + 1 and received == EXPECTED and sha256(document).hexdigest() == self.expected_hash
+            expected = {**EXPECTED, "relocation": b"Yes"} if self.contextual else EXPECTED
+            self.valid = len(pairs) == len(received) + 1 and received == expected and sha256(document).hexdigest() == self.expected_hash
             if not self.valid:
                 return 422, page("Different application"), None
             if self.ambiguous:
@@ -99,5 +101,6 @@ class ComplexPortal(Portal):
             return 200, page('<h1>Existing profile</h1><a href="/complex/form">Continue to application</a>'), "owner_session=workday-test; Path=/; Secure; HttpOnly; SameSite=Strict"
         if path == "/complex/form" and has_cookie:
             voluntary = '<label>Veteran status <input name="declaration" required></label>' if self.voluntary else ""
-            return 200, page(FORM.replace("VOLUNTARY", voluntary)), None
+            screening = '<label>Would you relocate to Bengaluru for a six-month internship?<input name="relocation" required></label>' if self.contextual else ""
+            return 200, page(FORM.replace("VOLUNTARY", voluntary).replace("CONTEXTUAL", screening)), None
         return 404, page("Missing application"), None

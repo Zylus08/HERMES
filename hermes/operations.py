@@ -8,6 +8,7 @@ from uuid import UUID
 from urllib.parse import urlsplit
 
 from .adapters import ADAPTERS
+from .applicant_ledger import ApplicantLedger
 from .candidate import read_bounded
 from .live import LiveEngine
 from .live_contract import Capability, LiveBlocked, OwnerPolicy, Scope
@@ -18,6 +19,7 @@ from .privacy import delete_owner_data, inspect_log, prune, retention
 from .provider_setup import config_for, configure, probe_provider, public_config
 from .resolver import resolve
 from .security import MOCK_HOST, RemoteUnavailable, UnsafeURL
+from .screening import inbox
 from .store import Store
 
 
@@ -34,7 +36,8 @@ def parser(sub) -> None:
     report = sub.add_parser("report", help="Report a live application or batch and its receipt evidence")
     report.add_argument("id", nargs="?", type=UUID)
     report.add_argument("--batch", type=UUID)
-    sub.add_parser("interventions", help="Show blocked applications and outstanding human decisions")
+    interventions = sub.add_parser("interventions", help="Show blocked applications and outstanding human decisions")
+    interventions.add_argument("--screening", action="store_true", help="Group private contextual screening interventions")
     capability = sub.add_parser("live-capability", help="Manage explicitly documented tenant permissions")
     cap_sub = capability.add_subparsers(dest="operation", required=True)
     cap_sub.add_parser("schema")
@@ -175,8 +178,12 @@ def dispatch(args: argparse.Namespace, store: Store) -> object:
         ledger.change_scope(str(args.id), args.scope)
         return ledger.get(str(args.id))
     if command == "interventions":
+        if args.screening:
+            return inbox(store)
         return [row for row in (*store.applications(), *ledger.list()) if row["state"] in INTERVENTIONS]
     app, batch = single_or_batch(args)
     if command == "execute":
         return LiveEngine(ledger).run(app=app, batch=batch, submit=True)
-    return [ledger.report(row["id"]) for row in ledger.list(batch, app)]
+    native = ApplicantLedger(store)
+    return [*(ledger.report(row["id"]) for row in ledger.list(batch, app)),
+            *(native.report(row["id"]) for row in native.rows(batch, app))]

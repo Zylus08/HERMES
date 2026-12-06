@@ -82,3 +82,7 @@ The default database is `%LOCALAPPDATA%\HERMES\hermes.sqlite3`. Keep personal so
 - [M4.7 platform capability matrix](docs/m47-platform-matrix.md)
 - [M4.7 security review](docs/m47-security.md)
 - [M4.7 verification evidence](reports/m47-evaluation.md)
+- [M5 platform matrix and complex workflows](docs/m5-complex-applications.md)
+- [M5–M6 owner quick-start](docs/m6-owner-guide.md)
+- [M5–M6 security review](docs/m56-security.md)
+- [M5–M6 verification evidence](reports/m56-evaluation.md)

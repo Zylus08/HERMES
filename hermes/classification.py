@@ -6,6 +6,7 @@ from .complex_forms import GROUP, normalize
 from .models import AnswerUsed, CandidateProfile, Category, Fact, Job, REVIEW_ONLY, ScreeningAnswer
 from .perception import Control
 from .provider import ClassifierProvider, Embeddings, Hint, LocalEmbeddings
+from .screening import denied, permits, protected
 
 
 ALIASES = {
@@ -104,7 +105,7 @@ class Resolver:
     def _resolve(self, control: Control) -> Resolution:
         label = normalized_question(control.label)
         evidence = f"{label} {control.context} {control.legend}"
-        if control.sensitivity == "review" or PROMPT.search(evidence) or THIRD_PARTY.search(evidence):
+        if control.sensitivity == "review" or PROMPT.search(evidence) or THIRD_PARTY.search(evidence) or protected(control.label, control.context) or denied(self.candidate, control):
             return Resolution("review", "intervention")
         exact = [key for key, aliases in ALIASES.items() if label in {normalized_question(value) for value in aliases}]
         matching = [entry for entry in self.candidate.answers if self._reviewed(entry, control)]
@@ -145,8 +146,10 @@ class Resolver:
 
     def _reviewed(self, entry: ScreeningAnswer, control: Control) -> bool:
         if (entry.category in REVIEW_ONLY or entry.sensitivity == "sensitive" or (entry.scope and entry.scope != self.job.key)
-                or not set(entry.facts) <= {fact.id for fact in self.candidate.facts if fact.current()}):
+                or not set(entry.facts) <= {fact.id for fact in self.candidate.facts if fact.current() and fact.sensitivity != "sensitive"}):
             return False
+        if entry.approval:
+            return permits(entry, self.job, control)
         question = normalized_question(control.label)
         if question == normalized_question(entry.question):
             return True

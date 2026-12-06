@@ -56,6 +56,14 @@ REVIEW_ONLY = {Category.LEGAL, Category.DEMOGRAPHIC, Category.UNKNOWN}
 FactValue = str | bool | int | FiniteFloat | tuple[str, ...]
 
 
+class DocumentEvidence(Model):
+    document: str = Field(min_length=1, max_length=260)
+    sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    line: int = Field(ge=1)
+    excerpt: str = Field(min_length=1, max_length=1800)
+    json_pointer: str | None = None
+
+
 class Fact(Model):
     id: UUID = Field(default_factory=uuid4)
     key: str = Field(pattern=r"^[a-z][a-z0-9_.-]{0,79}$")
@@ -66,6 +74,7 @@ class Fact(Model):
     sensitivity: Literal["personal", "sensitive", "public"] = "personal"
     context: str = Field(default="general", min_length=1, max_length=150)
     expires_at: AwareDatetime | None = None
+    evidence: DocumentEvidence | None = None
 
     @model_validator(mode="after")
     def check_verification(self) -> "Fact":
@@ -77,6 +86,20 @@ class Fact(Model):
 
     def current(self) -> bool:
         return self.verified and (self.expires_at is None or self.expires_at > utcnow())
+
+
+class ScreeningScope(Model):
+    mode: Literal["once", "equivalent", "employer", "role", "context", "never"]
+    job: str
+    employer: str
+    role: Role | None
+    intent: str
+    location: str = ""
+    duration_months: int | None = None
+    employment_type: str = ""
+    compensation: str = ""
+    field_context: str = ""
+    expires_at: AwareDatetime | None = None
 
 
 class ScreeningAnswer(Model):
@@ -92,6 +115,7 @@ class ScreeningAnswer(Model):
     confidence: Literal[1] = 1
     verified_at: AwareDatetime
     reuse: Literal["exact", "reviewed-equivalents"] = "exact"
+    approval: ScreeningScope | None = None
 
 
 class Resume(Model):
@@ -101,18 +125,28 @@ class Resume(Model):
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
 
 
+class EvidenceLink(Model):
+    source: UUID
+    relation: Literal["uses-skill", "produced", "supported-by", "demonstrates", "part-of"]
+    target: UUID
+
+
 class CandidateProfile(Model):
     revision: int = Field(default=0, ge=0)
     synthetic: bool = False
     facts: tuple[Fact, ...] = ()
     answers: tuple[ScreeningAnswer, ...] = ()
     resumes: tuple[Resume, ...] = ()
+    links: tuple[EvidenceLink, ...] = ()
+    screening_denials: tuple[ScreeningScope, ...] = ()
 
     @model_validator(mode="after")
     def check_references(self) -> "CandidateProfile":
         facts = {fact.id: fact for fact in self.facts}
         if len(facts) != len(self.facts):
             raise ValueError("Fact IDs must be unique")
+        if any(link.source == link.target or link.source not in facts or link.target not in facts for link in self.links):
+            raise ValueError("Evidence links require two distinct profile fact IDs")
         current = [(fact.key, fact.context) for fact in self.facts if fact.current()]
         if len(set(current)) != len(current):
             raise ValueError("Conflicting or duplicate verified facts require review")

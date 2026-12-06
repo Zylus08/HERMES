@@ -267,6 +267,11 @@ class Store:
             row = db.execute("SELECT value FROM settings WHERE id=?", (key,)).fetchone()
         return json.loads(unseal(row[0])) if row else None
 
+    def private_settings(self, prefix: str) -> list[dict]:
+        with self.connect() as db:
+            rows = db.execute("SELECT value FROM settings WHERE instr(id,?)=1 ORDER BY id", (prefix,)).fetchall()
+        return [json.loads(unseal(row[0])) for row in rows]
+
     def revoke_session(self, app: str) -> None:
         with self.connect(write=True) as db:
             self._row(db, app)

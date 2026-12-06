@@ -23,6 +23,7 @@ from .provider import ProviderConfig, build_provider
 from .privacy import redact
 from .resolver import official, sanitize
 from .security import sha256
+from .screening import observe
 
 
 NEXT = re.compile(r"^(Apply|Start application|Continue|Continue to application|Continue to review|Next|Review application)$", re.I)
@@ -188,7 +189,7 @@ class NativeOperator:
                 if not served:
                     raise BrowserIntervention("Application page provenance could not be captured")
                 session = bridge.validated_cookies()
-                manifest, document = self._observe(page, form, permission, sha256(served.body), session)
+                manifest, document = self._observe(app, page, form, permission, sha256(served.body), session)
                 previous = self.ledger.get(app)["digest"]
                 self.ledger.save(app, manifest)
                 checkpoint("manifest-review", "resolve-missing-fields" if manifest.unresolved else "review-current-manifest", "owner-approval")
@@ -241,7 +242,7 @@ class NativeOperator:
         while not page.is_closed() and not self.ledger.store.stopped() and monotonic() < deadline:
             page.wait_for_timeout(200)
 
-    def _observe(self, page: Page, form: Locator, permission: BrowserPermission, document_digest: str,
+    def _observe(self, app: str, page: Page, form: Locator, permission: BrowserPermission, document_digest: str,
                  session: str) -> tuple[BrowserManifest, bytes]:
         target = _shape(form, page, permission)
         stages = _stages(form)
@@ -266,6 +267,8 @@ class NativeOperator:
             if action is None or field.locator_strategy != "form-control-name" or action.action == "upload" and resume is None:
                 if field.required or field.current or field.sensitivity == "review" or not field.enabled:
                     unresolved.append(field.label or field.name or "Unidentified control")
+                    if field.kind != "file" and field.label:
+                        observe(self.ledger.store, app, job, field)
                 continue
             if not field.enabled and field.visible:
                 unresolved.append(field.label or field.name)

@@ -148,6 +148,24 @@ class ApplicantLedger:
             self._move(db, app, State.HUMAN_INPUT_REQUIRED if manifest.unresolved else State.APPROVAL_REQUIRED,
                        "unresolved-applicant-controls" if manifest.unresolved else "prepared-browser-manifest-review-required")
 
+    def refresh_checklist(self, app: str, checklist: dict, *, invalidate: bool) -> None:
+        with self.store.connect(write=True) as db:
+            row = db.execute("SELECT state,reason FROM applicant_jobs WHERE id=?", (app,)).fetchone()
+            if not row or row["state"] in FINAL:
+                raise BrowserBlocked("An admitted or closed workflow cannot refresh its preparation")
+            revision = db.execute("SELECT MAX(revision) FROM profiles WHERE synthetic=0").fetchone()[0] or 0
+            if revision != checklist["profile_revision"]:
+                raise BrowserBlocked("Candidate profile changed while preparing the application. Review the current revision")
+            data = seal(json.dumps(checklist, default=str).encode())
+            db.execute("UPDATE applicant_jobs SET checklist=? WHERE id=?", (data, app))
+            if invalidate:
+                db.execute("UPDATE applicant_jobs SET draft=NULL,digest=NULL WHERE id=?", (app,))
+                db.execute("DELETE FROM applicant_grants WHERE app=?", (app,))
+            if invalidate and row["reason"] != "owner-paused" and row["state"] in {
+                State.APPROVAL_REQUIRED, State.FORM_COMPLETED, State.APPLICATION_PREPARED, State.HUMAN_INPUT_REQUIRED, State.JOB_EXTRACTED,
+            }:
+                self._move(db, app, State.APPLICATION_PREPARED if revision else State.JOB_EXTRACTED, "local-preparation-refreshed")
+
     def report_state(self, app: str, state: State, reason: str) -> None:
         with self.store.connect(write=True) as db:
             row = db.execute("SELECT state FROM applicant_jobs WHERE id=?", (app,)).fetchone()

@@ -41,7 +41,7 @@ def plain_html(value: object) -> str:
         return ""
     parser = TextOnly()
     parser.feed(unescape(value[:200_000]))
-    return text("".join(parser.parts), 30_000)
+    return "\n".join(" ".join(line.split()) for line in "".join(parser.parts).splitlines() if line.strip())[:30_000]
 
 
 @dataclass(frozen=True)
@@ -116,16 +116,18 @@ class Adapter:
             data = posting
             title = text(data.get("title"))
             apply = self._same_posting(data.get("applyUrl"), key)
-            description = text(data.get("descriptionPlain"), 30_000) or plain_html(data.get("descriptionHtml"))
+            raw_description = data.get("descriptionPlain")
+            description = raw_description.strip()[:30_000] if isinstance(raw_description, str) and raw_description.strip() else plain_html(data.get("descriptionHtml"))
             if title and apply and data.get("isListed") is True:
                 availability = Availability.ACTIVE
         elif self.platform == Platform.LEVER:
             title = text(data.get("text"))
             apply = self._same_posting(data.get("applyUrl"), key)
-            description = text(data.get("descriptionPlain"), 24_000)
+            raw_description = data.get("descriptionPlain")
+            description = raw_description.strip()[:24_000] if isinstance(raw_description, str) else ""
             lists = data.get("lists")
             if isinstance(lists, list):
-                sections = [f"{text(part.get('text'))} {plain_html(part.get('content'))}" for part in lists[:30] if isinstance(part, dict)]
+                sections = [f"{text(part.get('text')).rstrip(':')}:\n{plain_html(part.get('content'))}" for part in lists[:30] if isinstance(part, dict)]
                 description = "\n".join([description, *sections])[:30_000]
             if str(data.get("id", "")).lower() == identifier and title and apply:
                 availability = Availability.ACTIVE
