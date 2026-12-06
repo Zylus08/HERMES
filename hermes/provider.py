@@ -37,7 +37,7 @@ class Proposal(Model):
 
 
 class ProviderConfig(Model):
-    provider: str = Field(pattern=r"^(offline|openai-compatible|ollama)$", default="offline")
+    provider: str = Field(pattern=r"^(offline|openai-compatible|groq|gemini|ollama)$", default="offline")
     model: str = Field(default="hermes-fixture", min_length=1, max_length=160)
     base_url: str | None = None
     api_key_env: str | None = Field(default=None, pattern=r"^[A-Z][A-Z0-9_]{1,99}$")
@@ -63,8 +63,15 @@ class ProviderConfig(Model):
             raise ValueError("Remote field-label disclosure requires allow_remote_labels")
         if loopback and self.provider != "ollama":
             raise ValueError("Use the Ollama provider for loopback endpoints")
-        if self.api_key_env == "OPENAI_API_KEY" and url.hostname != "api.openai.com":
-            raise ValueError("The standard OpenAI credential is restricted to the official OpenAI origin")
+        known = {"OPENAI_API_KEY": "api.openai.com", "GROQ_API_KEY": "api.groq.com",
+                 "GEMINI_API_KEY": "generativelanguage.googleapis.com", "GOOGLE_API_KEY": "generativelanguage.googleapis.com"}
+        if self.api_key_env in known and url.hostname != known[self.api_key_env]:
+            if self.api_key_env == "OPENAI_API_KEY":
+                raise ValueError("The standard OpenAI credential is restricted to the official OpenAI origin")
+            raise ValueError("The named provider credential is restricted to its official origin")
+        official = {"groq": ("api.groq.com", "/openai/v1"), "gemini": ("generativelanguage.googleapis.com", "/v1beta/openai")}
+        if self.provider in official and ((url.hostname, url.path.rstrip("/")) != official[self.provider] or url.port not in (None, 443)):
+            raise ValueError("This provider requires its official OpenAI-compatible HTTPS endpoint")
         return self
 
 

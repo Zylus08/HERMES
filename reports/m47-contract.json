@@ -1,0 +1,9 @@
+{
+  "mode": "implement",
+  "objective": "Add browser-native applicant assistance and mixed-capability operation while preserving M4.6 and preventing candidate transfer outside an authorized flow.",
+  "acceptance_criteria": ["Reproduce and preserve all 75 baseline tests", "Negotiate L0–L3 and preserve a useful manual handoff", "Exercise the new operator against independent browser behavior and verified request bodies", "Keep candidate transfer, native submission, browser session state and external validation distinct", "Record precise provider and tenant blockers with local commits"],
+  "risk": "high",
+  "allowed_write_scope": ["hermes", "tests", "docs", "reports", "README.md"],
+  "decision": {"planning": "deep", "context_depth": "dependency", "verification_depth": "full", "delegation": "none", "reason_codes": ["browser-egress", "native-submission", "privacy", "state-machine"]},
+  "boundary": "The browser remains offline for its own networking. The controlled router bridges exact permissioned GETs before filling and at most one verified native form POST after admission. Browser and static transport policies remain separate."
+}

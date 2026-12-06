@@ -11,6 +11,8 @@ from playwright.sync_api import Error as BrowserError, Page
 from pydantic import ValidationError
 
 from .candidate import read_bounded
+from . import applicant_cli
+from .applicant_policy import BrowserBlocked
 from .engine import Engine
 from .fixtures_m4 import fixture_case, seed_m4_profile
 from .generic_operator import BrowserLimits
@@ -102,12 +104,15 @@ def parser() -> argparse.ArgumentParser:
     demo = sub.add_parser("demo", help="Execute three synthetic supervised ATS applications")
     demo.add_argument("--approve-mock", action="store_true", help="Authorize only the demo fixture submissions")
     operations.parser(sub)
+    applicant_cli.parser(sub)
     return top
 
 
 def dispatch(args: argparse.Namespace, store: Store) -> object:
     channel = None if args.channel == "chromium" else args.channel
     command = args.command
+    if command == "applicant":
+        return applicant_cli.dispatch(args, store)
     if command in operations.NAMES:
         return operations.dispatch(args, store)
     if command == "enqueue":
@@ -296,7 +301,7 @@ def main() -> None:
     except (EOFError, KeyboardInterrupt):
         print("Operator input ended before completion", file=sys.stderr)
         raise SystemExit(2) from None
-    except (Conflict, ValueError, LiveBlocked, RemoteUnavailable) as exc:
+    except (Conflict, ValueError, BrowserBlocked, LiveBlocked, RemoteUnavailable) as exc:
         print(redact(str(exc)), file=sys.stderr)
         raise SystemExit(2) from None
 

@@ -206,34 +206,7 @@ class GenericOperator(BrowserOperator):
 
     def _apply(self, form: Locator, field: Control, action: FillAction, document: bytes) -> None:
         self._check_form(form)
-        target = control_locator(form, field)
-        if action.field_id != field.id or (action.action != "radio" and target.count() != 1):
-            raise Intervention(State.HUMAN_INPUT_REQUIRED, "stale-or-ambiguous-control")
-        if action.action == "upload":
-            target.set_input_files({"name": "resume.pdf", "mimeType": "application/pdf", "buffer": document})
-        elif action.action == "radio":
-            option = [node for node in target.all() if node.get_attribute("value") == action.values[0] and node.is_enabled() and node.is_visible()]
-            if len(option) != 1:
-                raise Intervention(State.HUMAN_INPUT_REQUIRED, "radio-option-changed")
-            option[0].check()
-        elif action.action == "select":
-            target.select_option(list(action.values))
-        elif action.action in {"check", "uncheck"}:
-            target.set_checked(action.action == "check")
-        elif action.action == "combobox":
-            list_id = target.get_attribute("aria-controls") or ""
-            if not list_id or any(not (char.isalnum() or char in "-_") for char in list_id):
-                raise Intervention(State.HUMAN_INPUT_REQUIRED, "combobox-unresolved")
-            target.click()
-            if target.get_attribute("aria-autocomplete") == "list":
-                target.fill(action.values[0])
-            option = [item for item in form.locator(f'[id="{list_id}"]').get_by_role("option").all()
-                      if (item.get_attribute("data-value") or item.inner_text()) == action.values[0] and item.is_visible()]
-            if len(option) != 1:
-                raise Intervention(State.HUMAN_INPUT_REQUIRED, "combobox-option-changed")
-            option[0].click()
-        else:
-            target.fill(action.values[0])
+        apply_action(form, field, action, document)
 
     def submit_button(self, form: Locator) -> Locator:
         self._check_form(form)
@@ -273,3 +246,34 @@ class GenericOperator(BrowserOperator):
             return None
         finally:
             self.portal.attempt = None
+
+
+def apply_action(form: Locator, field: Control, action: FillAction, document: bytes) -> None:
+    target = control_locator(form, field)
+    if action.field_id != field.id or (action.action != "radio" and target.count() != 1):
+        raise Intervention(State.HUMAN_INPUT_REQUIRED, "stale-or-ambiguous-control")
+    if action.action == "upload":
+        target.set_input_files({"name": "resume.pdf", "mimeType": "application/pdf", "buffer": document})
+    elif action.action == "radio":
+        option = [node for node in target.all() if node.get_attribute("value") == action.values[0] and node.is_enabled() and node.is_visible()]
+        if len(option) != 1:
+            raise Intervention(State.HUMAN_INPUT_REQUIRED, "radio-option-changed")
+        option[0].check()
+    elif action.action == "select":
+        target.select_option(list(action.values))
+    elif action.action in {"check", "uncheck"}:
+        target.set_checked(action.action == "check")
+    elif action.action == "combobox":
+        list_id = target.get_attribute("aria-controls") or ""
+        if not list_id or len(list_id) > 100 or any(not (char.isascii() and (char.isalnum() or char in "-_")) for char in list_id):
+            raise Intervention(State.HUMAN_INPUT_REQUIRED, "combobox-unresolved")
+        target.click()
+        if target.get_attribute("aria-autocomplete") == "list":
+            target.fill(action.values[0])
+        option = [item for item in form.locator(f'[id="{list_id}"]').get_by_role("option").all()
+                  if (item.get_attribute("data-value") or item.inner_text()) == action.values[0] and item.is_visible()]
+        if len(option) != 1:
+            raise Intervention(State.HUMAN_INPUT_REQUIRED, "combobox-option-changed")
+        option[0].click()
+    else:
+        target.fill(action.values[0])

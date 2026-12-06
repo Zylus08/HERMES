@@ -289,12 +289,16 @@ class LiveLedger:
 
     def admit(self, app: str, current: Manifest) -> str:
         """Durable at-most-once admission, immediately before the one outbound POST."""
+        from .applicant_ledger import foreign_attempt
+
         with self.store.connect(write=True) as db:
             row = db.execute("SELECT * FROM live_applications WHERE id=?", (app,)).fetchone()
             if self.store._stopped(db) or not row or row["state"] != State.APPROVAL_REQUIRED or row["scope"] not in WRITES:
                 raise LiveBlocked("Live submission is paused, already attempted, unprepared or outside its scope")
             cap = self._cap(db, row["capability"])
             cap.check(Scope(row["scope"]))
+            if foreign_attempt(db, "browser_attempts", cap.job_key, (cap.listing_url, cap.form_url)):
+                raise LiveBlocked("A browser or reported manual attempt already exists for this application")
             revision = db.execute("SELECT MAX(revision) FROM profiles WHERE synthetic=0").fetchone()[0]
             asset = db.execute("SELECT checksum FROM assets WHERE id=? AND synthetic=0", (str(current.resume_id),)).fetchone()
             if (current.digest() != row["manifest"] or current.job.key != row["fingerprint"] or current.form_url != cap.form_url

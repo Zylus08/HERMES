@@ -2,7 +2,7 @@
 
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from .live_ledger import LiveLedger
@@ -62,11 +62,20 @@ def prune(store: Store) -> dict:
             for row in expired:
                 db.execute("UPDATE live_attempts SET evidence=NULL,evidence_expires=NULL WHERE app=?", (row["app"],))
                 db.execute("UPDATE live_applications SET prepared=NULL,manifest=NULL WHERE id=?", (row["app"],))
-            sessions = db.execute("SELECT id,value FROM settings WHERE id LIKE 'm4-session:%'").fetchall()
+            sessions = db.execute("SELECT id,value FROM settings WHERE id LIKE 'm4-session:%' OR id LIKE 'm47-session:%'").fetchall()
             stale = [row["id"] for row in sessions if datetime.fromisoformat(json.loads(unseal(row["value"]))["expires"]) <= now]
             db.executemany("DELETE FROM settings WHERE id=?", ((item,) for item in stale))
+            browser_count = 0
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='browser_attempts'").fetchone():
+                retention = db.execute("SELECT value FROM settings WHERE id='live-retention-days'").fetchone()
+                cutoff = (now - timedelta(days=int(retention[0]) if retention else 30)).isoformat()
+                browser_attempts = db.execute("SELECT app FROM browser_attempts WHERE evidence IS NOT NULL AND admitted<=?", (cutoff,)).fetchall()
+                browser_count = len(browser_attempts)
+                for row in browser_attempts:
+                    db.execute("UPDATE browser_attempts SET evidence=NULL WHERE app=?", (row["app"],))
+                    db.execute("UPDATE applicant_jobs SET draft=NULL,digest=NULL WHERE id=?", (row["app"],))
         return {"expired_live_evidence": sum(row["receipt"] for row in expired), "expired_live_manifests": len(expired),
-                "expired_sessions": len(stale), "wal_checkpoint_completed": _checkpoint(store)}
+                "expired_browser_evidence": browser_count, "expired_sessions": len(stale), "wal_checkpoint_completed": _checkpoint(store)}
 
 
 def delete_owner_data(store: Store) -> dict:
@@ -77,11 +86,18 @@ def delete_owner_data(store: Store) -> dict:
             db.execute("DELETE FROM profiles WHERE synthetic=0")
             db.execute("DELETE FROM assets WHERE synthetic=0")
             db.execute("DELETE FROM staging")
-            db.execute("DELETE FROM settings WHERE id IN ('owner-preferences','owner-provider-configuration') OR id LIKE 'm4-session:%'")
+            db.execute("DELETE FROM settings WHERE id IN ('owner-preferences','owner-provider-configuration') OR id LIKE 'm4-session:%' OR id LIKE 'm47-session:%'")
             db.execute("UPDATE live_owner_grants SET revoked=1,scopes=?", (seal(b"{}"),))
             db.execute("UPDATE live_attempts SET evidence=NULL")
             db.execute("UPDATE live_applications SET prepared=NULL,manifest=NULL")
             db.execute("UPDATE live_applications SET state=?,reason=? WHERE state=?", (State.SUBMISSION_AMBIGUOUS,
                        "owner-data-deleted-after-admission-never-retry", State.SUBMISSION_IN_PROGRESS))
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='browser_attempts'").fetchone():
+                db.execute("DELETE FROM applicant_grants")
+                db.execute("UPDATE applicant_jobs SET checklist=?,draft=NULL,digest=NULL", (seal(b'{"owner_private_data_deleted":true}'),))
+                db.execute("UPDATE applicant_manual SET evidence=?", (seal(b'{"state":"OWNER_REPORTED","reference_deleted":true}'),))
+                db.execute("UPDATE browser_attempts SET evidence=NULL")
+                db.execute("UPDATE applicant_jobs SET state=?,reason=? WHERE state=?", (State.SUBMISSION_AMBIGUOUS,
+                           "owner-data-deleted-after-browser-admission-never-retry", State.SUBMISSION_IN_PROGRESS))
         return {"owner_private_data_deleted": True, "duplicate_tombstones_kept": True,
                 "wal_checkpoint_completed": _checkpoint(store)}

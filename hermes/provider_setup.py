@@ -19,14 +19,19 @@ def public_config(config: ProviderConfig) -> dict:
 
 def configure(store: Store, ask: Callable[[str], str] = input) -> dict:
     previous = config_for(store)
-    choice = ask("Provider (offline, openai-compatible, ollama; Enter keeps current): ").strip() or previous.provider
+    choice = ask("Provider (offline, openai-compatible, groq, gemini, ollama; Enter keeps current): ").strip() or previous.provider
     if choice == "offline":
         config = ProviderConfig()
     else:
-        default = "https://api.openai.com/v1" if choice == "openai-compatible" else "http://127.0.0.1:11434/v1"
+        defaults = {"openai-compatible": "https://api.openai.com/v1", "groq": "https://api.groq.com/openai/v1",
+                    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai", "ollama": "http://127.0.0.1:11434/v1"}
+        if choice not in defaults:
+            raise ValueError("Choose a supported inference provider")
+        default = defaults[choice]
         base = ask(f"Provider base URL (Enter uses {default}): ").strip() or default
         model = ask("Model name: ").strip()
-        hint = "OPENAI_API_KEY" if urlsplit(base).hostname == "api.openai.com" else ""
+        credential = {"api.openai.com": "OPENAI_API_KEY", "api.groq.com": "GROQ_API_KEY", "generativelanguage.googleapis.com": "GEMINI_API_KEY"}
+        hint = credential.get(urlsplit(base).hostname or "", "")
         env = ask(f"Credential environment variable name, without its value (Enter uses {hint or 'none'}): ").strip() or hint or None
         remote = urlsplit(base).hostname not in {"127.0.0.1", "::1", "localhost"}
         disclosure = not remote or ask("Allow this provider to receive short field labels without candidate data [y/N]? ").strip().lower() == "y"
