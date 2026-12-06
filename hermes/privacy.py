@@ -87,6 +87,15 @@ def delete_owner_data(store: Store) -> dict:
             db.execute("DELETE FROM assets WHERE synthetic=0")
             db.execute("DELETE FROM staging")
             db.execute("DELETE FROM settings WHERE id IN ('owner-preferences','owner-provider-configuration') OR id LIKE 'm4-session:%' OR id LIKE 'm47-session:%' OR id LIKE 'm6-intervention:%' OR id LIKE 'm6-draft:%'")
+            db.execute("DELETE FROM settings WHERE id LIKE 'm7:%'")
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mail_messages'").fetchone():
+                db.execute("DELETE FROM mail_associations")
+                db.execute("DELETE FROM mail_messages")
+                db.execute("DELETE FROM recruitment_events")
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mail_outbox'").fetchone():
+                db.execute("DELETE FROM gmail_drafts")
+                db.execute("DELETE FROM mail_grants")
+                db.execute("UPDATE mail_outbox SET record=NULL,receipt=NULL,state=CASE WHEN state='SEND_ADMITTED' THEN 'SEND_AMBIGUOUS' ELSE state END")
             db.execute("UPDATE live_owner_grants SET revoked=1,scopes=?", (seal(b"{}"),))
             db.execute("UPDATE live_attempts SET evidence=NULL")
             db.execute("UPDATE live_applications SET prepared=NULL,manifest=NULL")

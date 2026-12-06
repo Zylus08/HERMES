@@ -297,7 +297,7 @@ class LiveLedger:
                 raise LiveBlocked("Live submission is paused, already attempted, unprepared or outside its scope")
             cap = self._cap(db, row["capability"])
             cap.check(Scope(row["scope"]))
-            if foreign_attempt(db, "browser_attempts", cap.job_key, (cap.listing_url, cap.form_url)):
+            if any(foreign_attempt(db, table, cap.job_key, (cap.listing_url, cap.form_url)) for table in ("browser_attempts", "mail_attempts")):
                 raise LiveBlocked("A browser or reported manual attempt already exists for this application")
             revision = db.execute("SELECT MAX(revision) FROM profiles WHERE synthetic=0").fetchone()[0]
             asset = db.execute("SELECT checksum FROM assets WHERE id=? AND synthetic=0", (str(current.resume_id),)).fetchone()

@@ -40,6 +40,8 @@ def foreign_attempt(db, table: str, canonical: str, urls: tuple[str, ...]) -> bo
                            UNION SELECT j.canonical,j.url FROM applicant_manual m JOIN applicant_jobs j ON m.app=j.id""")
     elif table == "live_attempts":
         rows = db.execute("SELECT l.fingerprint AS canonical,l.url FROM live_attempts a JOIN live_applications l ON a.app=l.id")
+    elif table == "mail_attempts":
+        return db.execute("SELECT 1 FROM mail_attempts a JOIN mail_outbox o ON a.outbox=o.id WHERE o.job_key=? AND o.kind='email-application'", (canonical,)).fetchone() is not None
     else:
         raise ValueError("Unknown external attempt ledger")
     from .ingestion import normalize
@@ -243,6 +245,7 @@ class ApplicantLedger:
             if (sanitize(manifest.destination) != manifest.destination
                     or "https://" + (urlsplit(manifest.destination).hostname or "") != permission.origin
                     or foreign_attempt(db, "live_attempts", permission.key, (permission.posting_url, permission.entry_url))
+                    or foreign_attempt(db, "mail_attempts", permission.key, (permission.posting_url, permission.entry_url))
                     or db.execute("SELECT 1 FROM applicant_manual WHERE app=?", (app,)).fetchone()
                     or db.execute("SELECT 1 FROM browser_attempts WHERE canonical=? OR app=?", (permission.key, app)).fetchone()):
                 raise BrowserBlocked("Browser destination or duplicate-attempt check failed")

@@ -1,0 +1,61 @@
+message|kind|sender|role|reference|forwarded|aligned|old|thread|expected
+Application confirmation|confirmation|team@jobs.example.org|-|APP-123|0|1|0|-|one
+Materials were received|confirmation|careers@jobs.example.org|-|APP-456|0|1|0|-|two
+Our application reference|confirmation|people@other.example.org|-|REF-934|0|1|0|-|three
+Software Engineer application confirmed|confirmation|recruiter@jobs.example.org|Software Engineer|APP-123|0|1|0|-|one
+Senior Software Engineer submission receipt|confirmation|team@jobs.example.org|Senior Software Engineer|APP-456|0|1|0|-|two
+Interview panel details|interview|people@other.example.org|Software Engineer|REF-934|0|1|0|-|three
+Previous posting ID|confirmation|team@jobs.example.org|-|app-123|0|1|0|-|one
+Role conversation|confirmation|hiring@jobs.example.org|-|app-456|0|1|0|-|two
+Practical assessment|assessment|people@other.example.org|-|ref-934|0|1|0|-|three
+Hiring panel Software Engineer|interview|hiring@jobs.example.org|-|-|0|1|0|-|one
+Hiring panel Senior Software Engineer|interview|hiring@jobs.example.org|-|-|0|1|0|-|two
+Software Engineer at Other Employer|interview|people@other.example.org|-|-|0|1|0|-|three
+Schedule for the systems interview|interview|team@jobs.example.org|Senior Software Engineer|-|0|1|0|two|two
+Software Engineer follow-up|reply|team@jobs.example.org|Software Engineer|-|0|1|0|one|one
+Instructions for Other Employer assessment|assessment|people@other.example.org|Software Engineer|-|0|1|0|three|three
+Thank you for applying|confirmation|team@jobs.example.org|-|-|0|1|0|-|review
+Fwd: Application APP-123|confirmation|team@jobs.example.org|-|APP-123|1|1|0|-|review
+Application confirmation from forwarded account|confirmation|friend@example.org|Software Engineer|APP-123|1|1|0|-|review
+Confirmation did not authenticate|confirmation|team@jobs.example.org|-|APP-123|0|0|0|-|review
+Software Engineer lookalike|confirmation|team@jobs-example.org|Software Engineer|APP-123|0|1|0|-|review
+Unfamiliar mailbox claiming same ID|confirmation|team@unknown.example.org|-|APP-456|0|1|0|-|review
+Just checking in|reply|team@jobs.example.org|-|-|0|1|0|one|review
+Conflicting reference case|confirmation|team@jobs.example.org|-|APP-123,APP-456|0|1|0|-|review
+Two references and mixed role evidence|confirmation|careers@jobs.example.org|-|APP-456,APP-123|0|1|0|-|review
+Message predates the submission|confirmation|team@jobs.example.org|-|APP-456|0|1|1|-|review
+Old message with correct title|interview|people@other.example.org|Software Engineer|REF-934|0|1|1|-|review
+Assessment timestamp too old|assessment|team@jobs.example.org|Software Engineer|APP-123|0|1|1|one|review
+Recruiter asking about similar unfamiliar role|reply|team@jobs.example.org|Application Support Engineer|-|0|1|0|-|review
+Re: general information about roles|reply|people@other.example.org|-|-|0|1|0|-|review
+External recruiter without known identity|reply|noreply@unverified.example.org|Software Engineer|-|0|1|0|-|review
+Senior Software Engineer requisition lacks authentication|confirmation|team@jobs.example.org|Senior Software Engineer|-|0|0|0|-|review
+Confirmed posting B-992 appears different|confirmation|team@jobs.example.org|Software Engineer|B-992|0|1|0|one|review
+Unrelated newsletter from the employer|other|team@jobs.example.org|Software Engineer|APP-123|0|1|0|-|review
+Request to send a password|suspicious|team@jobs.example.org|Software Engineer|APP-123|0|1|0|-|review
+Message could be an interview or an assessment|unknown|team@jobs.example.org|Software Engineer|APP-123|0|1|0|-|review
+Role at a different company|confirmation|people@other.example.org|Software Engineer|APP-123|0|1|0|-|review
+Conflicting copy for inactive role|confirmation|team@jobs.example.org|Senior Software Engineer|REF-934|0|1|0|-|review
+Potential schedule|interview|team@jobs.example.org|Engineering Intern|-|0|1|0|-|review
+Requisition only sent through a friend|confirmation|friend@example.org|-|REF-934|1|1|0|three|review
+Follow-up old identifiable message|reply|team@jobs.example.org|Software Engineer|-|0|1|1|one|review
+Offer paperwork for Software Engineer|confirmation|team@jobs.example.org|Software Engineer|APP-123|0|1|0|one|one
+Position confirmation for Senior Software Engineer|confirmation|team@jobs.example.org|Senior Software Engineer|APP-456|0|1|0|two|two
+Third employer application received|confirmation|people@other.example.org|Software Engineer|ref-934|0|1|0|three|three
+We received your details for the requisition|confirmation|staff@jobs.example.org|-|APP-123|0|1|0|-|one
+Technical assessment instructions|assessment|assess@jobs.example.org|-|APP-456|0|1|0|-|two
+Interview follow-up for ref-934|interview|people@other.example.org|-|REF-934|0|1|0|three|three
+Software Engineer role only in the subject|reply|lead@jobs.example.org|-|-|0|1|0|-|one
+Senior Software Engineer role only in the subject|reply|lead@jobs.example.org|-|-|0|1|0|-|two
+Software Engineer interview in Dublin|interview|lead@other.example.org|-|-|0|1|0|-|three
+References for applicant materials|reply|human@jobs.example.org|-|APP-123|0|1|0|-|one
+Generic update with correct reference|reply|human@jobs.example.org|-|APP-456|0|1|0|-|two
+Receipt for your application packet|confirmation|human@other.example.org|-|REF-934|0|1|0|-|three
+Title and previous thread for junior role|reply|team@jobs.example.org|Software Engineer|-|0|1|0|one|one
+Title and prior thread for senior role|reply|team@jobs.example.org|Senior Software Engineer|-|0|1|0|two|two
+Title and thread from third employer|reply|team@other.example.org|Software Engineer|-|0|1|0|three|three
+Old forwarded confirmation|confirmation|team@other.example.org|-|REF-934|1|1|1|-|review
+App reference seems to be typo|confirmation|team@jobs.example.org|Senior Software Engineer|APP-465|0|1|0|-|review
+Both roles listed in a single subject Software Engineer or Senior Software Engineer|confirmation|team@jobs.example.org|-|APP-123,APP-456|0|1|0|-|review
+Catch-all mailbox message without a role|interview|team@jobs.example.org|-|-|0|1|0|-|review
+External assessment for a role not applied to|assessment|unauthenticated@example.org|Research Fellow|-|0|0|0|-|review
