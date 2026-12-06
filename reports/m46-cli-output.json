@@ -1,0 +1,12 @@
+{
+  "profile_revision": 1,
+  "verified_facts": 7,
+  "unverified_facts": 1,
+  "missing_basics": 0,
+  "registered_variants": 2,
+  "reviewed_answers": 1,
+  "roles_ready": 2,
+  "default_live_receipt_days": 30,
+  "offline_provider_state": "TYPED_RESPONSE",
+  "canonical_ats_alias": "duplicate"
+}
