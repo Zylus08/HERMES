@@ -1,0 +1,47 @@
+{
+  "scope": "independent local browser and synthetic public posting responses",
+  "batch_items": [
+    {
+      "platform": "rejected insecure URL",
+      "disposition": "blocked"
+    },
+    {
+      "platform": "Workday-style controlled portal",
+      "level": "L3",
+      "eligibility": "SATISFIED",
+      "screening": "resolved after exact owner evidence approval",
+      "browser_outcome": "SUBMISSION_VERIFIED",
+      "receipt_verified": true
+    },
+    {
+      "platform": "Greenhouse",
+      "level": "L1",
+      "eligibility": "SATISFIED",
+      "disposition": "manual packet"
+    },
+    {
+      "platform": "Lever",
+      "level": "L1",
+      "eligibility": "UNKNOWN",
+      "disposition": "manual packet"
+    },
+    {
+      "platform": "Workday",
+      "level": "L1",
+      "eligibility": "SATISFIED",
+      "selected_resume_role": "research-internship",
+      "disposition": "manual packet"
+    },
+    {
+      "platform": "Workable",
+      "level": "L0",
+      "disposition": "closed"
+    }
+  ],
+  "local_payloads_accepted": 1,
+  "genuine_external_writes": 0,
+  "drafts_preserved_original_resume": true,
+  "deletion_preserved_admission_tombstone": true
+}
+.
+1 passed, 10 deselected in 6.15s

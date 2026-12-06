@@ -1,0 +1,21 @@
+{
+  "mode": "implement",
+  "objective": "Extend the existing HERMES operator with complex applicant forms and evidence-backed career intelligence",
+  "acceptance_criteria": [
+    "Reproduce and preserve all 86 M4.7 test identities",
+    "Verify complex stages and exact guarded native transfer against an independent local service",
+    "Provide private applicant packets for manual workflows",
+    "Review typed candidate claims, conflicts, provenance, and relationships in the local DPAPI store",
+    "Evaluate requirement extraction, three-valued matching, contextual screening, and evidence-backed drafts independently",
+    "Record all 33 milestone gate dispositions, genuine access limitations, and separate local commits"
+  ],
+  "risk": "high",
+  "allowed_write_scope": ["hermes", "tests", "docs", "reports", "scripts", "README.md"],
+  "decision": {
+    "planning": "deep",
+    "context_depth": "dependency",
+    "verification_depth": "full",
+    "delegation": "none",
+    "reason_codes": ["browser-egress", "owner-consent", "candidate-privacy", "provenance", "regression"]
+  }
+}

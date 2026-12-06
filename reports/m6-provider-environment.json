@@ -1,0 +1,16 @@
+{
+  "environment_names_configured": {
+    "OPENAI_API_KEY": true,
+    "GROQ_API_KEY": false,
+    "GEMINI_API_KEY": false,
+    "GOOGLE_API_KEY": false,
+    "OLLAMA_HOST": false,
+    "HERMES_PROVIDER_CONFIG": false
+  },
+  "ollama_on_path": false,
+  "usual_ollama_binary_exists": false,
+  "usual_model_manifest_directory_exists": false,
+  "genuine_inference": "BLOCKED",
+  "previous_official_openai_validation": "HTTP 401",
+  "repeated_invalid_key_probe": false
+}

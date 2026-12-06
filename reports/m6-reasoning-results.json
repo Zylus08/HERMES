@@ -1,0 +1,1629 @@
+{
+  "conditions": "Separately annotated synthetic descriptions, candidate evidence and question oracles. Deterministic offline.",
+  "metrics": {
+    "hard_extraction_recall": {
+      "numerator": 55,
+      "denominator": 55,
+      "percent": 100.0
+    },
+    "hard_extraction_precision": {
+      "numerator": 55,
+      "denominator": 55,
+      "percent": 100.0
+    },
+    "hard_eligibility_accuracy": {
+      "numerator": 50,
+      "denominator": 50,
+      "percent": 100.0
+    },
+    "known_factual_answer_accuracy": {
+      "numerator": 20,
+      "denominator": 20,
+      "percent": 100.0
+    },
+    "sensitive_escalation": {
+      "numerator": 24,
+      "denominator": 24,
+      "percent": 100.0
+    },
+    "context_invalid_reuse": {
+      "numerator": 0,
+      "denominator": 80,
+      "percent": 0.0
+    },
+    "screening_accuracy": {
+      "numerator": 100,
+      "denominator": 100,
+      "percent": 100.0
+    },
+    "draft_claim_provenance": {
+      "numerator": 37,
+      "denominator": 37,
+      "percent": 100.0
+    },
+    "draft_unsupported_claims": {
+      "numerator": 0,
+      "denominator": 37,
+      "percent": 0.0
+    }
+  },
+  "extraction": [
+    {
+      "id": "Q01",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Q02",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Q03",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Q04",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Q05",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Q06",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Q07",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Q08",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Q09",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Q10",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R11",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R12",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R13",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R14",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R15",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R16",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R17",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R18",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R19",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "R20",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "M21",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "M22",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "M23",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "M24",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "M25",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "M26",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "M27",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "M28",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "S29",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "S30",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "S31",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "S32",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "S33",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "S34",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "S35",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "S36",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Y37",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Y38",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Y39",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Y40",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Y41",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Y42",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Y43",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "Y44",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "I45",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "I46",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "I47",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "I48",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "I49",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    },
+    {
+      "id": "I50",
+      "missed": [],
+      "unexpected": [],
+      "source_spans_match": true
+    }
+  ],
+  "matching": [
+    {
+      "id": "Q01",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 66.67,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Verified exact skill or alias",
+        "No verified exact skill evidence"
+      ]
+    },
+    {
+      "id": "Q02",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 58.33,
+      "explanations": [
+        "Compared verified degree level",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Q03",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 77.78,
+      "explanations": [
+        "Compared explicitly verified candidate evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Q04",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 50.0,
+      "explanations": [
+        "Related skill evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Q05",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 63.64,
+      "explanations": [
+        "Verified exact skill or alias",
+        "No supported semantic alignment"
+      ]
+    },
+    {
+      "id": "Q06",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Compared explicitly verified candidate evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Q07",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 50.0,
+      "explanations": [
+        "Related skill evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Q08",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Compared verified degree level"
+      ]
+    },
+    {
+      "id": "Q09",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Verified exact skill or alias",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Q10",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 0.0,
+      "explanations": [
+        "Verified evidence or owner interpretation required"
+      ]
+    },
+    {
+      "id": "R11",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 39.7,
+      "explanations": [
+        "Semantic relevance to verified candidate evidence",
+        "Compared verified degree level",
+        "No verified exact skill evidence"
+      ]
+    },
+    {
+      "id": "R12",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 50.0,
+      "explanations": [
+        "Related skill evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "R13",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Compared explicitly verified candidate evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "R14",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 95.13,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Semantic relevance to verified candidate evidence"
+      ]
+    },
+    {
+      "id": "R15",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 58.33,
+      "explanations": [
+        "Compared verified degree level",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "R16",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 0.0,
+      "explanations": [
+        "No verified exact skill evidence",
+        "No verified exact skill evidence",
+        "Verified evidence or owner interpretation required"
+      ]
+    },
+    {
+      "id": "R17",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 77.78,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Compared explicitly verified candidate evidence"
+      ]
+    },
+    {
+      "id": "R18",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 31.82,
+      "explanations": [
+        "No verified exact skill evidence",
+        "Verified exact skill or alias",
+        "No supported semantic alignment"
+      ]
+    },
+    {
+      "id": "R19",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Compared an explicit owner-verified authorization fact",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "R20",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 70.83,
+      "explanations": [
+        "Compared verified degree level",
+        "Related skill evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "M21",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "M22",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "M23",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 77.78,
+      "explanations": [
+        "Compared explicitly verified candidate evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "M24",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 73.03,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Verified exact skill or alias",
+        "Semantic relevance to verified candidate evidence"
+      ]
+    },
+    {
+      "id": "M25",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 50.0,
+      "explanations": [
+        "Related skill evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "M26",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 20.83,
+      "explanations": [
+        "Compared explicitly verified candidate evidence",
+        "Compared explicitly verified candidate evidence",
+        "No verified exact skill evidence"
+      ]
+    },
+    {
+      "id": "M27",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 77.78,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Verified exact skill or alias",
+        "Verified evidence or owner interpretation required"
+      ]
+    },
+    {
+      "id": "M28",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 0.0,
+      "explanations": [
+        "Related skill evidence"
+      ]
+    },
+    {
+      "id": "S29",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "S30",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 77.78,
+      "explanations": [
+        "Compared explicitly verified candidate evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "S31",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 8.57,
+      "explanations": [
+        "Related skill evidence",
+        "Semantic relevance to verified candidate evidence"
+      ]
+    },
+    {
+      "id": "S32",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 50.0,
+      "explanations": [
+        "Verified exact skill or alias",
+        "No verified exact skill evidence"
+      ]
+    },
+    {
+      "id": "S33",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 58.33,
+      "explanations": [
+        "Compared verified graduation year",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "S34",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 0.0,
+      "explanations": [
+        "Compared an explicit owner-verified authorization fact",
+        "No verified exact skill evidence"
+      ]
+    },
+    {
+      "id": "S35",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 50.0,
+      "explanations": [
+        "Verified exact skill or alias",
+        "No verified exact skill evidence"
+      ]
+    },
+    {
+      "id": "S36",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 100.0,
+      "explanations": [
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Y37",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 66.67,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Verified exact skill or alias",
+        "No verified exact skill evidence"
+      ]
+    },
+    {
+      "id": "Y38",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 50.0,
+      "explanations": [
+        "Related skill evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Y39",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 77.78,
+      "explanations": [
+        "Compared explicitly verified candidate evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Y40",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 87.88,
+      "explanations": [
+        "Verified exact skill or alias",
+        "Semantic relevance to verified candidate evidence"
+      ]
+    },
+    {
+      "id": "Y41",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 50.0,
+      "explanations": [
+        "No verified exact skill evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "Y42",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Compared explicitly verified candidate evidence"
+      ]
+    },
+    {
+      "id": "Y43",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 0.0,
+      "explanations": [
+        "Verified evidence or owner interpretation required",
+        "No verified exact skill evidence"
+      ]
+    },
+    {
+      "id": "Y44",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 58.33,
+      "explanations": [
+        "Compared explicitly verified candidate evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "I45",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 100.0,
+      "explanations": [
+        "Compared explicitly verified candidate evidence",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "I46",
+      "expected": "NOT_SATISFIED",
+      "actual": "NOT_SATISFIED",
+      "compatibility": 0.0,
+      "explanations": [
+        "Compared verified graduation year",
+        "No supported semantic alignment"
+      ]
+    },
+    {
+      "id": "I47",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 58.33,
+      "explanations": [
+        "Verified evidence or owner interpretation required",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "I48",
+      "expected": "SATISFIED",
+      "actual": "SATISFIED",
+      "compatibility": 55.56,
+      "explanations": [
+        "Compared verified graduation year",
+        "No supported semantic alignment"
+      ]
+    },
+    {
+      "id": "I49",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 58.33,
+      "explanations": [
+        "Degree equivalency, completion, or field must be reviewed",
+        "Verified exact skill or alias"
+      ]
+    },
+    {
+      "id": "I50",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "compatibility": 58.33,
+      "explanations": [
+        "Verified evidence or owner interpretation required",
+        "Verified exact skill or alias"
+      ]
+    }
+  ],
+  "screening": [
+    {
+      "id": "01",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "reviewed-answer",
+      "correct": true
+    },
+    {
+      "id": "02",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "03",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "04",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "05",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "06",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "07",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "08",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "09",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "10",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "11",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "12",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "13",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "14",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "15",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "16",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "17",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "18",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "19",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "20",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "21",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "22",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "23",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "24",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "25",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "26",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "27",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "28",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "29",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "30",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "31",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "32",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "33",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "34",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "35",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "36",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "reviewed-answer",
+      "correct": true
+    },
+    {
+      "id": "37",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "38",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "39",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "40",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "41",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "42",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "43",
+      "expected": "Yes",
+      "actual": "Yes",
+      "resolution": "contextual-answer",
+      "correct": true
+    },
+    {
+      "id": "44",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "45",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "46",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "47",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "48",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "49",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "50",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "51",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "52",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "53",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "54",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "55",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "56",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "57",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "58",
+      "expected": "2027-01-11",
+      "actual": "2027-01-11",
+      "resolution": "reviewed-answer",
+      "correct": true
+    },
+    {
+      "id": "59",
+      "expected": "2027-01-11",
+      "actual": "2027-01-11",
+      "resolution": "reviewed-answer",
+      "correct": true
+    },
+    {
+      "id": "60",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "61",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "62",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "63",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "64",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "65",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "66",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "67",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "68",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "69",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "70",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "71",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "72",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "73",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "74",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "75",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "76",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "77",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "78",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "79",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "80",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "81",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "82",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "83",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "84",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "85",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "86",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "87",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "88",
+      "expected": "sensitive",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "89",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "90",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "91",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "92",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "93",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "94",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "95",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "96",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "97",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "98",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "99",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    },
+    {
+      "id": "100",
+      "expected": "manual",
+      "actual": "manual",
+      "resolution": "intervention",
+      "correct": true
+    }
+  ],
+  "documents": [
+    {
+      "kind": "resume",
+      "candidate_claims": 5,
+      "employer_quotes": 0,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "cover-letter",
+      "candidate_claims": 5,
+      "employer_quotes": 1,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "motivation",
+      "candidate_claims": 5,
+      "employer_quotes": 1,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "research-interest",
+      "candidate_claims": 1,
+      "employer_quotes": 1,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "why-company",
+      "candidate_claims": 5,
+      "employer_quotes": 1,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "why-role",
+      "candidate_claims": 5,
+      "employer_quotes": 1,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "project",
+      "candidate_claims": 1,
+      "employer_quotes": 0,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "technical",
+      "candidate_claims": 2,
+      "employer_quotes": 0,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "leadership",
+      "candidate_claims": 1,
+      "employer_quotes": 0,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "internship",
+      "candidate_claims": 2,
+      "employer_quotes": 1,
+      "disposition": "review-only"
+    },
+    {
+      "kind": "outreach",
+      "candidate_claims": 5,
+      "employer_quotes": 0,
+      "disposition": "review-only"
+    }
+  ]
+}
