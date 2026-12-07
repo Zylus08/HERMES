@@ -144,7 +144,10 @@ class Axon:
         for part in parts:
             proposals.extend(proposal.model_copy(update={
                 "evidence": tuple(e.model_copy(update={"start": e.start + offset, "end": e.end + offset})
-                                  for e in proposal.evidence)
+                                  for e in proposal.evidence),
+                "section": tuple(position + offset for position in proposal.section) if proposal.section else None,
+                "source_links": tuple(link.model_copy(update={"start": link.start + offset, "end": link.end + offset})
+                                      for link in proposal.source_links),
             }) for proposal in extract_opportunities(part, captured, source_url, links))
             offset += len(part) + 2
         if len(proposals) > 250:
@@ -252,6 +255,10 @@ class Axon:
             raise Conflict("Select the exact application destination")
         if review.link and review.route is None and proposal.route == Route.REVIEW:
             route = Route.DIRECT
+        if link and not review.link and proposal.association not in {"single", "posting"}:
+            route, link = Route.REVIEW, None
+        if link and review.link and not (review.role or proposal.role) and proposal.association != "posting":
+            raise Conflict("Confirm the intended role and exact application destination")
         return proposal.model_copy(update={"route": route, "employer": review.employer or proposal.employer,
                                            "role": review.role or proposal.role}), link if route == Route.DIRECT else None
 
@@ -305,6 +312,8 @@ class Axon:
                     public_posting = result.posting
                     if result.platform and result.official_url:
                         job = self.lookup(result.platform, target)
+                        if job.key != key:
+                            raise UnsafeURL("The posting requisition differs from the reviewed destination")
                         verified_link = True
                     elif result.state == "EXPIRED":
                         availability, route = Availability.CLOSED, Route.CLOSED
@@ -343,6 +352,11 @@ class Axon:
         public_description = job.platform != "tenant-static" or bool(public_posting and public_posting.get("description"))
         checklist = _artifact(owner, job, permission.role if permission else None, handoff,
                               description_origin="verified-public-listing" if public_description else "owner-supplied")
+        association = None
+        if link:
+            association = sha256(json.dumps([proposal.id, sha256(proposal.summary.encode()), proposal.employer, proposal.role,
+                                            link, target, job.key, job.employer, job.role], ensure_ascii=False).encode())
+            checklist["axon_association"] = association
         level, capability_reason = capability(permission, owner.revision)
         state = State.APPLICATION_PREPARED if owner.revision else State.JOB_EXTRACTED
         if job.availability == Availability.CLOSED:
@@ -357,7 +371,7 @@ class Axon:
             state = State.FAILED_RETRYABLE
         review = {"route": route, "employer": job.employer, "role": job.role, "link": target or None,
                   "reason": reason or capability_reason, "fit": checklist["intelligence"], "handoff": handoff or None,
-                  "availability": job.availability, "link_resolution": link_resolution}
+                  "availability": job.availability, "link_resolution": link_resolution, "association": association}
         return review, self.ledger.add(batch, job.key, job.url, permission, level, state, reason or capability_reason, checklist)
 
     def commit_one(self, review: Review, batch: str) -> dict:

@@ -126,7 +126,8 @@ class BrowserManifest(Model):
     session_bound: bool
     sections: tuple[FormSection, ...] = ()
     stages: tuple[str, ...] = ()
+    association: str | None = None
 
     def digest(self) -> str:
-        exclude = {key for key in ("sections", "stages") if not getattr(self, key)}
+        exclude = {key for key in ("sections", "stages", "association") if not getattr(self, key)}
         return sha256(self.model_dump_json(exclude=exclude).encode())

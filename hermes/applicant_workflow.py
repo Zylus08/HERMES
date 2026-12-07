@@ -155,6 +155,8 @@ def analyze_batch(ledger: ApplicantLedger, rows: list[dict], *, prepare: bool = 
                 job = job.model_copy(update={"category": target_role})
             if prepare:
                 updated = _artifact(owner, job, target_role, old["handoff_url"], weights, origin)
+                if association := old.get("axon_association"):
+                    updated["axon_association"] = association
                 invalidate = old["profile_revision"] != owner.revision or old["posting"] != updated["posting"]
                 ledger.refresh_checklist(identity, updated, invalidate=invalidate)
                 result = {key: updated[key] for key in ("analysis", "intelligence", "resume", "unresolved", "required_documents")}

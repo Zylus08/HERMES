@@ -146,6 +146,13 @@ class ApplicantLedger:
         return {"application": self.get(app), "checklist": json.loads(unseal(row["checklist"])),
                 "manifest": draft.model_dump(mode="json", exclude={"hidden"}) if draft else None}
 
+    def source_association(self, app: str) -> str | None:
+        with self.store.connect() as db:
+            row = db.execute("SELECT checklist FROM applicant_jobs WHERE id=?", (app,)).fetchone()
+        if not row:
+            raise BrowserBlocked("Applicant workflow item does not exist")
+        return json.loads(unseal(row["checklist"])).get("axon_association")
+
     def save(self, app: str, manifest: BrowserManifest) -> None:
         with self.store.connect(write=True) as db:
             row = db.execute("SELECT state,digest FROM applicant_jobs WHERE id=?", (app,)).fetchone()
@@ -256,6 +263,8 @@ class ApplicantLedger:
         permission.check("submit" if submit else "fill")
         if manifest.permission_digest != permission.digest() or manifest.key != permission.key:
             raise BrowserBlocked("The reviewed browser capability changed")
+        if manifest.association != json.loads(unseal(row["checklist"])).get("axon_association"):
+            raise BrowserBlocked("The reviewed source association changed")
         if manifest.session_bound:
             session = db.execute("SELECT value FROM settings WHERE id=?", (f"{SESSION_PREFIX}{permission.id}:{app}",)).fetchone()
             entry = json.loads(unseal(session[0])) if session else None

@@ -291,6 +291,7 @@ class NativeOperator:
                                    resume_id=resume.id if document and resume else None, resume_sha256=sha256(document) if document else None,
                                    fields=tuple(planned), hidden=hidden, unresolved=tuple(unresolved), form_digest=signature,
                                    review_text=redact(public_text), session_bound=bool(session), stages=stages,
+                                   association=self.ledger.source_association(app),
                                    sections=sections(observed, {field.field.id for field in planned}) if stages else ())
         return manifest, document
 
