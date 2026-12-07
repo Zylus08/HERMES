@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font: 13px system-ui, sans-serif; color: #d8e5ee; background: #111a24; }
+body { width: 388px; padding: 14px; margin: 0; display: grid; gap: 12px; }
+header, .row { display: flex; gap: 8px; align-items: center; }
+header { justify-content: space-between; }
+form { display: grid; gap: 7px; }
+label { color: #a4b6c6; overflow-wrap: anywhere; }
+input:not([type=checkbox]), textarea { width: 100%; padding: 7px; border: 1px solid #3a4e5d; border-radius: 5px; background: #0a1119; color: inherit; }
+button { border: 1px solid #3a4e5d; border-radius: 5px; padding: 7px 9px; color: #bbf8ed; background: #172833; white-space: nowrap; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+fieldset { max-height: 155px; overflow: auto; border: 1px solid #3a4e5d; }
+fieldset label { display: flex; align-items: flex-start; }
+p { margin: 0; }

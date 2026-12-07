@@ -54,7 +54,7 @@ def foreign_attempt(db, table: str, canonical: str, urls: tuple[str, ...]) -> bo
     from .ingestion import normalize
 
     identity_urls = {normalize(url)[1] for url in urls}
-    return any(row["canonical"] == canonical or normalize(row["url"])[1] in identity_urls for row in rows)
+    return any(row["canonical"] == canonical or (row["url"] and normalize(row["url"])[1] in identity_urls) for row in rows)
 
 
 class ApplicantLedger:

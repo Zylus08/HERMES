@@ -52,7 +52,7 @@ def test_full_application_with_review_persistence_and_evidence(store, platform, 
     assert "avery@example.invalid" not in str(result)
 
 
-def test_browser_gates_and_batch_continues(store):
+def test_browser_gates_and_batch_continues(store, monkeypatch):
     cases = {
         "unknown": State.HUMAN_INPUT_REQUIRED, "different-location": State.HUMAN_INPUT_REQUIRED,
         "legal": State.HUMAN_INPUT_REQUIRED, "invalid": State.HUMAN_INPUT_REQUIRED,
@@ -71,6 +71,11 @@ def test_browser_gates_and_batch_continues(store):
         if name in {"unknown", "legal", "different-location"}:
             question = store.intervention(result["id"])["question"]
             assert question and question not in str(result)
+    # Check the queue before its scheduled retry, independent of fixture runtime.
+    from datetime import datetime, timedelta
+
+    retry_at = next(result["retry_at"] for result in results if result["retry_at"])
+    monkeypatch.setattr("hermes.store.utcnow", lambda: datetime.fromisoformat(retry_at) - timedelta(seconds=1))
     assert Engine(store).run() == []
 
 

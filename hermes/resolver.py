@@ -107,14 +107,25 @@ class Resolution(Model):
 
 
 class Links(HTMLParser):
-    def __init__(self) -> None:
+    def __init__(self, *, visible_only: bool = False) -> None:
         super().__init__()
         self.urls: list[str] = []
         self.postings: list[dict] = []
         self._json: list[str] | None = None
+        self._visible_only = visible_only
+        self._hidden: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if self._visible_only:
+            void = tag in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+            hidden = bool(self._hidden or tag in {"template", "noscript", "iframe"} or "hidden" in values
+                          or values.get("aria-hidden") == "true"
+                          or re.search(r"(?:display\s*:\s*none|visibility\s*:\s*hidden)", values.get("style") or "", re.I))
+            if hidden and not void:
+                self._hidden.append(tag)
+            if hidden or tag not in {"a", "script"}:
+                return
         if tag == "script" and values.get("type") == "application/ld+json" and len(self.postings) < 10:
             self._json = []
         href = values.get("href") if tag == "a" or (tag == "link" and values.get("rel") == "canonical") else values.get("src") if tag == "iframe" else None
@@ -126,6 +137,11 @@ class Links(HTMLParser):
             self._json.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if self._hidden:
+            if tag in self._hidden:
+                while self._hidden.pop() != tag:
+                    pass
+            return
         if tag != "script" or self._json is None:
             return
         source, self._json = "".join(self._json), None
@@ -173,7 +189,8 @@ def official(source: str) -> tuple[str, str, Platform, str] | None:
     return url, key, platform, kind
 
 
-def resolve(source: str, fetch: Callable[[str], HTTPResult] | None = None, *, max_hops: int = 4) -> Resolution:
+def resolve(source: str, fetch: Callable[[str], HTTPResult] | None = None, *, max_hops: int = 4,
+            visible_only: bool = False) -> Resolution:
     if not 0 <= max_hops <= 5:
         raise ValueError("Public link resolution allows up to five redirects")
     initial = current = sanitize(source)
@@ -203,7 +220,7 @@ def resolve(source: str, fetch: Callable[[str], HTTPResult] | None = None, *, ma
             status = {404: "INACCESSIBLE", 410: "EXPIRED", 401: "AUTHENTICATION_REQUIRED", 403: "ACCESS_BLOCKED", 429: "RETRYABLE"}
             return Resolution(url=current, canonical_key=portal.identity or current, page_type=portal.page, state=status.get(result.status, "RETRYABLE"),
                               reason=f"public-http-{result.status}", hops=tuple(visited), family=portal.family)
-        parser = Links()
+        parser = Links(visible_only=visible_only)
         if result.status == 200 and result.media in {"text/html", "application/xhtml+xml"}:
             parser.feed(result.body.decode("utf-8", errors="replace"))
         candidates: dict[str, tuple[str, str, Platform, str]] = {}

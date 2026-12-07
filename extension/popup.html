@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERMES Capture</title><link rel="stylesheet" href="popup.css"><script src="popup.js" defer></script></head>
+<body>
+  <header><strong>HERMES Capture</strong><button id="open" type="button">Mission Control</button></header>
+  <form id="pair"><label for="token">Pairing token</label><div class="row"><input id="token" type="password" autocomplete="off" required><button>Pair</button></div></form>
+  <div class="row"><button type="button" id="selection">Inspect selection</button><button type="button" id="main">Inspect visible article</button></div>
+  <form id="capture">
+    <label for="page">Page</label><input id="page" readonly>
+    <label for="text">Text to send</label><textarea id="text" rows="5" maxlength="50000"></textarea>
+    <fieldset id="links" hidden><legend>Select the application links to send</legend></fieldset>
+    <div class="row"><button id="send" disabled>Stage capture</button><button type="button" id="forget">Forget token</button></div>
+  </form>
+  <p role="status" id="status" aria-live="polite">Choose the evidence to stage.</p>
+</body>
+</html>
