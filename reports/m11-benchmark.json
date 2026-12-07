@@ -1,0 +1,126 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "ram_bytes": 16831729664,
+  "logical_cores": 16,
+  "scope_files_sha256": {
+    "axon.py": "77edd9c57f543d765e75e2c58164dd124ba8f1a794d3fa4991c30b4d2db3eb0c",
+    "axon_inputs.py": "78414c5e70063a8a3e318c0e7fe352eb80891bb1add8745203c1de7cf81ed0c1",
+    "job_intelligence.py": "e3306fabc300feb301a350ef1363bf0901ed5b1ba69663b2e1fdf13c62998b9e",
+    "store.py": "fbfdb5f05ec008a5fe5dc908c5c0d7f960cdccdf42c17f350c7cd462562f42ca",
+    "nexus_tasks.py": "6f30e0154a0f9917ecb8c49238aa50758fef6c53774ed159cfc7419a558318b3",
+    "nexus.py": "35f389a7ff930771a02824976644286fc8584b5ed0f37153cf52052c1e8ade0e",
+    "nexus_services.py": "323a3f33db1189ed682e7c12357398716caeefdea7ad8bee1e04f905298bced4",
+    "nexus_views.py": "1ed287d5e28279a5b01a42021a4a0307755fa4eb68205533abd628468893da8d"
+  },
+  "process_tree_peak_rss_bytes": 100311040,
+  "parent_cpu_seconds": 1174.0,
+  "batches": [
+    {
+      "inputs": 100,
+      "throughput_inputs_s": 2.01,
+      "wall_seconds": 49.75,
+      "opportunity_records": 100,
+      "bytes_delta": 1044480,
+      "operations": {
+        "stage": {
+          "n": 100,
+          "median_ms": 31.0,
+          "p95_ms": 78.0,
+          "total_seconds": 3.561
+        },
+        "review_and_match_batch": {
+          "n": 4,
+          "median_ms": 3649.0,
+          "p95_ms": 3891.0,
+          "total_seconds": 13.455
+        },
+        "search": {
+          "n": 12,
+          "median_ms": 422.0,
+          "p95_ms": 485.0,
+          "total_seconds": 5.204
+        },
+        "applications": {
+          "n": 12,
+          "median_ms": 2234.5,
+          "p95_ms": 2656.0,
+          "total_seconds": 27.296
+        }
+      }
+    },
+    {
+      "inputs": 500,
+      "throughput_inputs_s": 1.08,
+      "wall_seconds": 465.047,
+      "opportunity_records": 600,
+      "bytes_delta": 5169152,
+      "operations": {
+        "stage": {
+          "n": 500,
+          "median_ms": 47.0,
+          "p95_ms": 94.0,
+          "total_seconds": 27.717
+        },
+        "review_and_match_batch": {
+          "n": 20,
+          "median_ms": 4219.0,
+          "p95_ms": 5781.0,
+          "total_seconds": 86.674
+        },
+        "search": {
+          "n": 12,
+          "median_ms": 2766.0,
+          "p95_ms": 3640.0,
+          "total_seconds": 34.86
+        },
+        "applications": {
+          "n": 12,
+          "median_ms": 25547.0,
+          "p95_ms": 38172.0,
+          "total_seconds": 315.547
+        }
+      }
+    },
+    {
+      "inputs": 1000,
+      "throughput_inputs_s": 1.05,
+      "wall_seconds": 953.094,
+      "opportunity_records": 1600,
+      "bytes_delta": 10338304,
+      "operations": {
+        "stage": {
+          "n": 1000,
+          "median_ms": 63.0,
+          "p95_ms": 125.0,
+          "total_seconds": 75.044
+        },
+        "review_and_match_batch": {
+          "n": 40,
+          "median_ms": 5086.0,
+          "p95_ms": 6657.0,
+          "total_seconds": 211.081
+        },
+        "search": {
+          "n": 12,
+          "median_ms": 3164.0,
+          "p95_ms": 6594.0,
+          "total_seconds": 48.422
+        },
+        "applications": {
+          "n": 12,
+          "median_ms": 37812.5,
+          "p95_ms": 89625.0,
+          "total_seconds": 618.281
+        }
+      }
+    }
+  ],
+  "1000_cached_communication_reads": {
+    "n": 12,
+    "median_ms": 500.0,
+    "p95_ms": 563.0,
+    "total_seconds": 5.672
+  },
+  "notes": "Sequential staged and batched reviewed AXON inputs, offline fit, and protected API reads. Communications were classified and encrypted by the local code. No outbound network, browser or Gmail.",
+  "database_check": "ok"
+}

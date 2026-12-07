@@ -1,0 +1,22 @@
+{
+  "files": {
+    "m11_novel_patterns.tsv": {
+      "sha256": "e2401342854abac4f2b14057ddedc8d62fbaa1ed51332c486e9900608175c972",
+      "annotations": 182
+    },
+    "m11_candidate_pairs.tsv": {
+      "sha256": "1e8dc7c20eb5ad0b6e2c16878b2018b6ecedec4134f84e7636149d0c720d97f0",
+      "annotations": 100
+    },
+    "m11_screening_contexts.tsv": {
+      "sha256": "214a9840a683e9418424e8274209a9037c6b4998354e104697e9f91b95c81c63",
+      "annotations": 50
+    },
+    "m11_untrusted_content.tsv": {
+      "sha256": "e423209ca534f61ff06a468acd14b1be02a7f8a34bfccc6f22532509a9363db2",
+      "annotations": 20
+    }
+  },
+  "annotation_method": "Authored independently from the M6 and M9 template sets; full novel corpus frozen before running either evaluator.",
+  "captured_before_evaluation": "2026-12-07T12:43:34.724765+00:00"
+}

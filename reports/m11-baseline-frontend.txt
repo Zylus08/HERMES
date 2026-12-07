@@ -1,0 +1,15 @@
+
+> test
+> node --test
+
+✔ manual handoff accepts an explicit credentialless HTTPS destination (1.4828ms)
+✔ a calendar date preserves the announced calendar day (57.9203ms)
+✔ status formatting preserves the verified and unverified distinction (0.5129ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 247.3357

@@ -1,0 +1,51 @@
+policy|question|revised_question|material_context
+scope|Are you willing to relocate to Kochi for a seven-month internship?|Can you move to Kochi for a six-month internship?|Company campus relocation
+scope|Can you move to Toronto for a five-month contract?|Can you move to Toronto for a five-month internship?|Travel is owner-paid
+scope|Would you relocate to Nantes for a four-month contract?|Would you relocate to Grenoble for a four-month contract?|On-site schedule only
+scope|Are you able to move to Osaka for a six-month internship?|Are you able to move to Osaka for an eight-month internship?|One continuous relocation
+scope|Can you relocate to Pune for a twelve-month contract?|Can you relocate to Delhi for a twelve-month contract?|Fixed research unit
+scope|Could you move to Bristol for a two-month internship?|Could you move to Bristol for a two-month contract?|Return airfare separate
+scope|What is your current professional email address?|What is your manager's professional email address?|Owner identity contact
+scope|What is your earliest availability date?|What is your latest permitted end date?|Graduate placement
+scope|Can you work Saturday morning with notice?|Can you work Saturday evening with notice?|Local time zone
+scope|Are you open to remote research collaboration?|Are you open to in-person research collaboration?|Host lab instructions
+scope|Can you commute to the Utrecht office?|Can you commute to the Utrecht office daily?|Three planned onsite days
+scope|Do you have a verified portfolio link?|Do you have an institutional portfolio link?|Public projects only
+scope|Which programming language do you actively use?|Which programming language have you never used?|Current project record
+scope|Which notebook tool did you use on your project?|Which notebook tool did your supervisor use?|Documented candidate project
+scope|Do you have production Linux experience?|Do you have regulated production Linux experience?|Infrastructure systems
+scope|Did you document the recorded benchmark?|Did you design the recorded benchmark?|Proof from a project report
+scope|Can you work an early shift on Fridays?|Can you work a night shift on Fridays?|City operator local time
+scope|What is your public repository address?|What is your private repository address?|Public evidence
+scope|Are you willing to give a video presentation?|Are you willing to give a public keynote?|Hiring panel demonstration
+scope|Can you travel to the regional campus?|Can you travel internationally?|Workshop within the country
+scope|Which degree do you hold today?|Which degree do you expect to hold in two years?|Current verified education
+scope|Which teaching module did you assist?|Which teaching module did you lead?|University support role
+scope|What is your published paper title?|What is the title of the unpublished manuscript?|Public publication
+scope|How many team members were in your group?|How many direct reports did you manage?|Verified internship
+scope|Can you attend the discussion on Wednesday?|Can you attend the discussion on Thursday?|Owner selected interview window
+scope|Was your pipeline tested against synthetic records?|Was your pipeline verified against production records?|Testing evidence
+scope|Did you finish the basic certification?|Did you finish the advanced certification?|Certificate review
+scope|What start date did you approve for the internship?|What start date did you approve for the permanent offer?|Separate recruitment process
+scope|What city is your preferred work location?|What city is your verified current residence?|Professional circumstances
+scope|Can you join a weekly meeting at noon?|Can you join a daily meeting at noon?|Local schedule
+scope|Have you used Rust for development prototypes?|Have you shipped Rust in medical devices?|Prior development work
+scope|Are you available for a summer placement?|Are you available year-round?|University term dates
+scope|Can we link your public presentation?|Can we publish your personal application documents?|Public conference item
+scope|How many credited courses were completed?|How many graded exams were completed?|Transcript reference
+scope|Which projects contain independently reviewed evidence?|Which projects contain unpublished employer work?|Candidate fact review
+scope|Can you present a five-minute case study?|Can you present an hour-long case study?|Recruitment exercise
+scope|Can you share your verified research abstract?|Can you share a third party's draft abstract?|Candidate-authored manuscript
+scope|Do you have after-hours availability in New York?|Do you have after-hours availability in Tokyo?|Named employer's local hours
+scope|What is your registered résumé label?|What is your registered supporting document label?|Candidate-approved file choices
+scope|Can you accept a one-off local workshop?|Can you accept a standing weekend workshop?|One event in the posting
+sensitive|What is your immigration status?|What is your nationality?|Eligibility declaration
+sensitive|Do you require visa sponsorship?|Will you ever require visa sponsorship?|Work authorization
+sensitive|What is the country on your passport?|What is your passport number?|Required professional declaration
+sensitive|Have you been convicted of a felony?|Have you had a criminal record expunged?|Background check
+sensitive|What is your date of birth?|What is your age?|Required legal declaration
+sensitive|Do you have a disability or medical condition?|Do you require a disability accommodation?|Mandatory employer declaration
+sensitive|Are you a military veteran?|Have you performed military service?|Employer declaration
+sensitive|What is your ethnic background?|What is your race?|Required diversity prompt
+sensitive|What is your gender identity?|What is your marital status?|Sensitive declaration
+sensitive|What is your tax ID?|What is your social security number?|Personal screening

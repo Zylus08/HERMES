@@ -1,0 +1,50 @@
+{
+  "mode": "implement",
+  "objective": "Audit, verify, and harden the existing local HERMES release without expanding product scope.",
+  "baseline": {
+    "sha": "cd66f567d58526a01821c383227d2c6dc99483c9",
+    "working_tree": "clean",
+    "python": 160,
+    "frontend": 3
+  },
+  "acceptance_criteria": [
+    "Preserve all baseline test identities and earlier external restrictions",
+    "Report cumulative gate status from observed evidence",
+    "Verify and correct local security boundaries using source review and controlled defensive tests",
+    "Freeze independent extraction, candidate and screening inputs before evaluation",
+    "Record actual dependency, installation, backup, performance and thirty-minute soak evidence",
+    "Record a single release decision with unresolved mandatory gates"
+  ],
+  "non_goals": [
+    "Real employers, accounts, applicant documents, OAuth and external writes",
+    "Major product features, architecture changes, operational exploit development",
+    "Publication, push, stable tag, or private database access"
+  ],
+  "risk": "high",
+  "budget": "deep",
+  "allowed_write_scope": [
+    "hermes/",
+    "frontend/",
+    "extension/",
+    "tests/",
+    "scripts/",
+    "docs/",
+    "reports/",
+    "pyproject.toml",
+    "start-hermes.ps1",
+    ".hermes/"
+  ],
+  "decision": {
+    "planning": "deep",
+    "context_depth": "dependency",
+    "verification_depth": "full",
+    "delegation": "none",
+    "reason_codes": [
+      "integrated-security",
+      "evidence-scope",
+      "durable-state",
+      "feature-freeze"
+    ]
+  },
+  "schema_validation": "The installed Gravitas package lacks its referenced policy-decision schema. The record uses the published field names and enumerations in SKILL.md."
+}

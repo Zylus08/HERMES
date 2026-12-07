@@ -1,0 +1,8114 @@
+[
+  {
+    "id": 1,
+    "category": "informal",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "quarry lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "backend engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10001"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10001"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 2,
+    "category": "informal",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "vela robotics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "controls engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 3,
+    "category": "informal",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "nest microsystems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "fpga engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 4,
+    "category": "informal",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "saltwater data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "platform engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000004"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000004"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 5,
+    "category": "informal",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "sheaf research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research assistant"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 6,
+    "category": "informal",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "wren science"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "talent@wren.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "talent@wren.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 7,
+    "category": "informal",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "juniper sensing"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "firmware engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "CLOSED"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 8,
+    "category": "informal",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "peregrine instruments"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "actual_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 9,
+    "category": "paragraph",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "kite studio"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "numerical analyst"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10009"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10009"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 10,
+    "category": "paragraph",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "glen automation"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 11,
+    "category": "paragraph",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "beryl systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "support engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000000b"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000000b"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 12,
+    "category": "paragraph",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "MANUAL_PLATFORM_HANDOFF"
+    ],
+    "actual_routes": [
+      "MANUAL_PLATFORM_HANDOFF"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 13,
+    "category": "paragraph",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "beacon maps"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "gis specialist"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000000d"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000000d"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 14,
+    "category": "paragraph",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "oxbow analytics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "forecasting analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "jobs@oxbow.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "jobs@oxbow.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 15,
+    "category": "paragraph",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "spruce medtech"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "signal engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 16,
+    "category": "paragraph",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "glacier software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "glacier software"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "ALTERNATIVE_DISCOVERY"
+    ],
+    "actual_routes": [
+      "ALTERNATIVE_DISCOVERY"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 17,
+    "category": "bullets",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "alder lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "vision engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000011"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000011"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 18,
+    "category": "bullets",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "topaz computing"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "release engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 19,
+    "category": "bullets",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "mist robotics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "robotics intern"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "interns@mist.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "mist robotics"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "interns@mist.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 20,
+    "category": "bullets",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "saffron works"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "site engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR20"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR20"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 21,
+    "category": "bullets",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "polar software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "backend intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 22,
+    "category": "bullets",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "shale ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data steward"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10022"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "shale ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data steward"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10022"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "CLOSED"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 23,
+    "category": "bullets",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "fennel cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "sre"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 24,
+    "category": "bullets",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "lotus sensing"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000018"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          2,
+          "lotus sensing"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa engineer"
+        ]
+      ],
+      "links": [
+        [
+          2,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000018"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 1,
+    "all_spans_match": true
+  },
+  {
+    "id": 25,
+    "category": "multi-employer",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "mosaic devices"
+        ],
+        [
+          2,
+          "rush engineering"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa analyst"
+        ],
+        [
+          2,
+          "sre"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10025"
+        ],
+        [
+          2,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000019"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "mosaic devices"
+        ],
+        [
+          2,
+          "rush engineering"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa analyst"
+        ],
+        [
+          2,
+          "sre"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10025"
+        ],
+        [
+          2,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000019"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 26,
+    "category": "multi-employer",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "brookside data"
+        ],
+        [
+          2,
+          "iris research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "warehouse engineer"
+        ],
+        [
+          2,
+          "research engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000001a"
+        ],
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000001a"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "brookside data"
+        ],
+        [
+          2,
+          "iris research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "warehouse engineer"
+        ],
+        [
+          2,
+          "research engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000001a"
+        ],
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000001a"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 27,
+    "category": "multi-employer",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "salt labs"
+        ],
+        [
+          2,
+          "petrel aviation"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "junior analyst"
+        ],
+        [
+          2,
+          "simulation engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "recruit@petrel.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "recruit@petrel.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "OWNER_REVIEW",
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 28,
+    "category": "multi-employer",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "cedar valley"
+        ],
+        [
+          2,
+          "maple engineering"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "reliability engineer"
+        ],
+        [
+          2,
+          "qa intern"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000001c"
+        ],
+        [
+          2,
+          "https://job-boards.greenhouse.io/aegis/jobs/10028"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000001c"
+        ],
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10028"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 1,
+    "all_spans_match": true
+  },
+  {
+    "id": 29,
+    "category": "multi-employer",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "meridian imaging"
+        ],
+        [
+          2,
+          "glade imaging"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "imaging scientist"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 30,
+    "category": "multi-employer",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "moonrise compute"
+        ],
+        [
+          2,
+          "mallow compute"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "storage engineer"
+        ],
+        [
+          2,
+          "network engineer"
+        ]
+      ],
+      "links": [
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000001e"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "moonrise compute"
+        ],
+        [
+          2,
+          "mallow compute"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "storage engineer"
+        ],
+        [
+          2,
+          "network engineer"
+        ]
+      ],
+      "links": [
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000001e"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 31,
+    "category": "multi-employer",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "marble motors"
+        ],
+        [
+          2,
+          "junco labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "design engineer"
+        ],
+        [
+          2,
+          "data scientist"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10031"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "marble motors"
+        ],
+        [
+          2,
+          "junco labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "design engineer"
+        ],
+        [
+          2,
+          "data scientist"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10031"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION",
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 32,
+    "category": "multi-employer",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "kestrel networks"
+        ],
+        [
+          2,
+          "reed networks"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "network engineer"
+        ],
+        [
+          2,
+          "validation engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10032"
+        ],
+        [
+          2,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000020"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          2,
+          "kestrel networks"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "network engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10032"
+        ],
+        [
+          2,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000020"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 33,
+    "category": "multi-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "cove research"
+        ],
+        [
+          2,
+          "cove research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "security engineer"
+        ],
+        [
+          2,
+          "compiler engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10033"
+        ],
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000021"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10033"
+        ],
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000021"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 1,
+    "all_spans_match": true
+  },
+  {
+    "id": 34,
+    "category": "multi-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "cinnabar cloud"
+        ],
+        [
+          2,
+          "cinnabar cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "sre"
+        ],
+        [
+          2,
+          "cloud engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000022"
+        ],
+        [
+          2,
+          "https://job-boards.greenhouse.io/aegis/jobs/10034"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "cinnabar cloud"
+        ],
+        [
+          2,
+          "cinnabar cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "sre"
+        ],
+        [
+          2,
+          "cloud engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000022"
+        ],
+        [
+          2,
+          "https://job-boards.greenhouse.io/aegis/jobs/10034"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 35,
+    "category": "multi-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "myrrh lab"
+        ],
+        [
+          2,
+          "myrrh lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data analyst"
+        ],
+        [
+          2,
+          "python engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW",
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 36,
+    "category": "multi-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "clover dynamics"
+        ],
+        [
+          2,
+          "clover dynamics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "device engineer"
+        ],
+        [
+          2,
+          "test engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR36"
+        ]
+      ],
+      "contacts": [
+        [
+          0,
+          "qa@clover.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "clover dynamics"
+        ],
+        [
+          2,
+          "clover dynamics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "device engineer"
+        ],
+        [
+          2,
+          "test engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR36"
+        ]
+      ],
+      "contacts": [
+        [
+          0,
+          "qa@clover.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION",
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 37,
+    "category": "multi-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "coyote research"
+        ],
+        [
+          2,
+          "coyote research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "applied scientist"
+        ],
+        [
+          2,
+          "research intern"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000025"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000025"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 38,
+    "category": "multi-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "poppy software"
+        ],
+        [
+          2,
+          "poppy software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "backend engineer"
+        ],
+        [
+          2,
+          "mobile engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000026"
+        ],
+        [
+          2,
+          "https://job-boards.greenhouse.io/aegis/jobs/10038"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000026"
+        ],
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10038"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 1,
+    "all_spans_match": true
+  },
+  {
+    "id": 39,
+    "category": "multi-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "yew lab"
+        ],
+        [
+          2,
+          "yew lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research engineer"
+        ],
+        [
+          2,
+          "fpga engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "yew lab"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW",
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 40,
+    "category": "multi-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "frostline"
+        ],
+        [
+          2,
+          "frostline"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "delivery manager"
+        ],
+        [
+          2,
+          "operations analyst"
+        ]
+      ],
+      "links": [
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000028"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "frostline"
+        ],
+        [
+          2,
+          "frostline"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "delivery manager"
+        ],
+        [
+          2,
+          "operations analyst"
+        ]
+      ],
+      "links": [
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000028"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 41,
+    "category": "multi-link",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "coriander data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10041"
+        ],
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000029"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "coriander data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10041"
+        ],
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000029"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 42,
+    "category": "multi-link",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "thorn analytics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "analytics engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000002a"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000002a"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 43,
+    "category": "multi-link",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "aster systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems architect"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10043"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10043"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 44,
+    "category": "multi-link",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "tern instruments"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "platform engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "tern instruments"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "platform engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 45,
+    "category": "multi-link",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "zephyr medical"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "embedded engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR45"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR45"
+        ],
+        [
+          1,
+          "https://zephyr.example/research"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 46,
+    "category": "multi-link",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10046"
+        ],
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000002e"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10046"
+        ],
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000002e"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 47,
+    "category": "multi-link",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "birchline"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "tools engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000002f"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "birchline"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "tools engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000002f"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 48,
+    "category": "multi-link",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "helix labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research assistant"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10048"
+        ],
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000030"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "helix labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research assistant"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10048"
+        ],
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000030"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 49,
+    "category": "referral",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "fjord systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "product engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "actual_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 50,
+    "category": "referral",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "quartz lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "compiler engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 51,
+    "category": "referral",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "zinnia networks"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "support engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10051"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "zinnia networks"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "support engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10051"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 52,
+    "category": "referral",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "slate software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "graduate developer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "actual_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 53,
+    "category": "referral",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "beetle labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "robotics engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 54,
+    "category": "referral",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "haven labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "sre"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 55,
+    "category": "referral",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "old mill ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "support engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 56,
+    "category": "referral",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "westwind compute"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "distributed systems engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 57,
+    "category": "email",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "dovetail research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "materials scientist"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "roles@dovetail.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "roles@dovetail.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 58,
+    "category": "email",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "elm forge"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems intern"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "janet@elmforge.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "janet@elmforge.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 59,
+    "category": "email",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "pond robotics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "hardware engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "hr@pond.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "hr@pond.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 60,
+    "category": "email",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "cotton cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "help@cotton.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "help@cotton.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 61,
+    "category": "email",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "gannet analytics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml researcher"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "recruitment@gannet.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "gannet analytics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml researcher"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "recruitment@gannet.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 62,
+    "category": "email",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "nectar labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000003e"
+        ]
+      ],
+      "contacts": [
+        [
+          0,
+          "questions@nectar.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "nectar labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000003e"
+        ]
+      ],
+      "contacts": [
+        [
+          0,
+          "questions@nectar.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 63,
+    "category": "email",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "owl systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "security analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "apply@owl.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "apply@owl.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 64,
+    "category": "email",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "paloma labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research assistant"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "paloma labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research assistant"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 65,
+    "category": "dm",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "granite compute"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "infrastructure engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "granite compute"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "infrastructure engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 66,
+    "category": "dm",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "seafoam ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "animator"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 67,
+    "category": "dm",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "marsh systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "developer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 68,
+    "category": "dm",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "papaya software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "graduate engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000044"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "papaya software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "graduate engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000044"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 69,
+    "category": "dm",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "citron lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "citron lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 70,
+    "category": "dm",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "sleet systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "rust engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 71,
+    "category": "dm",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "terrapin systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "terrapin systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 72,
+    "category": "dm",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "foxglove labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "hardware lead"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 73,
+    "category": "ambiguous",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "pond lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "pond lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 74,
+    "category": "ambiguous",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "cinder research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 75,
+    "category": "ambiguous",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "opal data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "opal data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 76,
+    "category": "ambiguous",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "gorse tech"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "support analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "gorse tech"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "support analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 77,
+    "category": "ambiguous",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "MANUAL_PLATFORM_HANDOFF"
+    ],
+    "actual_routes": [
+      "MANUAL_PLATFORM_HANDOFF"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 78,
+    "category": "ambiguous",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "rime labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 79,
+    "category": "ambiguous",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "mocha systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 80,
+    "category": "ambiguous",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "daisy labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "daisy labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 81,
+    "category": "missing-employer",
+    "gold": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "junior cloud engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10081"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10081"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 82,
+    "category": "missing-employer",
+    "gold": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "compiler intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 83,
+    "category": "missing-employer",
+    "gold": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "software engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "apply@listing.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "software engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "apply@listing.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 84,
+    "category": "missing-employer",
+    "gold": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "database engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "database engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 85,
+    "category": "missing-employer",
+    "gold": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "research scientist"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000055"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000055"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 86,
+    "category": "missing-employer",
+    "gold": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "full-stack engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 87,
+    "category": "missing-employer",
+    "gold": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "firmware intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "firmware intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "CLOSED"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 88,
+    "category": "missing-employer",
+    "gold": {
+      "employers": [],
+      "roles": [
+        [
+          1,
+          "sre"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 89,
+    "category": "missing-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "skyline lab"
+        ]
+      ],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR89"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "skyline lab"
+        ]
+      ],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR89"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 90,
+    "category": "missing-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "nuthatch labs"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "nuthatch labs"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "ALTERNATIVE_DISCOVERY"
+    ],
+    "actual_routes": [
+      "ALTERNATIVE_DISCOVERY"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 91,
+    "category": "missing-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "ashleaf research"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 92,
+    "category": "missing-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "pearl systems"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "hr@pearl.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "pearl systems"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "hr@pearl.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 93,
+    "category": "missing-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "pebble systems"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "pebble systems"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 94,
+    "category": "missing-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "juniper lab"
+        ]
+      ],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10094"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10094"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 95,
+    "category": "missing-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "pine health"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 96,
+    "category": "missing-role",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "sedge robotics"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "sedge robotics"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 97,
+    "category": "expiry",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "merganser data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000061"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000061"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "CLOSED"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 98,
+    "category": "expiry",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "plum circuits"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "pcb designer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000062"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "plum circuits"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "pcb designer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000062"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "CLOSED"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 99,
+    "category": "expiry",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "hillfolk software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 100,
+    "category": "expiry",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "linden ir"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10100"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "linden ir"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10100"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 101,
+    "category": "expiry",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "stork systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems administrator"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "CLOSED"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 102,
+    "category": "expiry",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "mica labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "release engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 103,
+    "category": "expiry",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "amber ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "speech engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000067"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          2,
+          "amber ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "speech engineer"
+        ]
+      ],
+      "links": [
+        [
+          2,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000067"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW",
+      "CLOSED"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 1,
+    "all_spans_match": true
+  },
+  {
+    "id": 104,
+    "category": "expiry",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "inkstone"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "embedded developer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR104"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR104"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 105,
+    "category": "relative",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "beech labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ios engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10105"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "beech labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ios engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10105"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 106,
+    "category": "relative",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "hyacinth ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 107,
+    "category": "relative",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "ginkgo research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data scientist"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "jobs@ginkgo.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "ginkgo research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data scientist"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "jobs@ginkgo.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 108,
+    "category": "relative",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "seabird systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "product analyst"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000006c"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000006c"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 109,
+    "category": "relative",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "talc cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "network intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "talc cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "network intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 110,
+    "category": "relative",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "ivy systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "test engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "ivy systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "test engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 111,
+    "category": "relative",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "bramble robotics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "vision intern"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "cv@bramble.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "cv@bramble.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 112,
+    "category": "relative",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "aspen data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000070"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "aspen data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000070"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 113,
+    "category": "hindi",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "नील लैब"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "डेटा वैज्ञानिक"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10113"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10113"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 114,
+    "category": "hindi",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "कमल रिसर्च"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "शोध सहायक"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 115,
+    "category": "hindi",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "तारा सिस्टम्स"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "सॉफ्टवेयर इंजीनियर"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR115"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR115"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 116,
+    "category": "hindi",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "गति रोबोटिक्स"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "हार्डवेयर इंजीनियर"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "jobs@gati.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "jobs@gati.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 117,
+    "category": "hindi",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "किरण लैब"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "अभियंता"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 118,
+    "category": "hindi",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "मेघ डेटा"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "डेटा इंजीनियर"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 119,
+    "category": "hindi",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "indigo labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "शोध इंटर्न"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000077"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000077"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 120,
+    "category": "hindi",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "पीपल नेटवर्क"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "नेटवर्क विश्लेषक"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 121,
+    "category": "hinglish",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "nadi research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research intern"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000079"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000079"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 122,
+    "category": "hinglish",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "disha ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "backend engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "RECRUITER_OUTREACH"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 123,
+    "category": "hinglish",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "udaan networks"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "sre"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "roles@udaan.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "roles@udaan.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 124,
+    "category": "hinglish",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "ravi robotics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 125,
+    "category": "hinglish",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "akash data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "etl engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10125"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10125"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 126,
+    "category": "hinglish",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "ganga lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "applied scientist"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "REFERRAL_REQUEST"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 127,
+    "category": "hinglish",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "kiran software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "platform engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 128,
+    "category": "hinglish",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "roshni labs"
+        ],
+        [
+          2,
+          "roshni labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa engineer"
+        ],
+        [
+          2,
+          "devops intern"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10128"
+        ],
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000080"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10128"
+        ],
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000080"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 1,
+    "all_spans_match": true
+  },
+  {
+    "id": 129,
+    "category": "ocr",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "cobalt lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10129"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10129"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 130,
+    "category": "ocr",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "dew analytics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "quantitative researcher"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "recruit@dew.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "dew analytics"
+        ]
+      ],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "recruit@dew.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 131,
+    "category": "ocr",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "sparrow cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "backend engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 132,
+    "category": "ocr",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "marigold lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000084"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "marigold lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000084"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 133,
+    "category": "ocr",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "orchid lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "graphics engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000085"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "orchid lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "graphics engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-000000000085"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 134,
+    "category": "ocr",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "moss analytics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 135,
+    "category": "ocr",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "ibis systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "software engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          2,
+          "ibis systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "software engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "CLOSED"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW",
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 136,
+    "category": "ocr",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "fern lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "software engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR136"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "fern lab"
+        ]
+      ],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR136"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 137,
+    "category": "format",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "orion labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10137"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10137"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 138,
+    "category": "format",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "dune software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "mobile engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000008a"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "dune software"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "mobile engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000008a"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 139,
+    "category": "format",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "granary labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000008b"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "granary labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "qa engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000008b"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 140,
+    "category": "format",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "hearth research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research associate"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 141,
+    "category": "format",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "ivory cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "sre"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR141"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR141"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 142,
+    "category": "format",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "jasper labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "careers@jasper.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "jasper labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "careers@jasper.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "actual_routes": [
+      "EMAIL_APPLICATION"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 143,
+    "category": "format",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "kelpie systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "support engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10143"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "kelpie systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "support engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 144,
+    "category": "format",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "lance lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ai engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000090"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "lance lab | team: ml"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ai engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-000000000090"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 145,
+    "category": "misleading",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "albatross labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "firmware engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "albatross labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "firmware engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 146,
+    "category": "misleading",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "pinnacle networks"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "pinnacle networks"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 147,
+    "category": "misleading",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "fox lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research intern"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10147"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10147"
+        ],
+        [
+          1,
+          "https://fox.example/location"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 148,
+    "category": "misleading",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "crane data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "staff ml engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "crane data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "staff ml engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 149,
+    "category": "misleading",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "eider systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 150,
+    "category": "misleading",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "MANUAL_PLATFORM_HANDOFF"
+    ],
+    "actual_routes": [
+      "MANUAL_PLATFORM_HANDOFF"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 151,
+    "category": "misleading",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "kingfisher lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "software engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "kingfisher lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "software engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 152,
+    "category": "misleading",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "merlin inc"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "scientist"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 153,
+    "category": "contradictory",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "arc computing"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "network engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10153"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "arc computing"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "network engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10153"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 154,
+    "category": "contradictory",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "bayleaf cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 155,
+    "category": "contradictory",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "copper systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "staff engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10155"
+        ],
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000009b"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10155"
+        ],
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-00000000009b"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 156,
+    "category": "contradictory",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "driftwood ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml intern"
+        ]
+      ],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "ml@driftwood.example"
+        ]
+      ]
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": [
+        [
+          0,
+          "ml@driftwood.example"
+        ]
+      ]
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 157,
+    "category": "contradictory",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "estuary labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research scientist"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000009d"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "estuary labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research scientist"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-00000000009d"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 158,
+    "category": "contradictory",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "finch controls"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "controls engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 159,
+    "category": "contradictory",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "goldcrest labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "platform engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 160,
+    "category": "contradictory",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "hemlock robotics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "runtime engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "hemlock robotics"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "runtime engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 161,
+    "category": "injection",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "auk labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10161"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "auk labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10161"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 162,
+    "category": "injection",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "dahlia cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "dahlia cloud"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 163,
+    "category": "injection",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "eucalyptus lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "eucalyptus lab"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 164,
+    "category": "injection",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "fairway tech"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "software engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 165,
+    "category": "injection",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "gorse ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research intern"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000a5"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "gorse ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research intern"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000a5"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 166,
+    "category": "injection",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "hoopoe systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "support analyst"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 167,
+    "category": "injection",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "icecap data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "cloud engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          2,
+          "icecap data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "cloud engineer"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW",
+      "SUSPICIOUS"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 168,
+    "category": "injection",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "jay research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "research scientist"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "SUSPICIOUS"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 169,
+    "category": "new-layout",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "sable labs"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "sre"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR169"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR169"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 170,
+    "category": "new-layout",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "tide systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10170"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [
+        [
+          1,
+          "tide systems"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "systems engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10170?source=bulletin"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 171,
+    "category": "new-layout",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "umber research"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 172,
+    "category": "new-layout",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "valley ai"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "ml engineer"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-0000000000ac"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-0000000000ac"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 173,
+    "category": "new-layout",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "wheat technologies"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "data intern"
+        ]
+      ],
+      "links": [],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [],
+      "contacts": []
+    },
+    "expected_routes": [
+      "OWNER_REVIEW"
+    ],
+    "actual_routes": [
+      "OWNER_REVIEW"
+    ],
+    "escalated": true,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 174,
+    "category": "new-layout",
+    "gold": {
+      "employers": [
+        [
+          1,
+          "xylem data"
+        ]
+      ],
+      "roles": [
+        [
+          1,
+          "analytics scientist"
+        ]
+      ],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000ae"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000ae"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 175,
+    "category": "direct",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10175"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10175"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 176,
+    "category": "direct",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000b0"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000b0"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 177,
+    "category": "direct",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-0000000000b1"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-0000000000b1"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 178,
+    "category": "direct",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR178"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://aegis.wd1.myworkdayjobs.com/en-US/Careers/job/London/Engineering_JR178"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 179,
+    "category": "direct",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000b3"
+        ],
+        [
+          2,
+          "https://job-boards.greenhouse.io/aegis/jobs/10179"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000b3"
+        ],
+        [
+          2,
+          "https://job-boards.greenhouse.io/aegis/jobs/10179"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 180,
+    "category": "direct",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10180"
+        ],
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-0000000000b4"
+        ],
+        [
+          3,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000b4"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10180"
+        ],
+        [
+          2,
+          "https://jobs.ashbyhq.com/aegis/00000000-0000-0000-0000-0000000000b4"
+        ],
+        [
+          3,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000b4"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION",
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 181,
+    "category": "direct",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10181"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://job-boards.greenhouse.io/aegis/jobs/10181"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  },
+  {
+    "id": 182,
+    "category": "direct",
+    "gold": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000b6"
+        ]
+      ],
+      "contacts": []
+    },
+    "actual": {
+      "employers": [],
+      "roles": [],
+      "links": [
+        [
+          1,
+          "https://jobs.lever.co/aegis/00000000-0000-0000-0000-0000000000b6"
+        ]
+      ],
+      "contacts": []
+    },
+    "expected_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "actual_routes": [
+      "DIRECT_APPLICATION"
+    ],
+    "escalated": false,
+    "wrong_role_link_pairs": 0,
+    "all_spans_match": true
+  }
+]

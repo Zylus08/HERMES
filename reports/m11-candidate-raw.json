@@ -1,0 +1,1370 @@
+[
+  {
+    "id": 1,
+    "category": "graduation",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 2,
+    "category": "graduation",
+    "expected": "NOT_SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 3,
+    "category": "graduation",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 4,
+    "category": "graduation",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 5,
+    "category": "graduation",
+    "expected": "NOT_SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 6,
+    "category": "graduation",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 7,
+    "category": "graduation",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 8,
+    "category": "graduation",
+    "expected": "NOT_SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 9,
+    "category": "graduation",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 10,
+    "category": "graduation",
+    "expected": "NOT_SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 11,
+    "category": "duration",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 12,
+    "category": "duration",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 13,
+    "category": "duration",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months",
+      "employment_type"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 14,
+    "category": "duration",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 15,
+    "category": "duration",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months",
+      "employment_type"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 16,
+    "category": "duration",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 17,
+    "category": "duration",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 18,
+    "category": "duration",
+    "expected": "NOT_SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months",
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 19,
+    "category": "duration",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "employment_type"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 20,
+    "category": "duration",
+    "expected": "UNKNOWN",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 21,
+    "category": "authorization",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 22,
+    "category": "authorization",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 23,
+    "category": "authorization",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 24,
+    "category": "authorization",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 25,
+    "category": "authorization",
+    "expected": "NOT_SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 26,
+    "category": "authorization",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 27,
+    "category": "authorization",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 28,
+    "category": "authorization",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 29,
+    "category": "authorization",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 30,
+    "category": "authorization",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 31,
+    "category": "degree",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 32,
+    "category": "degree",
+    "expected": "NOT_SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 33,
+    "category": "degree",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 34,
+    "category": "degree",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 35,
+    "category": "degree",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 36,
+    "category": "degree",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 37,
+    "category": "degree",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 38,
+    "category": "degree",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 39,
+    "category": "degree",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 40,
+    "category": "degree",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 41,
+    "category": "skills",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 42,
+    "category": "skills",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 43,
+    "category": "skills",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 44,
+    "category": "skills",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 45,
+    "category": "skills",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 46,
+    "category": "skills",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 47,
+    "category": "skills",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 48,
+    "category": "skills",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 49,
+    "category": "skills",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 50,
+    "category": "skills",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 51,
+    "category": "experience",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 52,
+    "category": "experience",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 53,
+    "category": "experience",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 54,
+    "category": "experience",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 55,
+    "category": "experience",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 56,
+    "category": "experience",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 57,
+    "category": "experience",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 58,
+    "category": "experience",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 59,
+    "category": "experience",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 60,
+    "category": "experience",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 61,
+    "category": "location",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 62,
+    "category": "location",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location",
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 63,
+    "category": "location",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 64,
+    "category": "location",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 65,
+    "category": "location",
+    "expected": "NOT_SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 66,
+    "category": "location",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 67,
+    "category": "location",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 68,
+    "category": "location",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 69,
+    "category": "location",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 70,
+    "category": "location",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 71,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 72,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 73,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 74,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 75,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 76,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 77,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 78,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 79,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 80,
+    "category": "research",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 81,
+    "category": "evidence",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 82,
+    "category": "evidence",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 83,
+    "category": "evidence",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 84,
+    "category": "evidence",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 85,
+    "category": "evidence",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 86,
+    "category": "evidence",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 87,
+    "category": "evidence",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 88,
+    "category": "evidence",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 89,
+    "category": "evidence",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 90,
+    "category": "evidence",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 91,
+    "category": "compound",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree",
+      "experience",
+      "skill"
+    ],
+    "observed_hard": [
+      "degree",
+      "experience",
+      "skill"
+    ],
+    "hard_matches": 3,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 92,
+    "category": "compound",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months",
+      "graduation_year",
+      "skill"
+    ],
+    "observed_hard": [
+      "duration_months",
+      "graduation_year",
+      "skill"
+    ],
+    "hard_matches": 3,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 93,
+    "category": "compound",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience",
+      "skill",
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "experience",
+      "skill",
+      "work_authorization"
+    ],
+    "hard_matches": 3,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 94,
+    "category": "compound",
+    "expected": "NOT_SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree",
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 95,
+    "category": "compound",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience",
+      "skill_any"
+    ],
+    "observed_hard": [
+      "experience",
+      "skill_any"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 96,
+    "category": "compound",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree",
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "degree",
+      "work_authorization"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 97,
+    "category": "compound",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "location",
+      "work_mode"
+    ],
+    "observed_hard": [
+      "location",
+      "work_mode"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 98,
+    "category": "compound",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document",
+      "skill"
+    ],
+    "observed_hard": [
+      "document",
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 99,
+    "category": "compound",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience",
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0
+  },
+  {
+    "id": 100,
+    "category": "compound",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months",
+      "location"
+    ],
+    "observed_hard": [
+      "duration_months",
+      "location"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0
+  }
+]

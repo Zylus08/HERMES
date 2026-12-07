@@ -50,3 +50,7 @@ Other exits include authentication required, closed, ineligible, blocked, unsupp
 | AUTONOMOUS | An expiring, revocable grant carries one batch, exact domains, role categories, minimum score, approved résumés, allowed answer categories and maximum count. Current submission capability is synthetic only. |
 
 The prepared manifest binds the profile revision, résumé content hash, authorized answer values and provenance, job and rendered field definitions. Audit listings expose stable codes, job metadata and IDs. Submitted answer values are preserved in the encrypted attempt record. Receipt evidence is PII-minimized. Retention for future real application data requires a deletion policy that preserves the minimum duplicate-prevention tombstone.
+
+## Current AEGIS boundary
+
+The owner dashboard uses an authenticated loopback API. The unpacked extension has a separate capture-only capability. The external browser, configured provider, source readers and Gmail each have their own destination policy. The task worker persists external admission and completion separately so an interrupted attempt can be reconciled. [Current data flows and trust boundaries](m11-trust-boundaries.md)

@@ -1,0 +1,492 @@
+[
+  {
+    "id": "CVE-2026-112390",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112391",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112393",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112395",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112399",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112400",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112401",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112404",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112406",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112891",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112892",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112893",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112894",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112895",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112897",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112899",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-112900",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-128066",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-128067",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-96638",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-96640",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "CVE-2026-96778",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "GHSA-78g4-xqwv-q3g8",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-1795",
+    "components": [
+      [
+        "pip",
+        "24.3.1"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-1796",
+    "components": [
+      [
+        "pip",
+        "24.3.1"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-196",
+    "components": [
+      [
+        "pip",
+        "24.3.1"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-2875",
+    "components": [
+      [
+        "pip",
+        "24.3.1"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-2876",
+    "components": [
+      [
+        "pip",
+        "24.3.1"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-3721",
+    "components": [
+      [
+        "pip",
+        "24.3.1"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-3721",
+    "components": [
+      [
+        "pip",
+        "24.3.1"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4326",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4327",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4328",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4329",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4330",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4331",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4332",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4333",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4334",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4335",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4336",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4337",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4338",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4339",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4340",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4341",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4342",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4343",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  },
+  {
+    "id": "PYSEC-2026-4363",
+    "components": [
+      [
+        "pillow",
+        "12.3.0"
+      ]
+    ],
+    "recommended_versions": []
+  }
+]

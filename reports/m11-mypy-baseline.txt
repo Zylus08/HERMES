@@ -1,0 +1,17 @@
+hermes\axon_extract.py:131: error: Incompatible return value type (got "list[tuple[int, str, None]]", expected "list[tuple[int, str, tuple[int, str] | None]]")  [return-value]
+hermes\axon_extract.py:131: note: "List" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+hermes\axon_extract.py:131: note: Consider using "Sequence" instead, which is covariant
+hermes\axon_extract.py:149: error: Argument 1 to "append" of "list" has incompatible type "tuple[int, str, tuple[int, str | Any] | None]"; expected "tuple[int, str, None]"  [arg-type]
+hermes\axon_extract.py:150: error: Incompatible return value type (got "list[tuple[int, str, None]]", expected "list[tuple[int, str, tuple[int, str] | None]]")  [return-value]
+hermes\axon_extract.py:150: note: "List" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+hermes\axon_extract.py:150: note: Consider using "Sequence" instead, which is covariant
+hermes\axon_extract.py:156: error: Need type annotation for "applications" (hint: "applications: list[<type>] = ...")  [var-annotated]
+hermes\axon_extract.py:156: error: Need type annotation for "careers" (hint: "careers: list[<type>] = ...")  [var-annotated]
+hermes\axon_extract.py:156: error: Need type annotation for "other" (hint: "other: list[<type>] = ...")  [var-annotated]
+hermes\axon.py:126: error: Argument 1 to "document" has incompatible type "str | None"; expected "str"  [arg-type]
+hermes\axon.py:143: error: Need type annotation for "proposals" (hint: "proposals: list[<type>] = ...")  [var-annotated]
+hermes\axon.py:379: error: Function "hermes.axon.Axon.list" is not valid as a type  [valid-type]
+hermes\axon.py:379: note: Perhaps you need "Callable[...]" or a callback protocol?
+hermes\axon.py:380: error: "list?[hermes.axon.Review]" has no attribute "__iter__" (not iterable)  [attr-defined]
+hermes\axon.py:382: error: "list?[hermes.axon.Review]" has no attribute "__iter__" (not iterable)  [attr-defined]
+hermes\nexus.py:203: error: Argument 1 to "review" of "ApplicantLedger" has incompatible type "UUID"; expected "str"  [arg-type]

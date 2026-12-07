@@ -1,0 +1,101 @@
+category|decision|hard|facts|description
+graduation|SATISFIED|graduation_year|{"education.graduation_year":"2028"}|The intake is restricted to people graduating after 2027.
+graduation|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2025"}|Graduation in 2026 or 2027 is a hard condition.
+graduation|SATISFIED|graduation_year|{"education.graduation":"2029-05-04"}|Applicants must graduate by 2029.
+graduation|UNKNOWN|graduation_year|{"education.degree":"BSc"}|This program requires graduation between 2027 and 2029.
+graduation|NOT_SATISFIED|graduation_year|{"education.graduation":"2027-06-30"}|Only applicants graduating before 2027 can join.
+graduation|SATISFIED|graduation_year|{"education.graduation_year":"2026"}|Applicants graduating since 2026 are eligible.
+graduation|UNKNOWN|graduation_year|{"education.graduation_year":["2026","2028"]}|Our cohort requires the 2028 graduation year. The profile has conflicting submitted years.
+graduation|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2030"}|The recruiting team requires class of 2027 or 2028.
+graduation|UNKNOWN|graduation_year|{"education.graduation_year":"2028"}|Must graduate in 2026, 2027, or 2028 depending on the stream. The stream was not stated.
+graduation|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2028"}|The program is exclusively for candidates who finished their degree before 2028.
+duration|NOT_SATISFIED|duration_months|{"availability.duration_months":4}|A six-month internship is required.
+duration|SATISFIED|duration_months|{"availability.duration_months":8}|The internship requires availability for six months.
+duration|UNKNOWN|duration_months|{"availability.start":"2027-03-15"}|Applicants must be available to commit eight months to this contract.
+duration|UNKNOWN|duration_months|{}|Twelve months of continuous internship availability is mandatory.
+duration|NOT_SATISFIED|duration_months|{"availability.duration_months":2}|To start, the candidate must commit 4 months to the contract.
+duration|SATISFIED|duration_months|{"availability.duration_months":5}|Mandatory five-month internship.
+duration|UNKNOWN|duration_months|{"availability.duration_months":"several"}|Available for 9 months of research internship is required.
+duration|NOT_SATISFIED|duration_months,graduation_year|{"availability.duration_months":5,"education.graduation_year":"2028"}|The class of 2028 is required. The internship requires a six-month commitment.
+duration|UNKNOWN|duration_months|{"availability.start":"2028-02-15"}|The person must be available for the complete internship, from February through September.
+duration|UNKNOWN|duration_months|{"availability.duration_months":8}|A four-month exact internship period is required; longer notice would not confirm the calendar dates.
+authorization|SATISFIED|work_authorization|{"work_authorization.canada":true}|The candidate must be authorized to work in Canada.
+authorization|NOT_SATISFIED|work_authorization|{"work_authorization.india":false}|Applicants must show work authorization in India.
+authorization|UNKNOWN|work_authorization|{"work_authorization.united-states":true}|Candidates must be authorized to work in the USA without sponsorship.
+authorization|SATISFIED|work_authorization|{"work_authorization.united-kingdom.without-sponsorship":true}|Mandatory right to work in the UK without sponsorship.
+authorization|NOT_SATISFIED|work_authorization|{"work_authorization.australia.without-sponsorship":false}|Sponsorship unavailable in Australia is a firm requirement.
+authorization|UNKNOWN|work_authorization|{"work_authorization.germany":true}|Applicants must have right to work. The listing supplies no jurisdiction.
+authorization|UNKNOWN|work_authorization|{"work_authorization.india":true}|Must be eligible to work lawfully in Singapore.
+authorization|SATISFIED|work_authorization|{"work_authorization.germany":true}|Required: right to work in Germany.
+authorization|UNKNOWN|work_authorization|{"work_authorization.united-states":"candidate believes so"}|Work authorization in the United States is required.
+authorization|NOT_SATISFIED|work_authorization|{"work_authorization.united-kingdom":false}|Qualified candidates must demonstrate work authorization in the United Kingdom.
+degree|SATISFIED|degree|{"education.degree":"MSc"}|At least a bachelor's degree is required.
+degree|NOT_SATISFIED|degree|{"education.degree":"BSc"}|We require a completed master's degree.
+degree|UNKNOWN|degree|{"education.degree":"BSc"}|Either an equivalent degree or documented professional experience is required.
+degree|SATISFIED|degree|{"education.0.degree":"BSc","education.1.degree":"PhD"}|The lab requires a minimum doctoral degree.
+degree|NOT_SATISFIED|degree|{"education.degree":"BSc"}|Research fellows must have a PhD.
+degree|UNKNOWN|degree|{"education.degree":"MSc"}|The applicant requires a master's degree in particle physics.
+degree|SATISFIED|degree|{"education.degree":"BSc"}|A bachelor's or master's degree is required for this rotation.
+degree|UNKNOWN|degree|{"education.degree":"BSc"}|Applicants are required to be pursuing a master's degree at the date of application.
+degree|UNKNOWN|degree|{"education.degree":["BSc","MSc"]}|This opening requires a master's degree and independent evidence for the reported record.
+degree|UNKNOWN|degree|{"education.degree":"BSc"}|The posting requires an accredited chartered engineering qualification.
+skills|SATISFIED|skill|{"skills":["Python"]}|We require Python; Julia would be useful.
+skills|UNKNOWN|skill|{"skills":["JavaScript"]}|Candidates must know TypeScript for this rotation.
+skills|SATISFIED|skill_any|{"skills":["Rust"]}|Python or Rust is required.
+skills|UNKNOWN|skill|{"skills":["Python"]}|This position requires Python and Go.
+skills|UNKNOWN|skill|{}|Mandatory expertise in PostgreSQL.
+skills|SATISFIED|skill|{"skills":["Python","SQL"]}|Must be proficient with SQL. Experience with Django is preferred.
+skills|UNKNOWN||{"skills":["Go"]}|Preferred: Go and C++. The listing states no required skills.
+skills|UNKNOWN|skill_any|{"skills":["C++","Python"]}|Applicants must know Python and Java or C++.
+skills|SATISFIED|skill|{"skills":["Kubernetes"]}|Kubernetes is a hard requirement. AWS is preferred.
+skills|UNKNOWN|skill|{"skills":["React"]}|Applicants must have prior expertise with embedded real-time operating systems.
+experience|NOT_SATISFIED|experience|{"experience.years":2}|At least five years of relevant experience are required.
+experience|SATISFIED|experience|{"experience.years":6}|Must have at least 5 years of experience.
+experience|UNKNOWN|experience|{"experience.years":6}|At least five years of production experience with dialysis hardware is required.
+experience|UNKNOWN|experience|{"experience.years":"between two and five"}|At least three years of experience are required.
+experience|SATISFIED|experience|{"experience.years":1}|One year of experience is mandatory.
+experience|NOT_SATISFIED|experience|{"experience.years":1}|At least two years of experience are required.
+experience|UNKNOWN||{"experience.years":5}|We prefer three years of experience, but the role has no experience minimum.
+experience|UNKNOWN|experience|{"experience.years":9}|Applicants must have three years of professional experience with radiation detection.
+experience|NOT_SATISFIED|experience|{"experience.years":3}|A minimum of five years' experience is required.
+experience|UNKNOWN|experience|{"experience.years":6}|Applicants must have first-hand supervision experience with unionized shift teams; years alone are insufficient.
+location|SATISFIED|location|{"availability.location":["Dublin","Cork"]}|Must be based in Dublin.
+location|NOT_SATISFIED|location|{"availability.location":"Paris"}|The applicant must be onsite in Dublin.
+location|UNKNOWN|location|{"address.city":"Bengaluru"}|Workers must be located in Bengaluru.
+location|SATISFIED|work_mode|{"availability.work_mode":"remote"}|The role requires remote availability.
+location|NOT_SATISFIED|work_mode|{"availability.work_mode":"remote"}|This position requires a hybrid work arrangement.
+location|UNKNOWN|work_mode|{"availability.work_mode":"remote"}|Applicants must accept remote or hybrid work based on team assignment.
+location|UNKNOWN|location|{"availability.location":"Pune"}|The person must be based in Pune or Mumbai. Actual site is undecided.
+location|SATISFIED|location|{"availability.location":"Tokyo"}|Applicants are required to reside in Tokyo.
+location|UNKNOWN||{"availability.location":"Delhi"}|Candidates can work from Delhi if they want. The listing states no mandatory location.
+location|UNKNOWN|location|{"availability.location":"Munich"}|Applicants must be within 35 minutes of the Munich office during transit disruptions.
+research|UNKNOWN|unclassified|{"research.0.summary":"Volunteered in a microscopy lab"}|The fellow must personally lead an approved microscopy research protocol.
+research|UNKNOWN|document|{"research.0.summary":"Guided a reproducibility reading group"}|Applicants are required to attach a published writing sample.
+research|UNKNOWN|unclassified|{"research.0.summary":"Co-authored a survey on data provenance"}|The position requires reproducible wet-lab validation work.
+research|UNKNOWN|unclassified|{"project.0.summary":"Ran synthetic simulations"}|Documented independent cell culture experience is required.
+research|UNKNOWN|degree|{"education.degree":"PhD"}|The candidate must hold a PhD in ecology.
+research|UNKNOWN||{"research.0.summary":"Built a pressure sensor"}|Research interests: biomedical imaging and low-cost instrumentation.
+research|UNKNOWN|unclassified|{"research.0.summary":"Archived written notes"}|The cohort requires training in subject de-identification and research consent.
+research|UNKNOWN|document|{"publication.0.title":"A fictional study"}|Required: a verified research statement and two references.
+research|UNKNOWN|unclassified|{"research.0.summary":"Verified design notes on controlled mock data"}|A specific institutional research qualification is required, pending clarification.
+research|UNKNOWN||{"research.0.summary":"Led a reading group"}|Conference participation is desirable and does not affect admission.
+evidence|UNKNOWN|experience|{"experience.years":{"value":8,"verified":false}}|This team requires at least six years of experience.
+evidence|UNKNOWN|skill|{"skills":{"value":["Python"],"verified":false}}|Python is required for the engineering test.
+evidence|NOT_SATISFIED|degree|{"education.degree":"BSc","education.0.degree":{"value":"PhD","verified":false}}|Applicants need a PhD, with a completed degree required.
+evidence|UNKNOWN|work_authorization|{"work_authorization.canada":{"value":true,"verified":false}}|Workers must be authorized to work in Canada.
+evidence|UNKNOWN|document|{"project.0.summary":"Résumé draft written but not registered or approved"}|Applicants must upload a résumé.
+evidence|UNKNOWN|document|{"document.0.name":"research statement"}|A signed research statement is required.
+evidence|UNKNOWN|skill|{"skills":{"value":["Python"],"verified":true,"context":"inferred from a prior draft"}}|The engineering position requires Python.
+evidence|SATISFIED|experience|{"experience.years":4,"project.0.summary":"Verified logging prototype"}|At least three years of experience are required.
+evidence|UNKNOWN|graduation_year|{"education.graduation_year":{"value":"2028","verified":false}}|Class of 2028 candidates only, with the graduation year required.
+evidence|UNKNOWN|unclassified|{"project.0.summary":"Applicants previously used a demo"}|The role requires reviewed evidence that the applicant has used production systems.
+compound|SATISFIED|degree,skill,experience|{"education.degree":"BSc","skills":["Python"],"experience.years":3}|Bachelor's degree is required. Python is required. At least two years of experience are required.
+compound|NOT_SATISFIED|duration_months,graduation_year,skill|{"availability.duration_months":2,"education.graduation_year":"2028","skills":["SQL"]}|A six-month internship is required. Class of 2028 graduation is required. SQL is required.
+compound|UNKNOWN|experience,skill,work_authorization|{"experience.years":5,"skills":["Rust"]}|Rust is required. At least four years of experience are required. Right to work in Australia is required.
+compound|NOT_SATISFIED|degree,work_mode|{"education.degree":"MSc","availability.work_mode":"onsite"}|This application requires a PhD. Onsite work is required.
+compound|UNKNOWN|experience,skill_any|{"skills":["Rust"]}|Rust or C++ is required. Five years of experience are required.
+compound|NOT_SATISFIED|degree,work_authorization|{"education.degree":"BSc","work_authorization.india":false}|A bachelor's degree is required. Work authorization in India is required.
+compound|SATISFIED|location,work_mode|{"availability.location":"Vienna","availability.work_mode":"hybrid"}|Candidates must be based in Vienna. Hybrid working is required.
+compound|UNKNOWN|document,skill|{"skills":["R"]}|Knowledge of R is mandatory. A writing sample is required.
+compound|UNKNOWN|experience|{"experience.years":3}|Completion of the engineering test is required. Four years of sector-specific experience are required.
+compound|NOT_SATISFIED|duration_months,location|{"availability.duration_months":6,"availability.location":"Dublin"}|A six-month internship is required. The intern must be based in London.

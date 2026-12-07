@@ -28,6 +28,9 @@ flowchart LR
 ## Evidence and operations
 
 Never dump applicant bodies into diagnostic logs. Store redacted evidence as IDs, event types and timestamps. Pause on ambiguous confirmation, challenge pages, unknown mandatory fields and sensitive declarations. Preserve a tombstone for every reserved attempt. Invalidate permissions and stop execution before investigating a suspected local compromise. Live writes require an identified consenting test tenant, an owner authorization reference and verified site permission.
+
+The AEGIS assessment covers NEXUS, AXON, the Windows owner boundary, Gmail and model credentials, external admission, and backup and restore. Earlier tables document the controls at the named milestones. [Current STRIDE assessment](m11-trust-boundaries.md) · [Security findings](../reports/m11-aegis-findings.md)
+
 ## M7–M8 communication and discovery controls
 
 | Threat | Enforcement and verification boundary |

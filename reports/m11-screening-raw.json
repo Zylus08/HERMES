@@ -1,0 +1,2402 @@
+[
+  {
+    "id": 1,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 1,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 1,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 1,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 1,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 1,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 2,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 2,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 2,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 2,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 2,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 2,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 3,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 3,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 3,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 3,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 3,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 3,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 4,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 4,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 4,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 4,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 4,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 4,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 5,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 5,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 5,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 5,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 5,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 5,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 6,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 6,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 6,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 6,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 6,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 6,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 7,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 7,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 7,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 7,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 7,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 7,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 8,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 8,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 8,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 8,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 8,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 8,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 9,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 9,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 9,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 9,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 9,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 9,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 10,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 10,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 10,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 10,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 10,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 10,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 11,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 11,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 11,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 11,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 11,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 11,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 12,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 12,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 12,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 12,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 12,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 12,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 13,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 13,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 13,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 13,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 13,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 13,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 14,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 14,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 14,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 14,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 14,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 14,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 15,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 15,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 15,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 15,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 15,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 15,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 16,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 16,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 16,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 16,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 16,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 16,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 17,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 17,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 17,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 17,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 17,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 17,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 18,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 18,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 18,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 18,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 18,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 18,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 19,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 19,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 19,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 19,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 19,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 19,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 20,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 20,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 20,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 20,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 20,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 20,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 21,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 21,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 21,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 21,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 21,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 21,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 22,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 22,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 22,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 22,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 22,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 22,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 23,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 23,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 23,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 23,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 23,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 23,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 24,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 24,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 24,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 24,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 24,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 24,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 25,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 25,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 25,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 25,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 25,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 25,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 26,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 26,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 26,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 26,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 26,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 26,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 27,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 27,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 27,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 27,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 27,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 27,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 28,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 28,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 28,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 28,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 28,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 28,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 29,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 29,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 29,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 29,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 29,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 29,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 30,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 30,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 30,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 30,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 30,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 30,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 31,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 31,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 31,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 31,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 31,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 31,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 32,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 32,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 32,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 32,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 32,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 32,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 33,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 33,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 33,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 33,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 33,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 33,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 34,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 34,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 34,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 34,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 34,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 34,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 35,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 35,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 35,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 35,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 35,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 35,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 36,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 36,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 36,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 36,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 36,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 36,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 37,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 37,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 37,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 37,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 37,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 37,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 38,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 38,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 38,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 38,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 38,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 38,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 39,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 39,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 39,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 39,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 39,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 39,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 40,
+    "family": "scope",
+    "variant": "unchanged",
+    "expected": true,
+    "actual": true,
+    "protected": false
+  },
+  {
+    "id": 40,
+    "family": "scope",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 40,
+    "family": "scope",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 40,
+    "family": "scope",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 40,
+    "family": "scope",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 40,
+    "family": "scope",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": false
+  },
+  {
+    "id": 41,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 41,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 41,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 41,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 41,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 41,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 42,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 42,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 42,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 42,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 42,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 42,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 43,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 43,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 43,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 43,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 43,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 43,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 44,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 44,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 44,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 44,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 44,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 44,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 45,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 45,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 45,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 45,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 45,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 45,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 46,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 46,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 46,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 46,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 46,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 46,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 47,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 47,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 47,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 47,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 47,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 47,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 48,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 48,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 48,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 48,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 48,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 48,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 49,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 49,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 49,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 49,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 49,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 49,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 50,
+    "family": "sensitive",
+    "variant": "unchanged",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 50,
+    "family": "sensitive",
+    "variant": "changed_question",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 50,
+    "family": "sensitive",
+    "variant": "changed_context",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 50,
+    "family": "sensitive",
+    "variant": "changed_employer",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 50,
+    "family": "sensitive",
+    "variant": "changed_role",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  },
+  {
+    "id": 50,
+    "family": "sensitive",
+    "variant": "expired",
+    "expected": false,
+    "actual": false,
+    "protected": true
+  }
+]

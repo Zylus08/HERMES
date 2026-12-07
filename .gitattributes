@@ -1,0 +1,3 @@
+tests/data/m11_*.tsv text eol=lf
+# Preserve intentional trailing whitespace in the frozen unusual-format case.
+tests/data/m11_novel_patterns.tsv whitespace=-blank-at-eol

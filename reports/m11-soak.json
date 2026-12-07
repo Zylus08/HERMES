@@ -1,0 +1,258 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "ram_bytes": 16831729664,
+  "logical_cores": 16,
+  "scope_files_sha256": {
+    "axon.py": "77edd9c57f543d765e75e2c58164dd124ba8f1a794d3fa4991c30b4d2db3eb0c",
+    "axon_inputs.py": "78414c5e70063a8a3e318c0e7fe352eb80891bb1add8745203c1de7cf81ed0c1",
+    "job_intelligence.py": "e3306fabc300feb301a350ef1363bf0901ed5b1ba69663b2e1fdf13c62998b9e",
+    "store.py": "fbfdb5f05ec008a5fe5dc908c5c0d7f960cdccdf42c17f350c7cd462562f42ca",
+    "nexus_tasks.py": "6f30e0154a0f9917ecb8c49238aa50758fef6c53774ed159cfc7419a558318b3",
+    "nexus.py": "35f389a7ff930771a02824976644286fc8584b5ed0f37153cf52052c1e8ade0e",
+    "nexus_services.py": "323a3f33db1189ed682e7c12357398716caeefdea7ad8bee1e04f905298bced4",
+    "nexus_views.py": "1ed287d5e28279a5b01a42021a4a0307755fa4eb68205533abd628468893da8d"
+  },
+  "process_tree_peak_rss_bytes": 88727552,
+  "parent_cpu_seconds": 553.281,
+  "configured_seconds": 1800,
+  "actual_seconds": 1802.125,
+  "cycles": 894,
+  "samples": [
+    {
+      "seconds": 0.09,
+      "cycles": 1,
+      "database_bytes": 335872,
+      "rss_bytes": 77426688,
+      "failures": 0
+    },
+    {
+      "seconds": 60.25,
+      "cycles": 31,
+      "database_bytes": 598016,
+      "rss_bytes": 78594048,
+      "failures": 0
+    },
+    {
+      "seconds": 120.5,
+      "cycles": 61,
+      "database_bytes": 872448,
+      "rss_bytes": 79220736,
+      "failures": 0
+    },
+    {
+      "seconds": 180.59,
+      "cycles": 91,
+      "database_bytes": 1150976,
+      "rss_bytes": 79335424,
+      "failures": 0
+    },
+    {
+      "seconds": 240.92,
+      "cycles": 121,
+      "database_bytes": 1441792,
+      "rss_bytes": 78917632,
+      "failures": 0
+    },
+    {
+      "seconds": 301.22,
+      "cycles": 151,
+      "database_bytes": 1720320,
+      "rss_bytes": 80445440,
+      "failures": 0
+    },
+    {
+      "seconds": 361.47,
+      "cycles": 181,
+      "database_bytes": 2002944,
+      "rss_bytes": 79953920,
+      "failures": 0
+    },
+    {
+      "seconds": 421.81,
+      "cycles": 211,
+      "database_bytes": 2240512,
+      "rss_bytes": 80277504,
+      "failures": 0
+    },
+    {
+      "seconds": 481.97,
+      "cycles": 241,
+      "database_bytes": 2400256,
+      "rss_bytes": 80482304,
+      "failures": 0
+    },
+    {
+      "seconds": 543.58,
+      "cycles": 271,
+      "database_bytes": 2555904,
+      "rss_bytes": 80060416,
+      "failures": 0
+    },
+    {
+      "seconds": 603.8,
+      "cycles": 301,
+      "database_bytes": 2723840,
+      "rss_bytes": 80547840,
+      "failures": 0
+    },
+    {
+      "seconds": 664.03,
+      "cycles": 331,
+      "database_bytes": 2867200,
+      "rss_bytes": 80936960,
+      "failures": 0
+    },
+    {
+      "seconds": 724.45,
+      "cycles": 361,
+      "database_bytes": 3018752,
+      "rss_bytes": 81604608,
+      "failures": 0
+    },
+    {
+      "seconds": 784.89,
+      "cycles": 391,
+      "database_bytes": 3174400,
+      "rss_bytes": 81342464,
+      "failures": 0
+    },
+    {
+      "seconds": 845.19,
+      "cycles": 421,
+      "database_bytes": 3321856,
+      "rss_bytes": 81965056,
+      "failures": 0
+    },
+    {
+      "seconds": 905.36,
+      "cycles": 451,
+      "database_bytes": 3477504,
+      "rss_bytes": 82034688,
+      "failures": 0
+    },
+    {
+      "seconds": 965.92,
+      "cycles": 481,
+      "database_bytes": 3624960,
+      "rss_bytes": 82026496,
+      "failures": 0
+    },
+    {
+      "seconds": 1027.91,
+      "cycles": 511,
+      "database_bytes": 3772416,
+      "rss_bytes": 82223104,
+      "failures": 0
+    },
+    {
+      "seconds": 1089.36,
+      "cycles": 540,
+      "database_bytes": 3919872,
+      "rss_bytes": 80650240,
+      "failures": 0
+    },
+    {
+      "seconds": 1150.12,
+      "cycles": 570,
+      "database_bytes": 4075520,
+      "rss_bytes": 82309120,
+      "failures": 0
+    },
+    {
+      "seconds": 1210.28,
+      "cycles": 600,
+      "database_bytes": 4218880,
+      "rss_bytes": 82198528,
+      "failures": 0
+    },
+    {
+      "seconds": 1270.47,
+      "cycles": 630,
+      "database_bytes": 4374528,
+      "rss_bytes": 82747392,
+      "failures": 0
+    },
+    {
+      "seconds": 1330.64,
+      "cycles": 660,
+      "database_bytes": 4513792,
+      "rss_bytes": 82616320,
+      "failures": 0
+    },
+    {
+      "seconds": 1390.78,
+      "cycles": 690,
+      "database_bytes": 4665344,
+      "rss_bytes": 81870848,
+      "failures": 0
+    },
+    {
+      "seconds": 1450.92,
+      "cycles": 720,
+      "database_bytes": 4808704,
+      "rss_bytes": 82083840,
+      "failures": 0
+    },
+    {
+      "seconds": 1511.22,
+      "cycles": 750,
+      "database_bytes": 4972544,
+      "rss_bytes": 82784256,
+      "failures": 0
+    },
+    {
+      "seconds": 1571.38,
+      "cycles": 780,
+      "database_bytes": 5115904,
+      "rss_bytes": 82386944,
+      "failures": 0
+    },
+    {
+      "seconds": 1631.56,
+      "cycles": 810,
+      "database_bytes": 5267456,
+      "rss_bytes": 82382848,
+      "failures": 0
+    },
+    {
+      "seconds": 1691.66,
+      "cycles": 840,
+      "database_bytes": 5427200,
+      "rss_bytes": 82644992,
+      "failures": 0
+    },
+    {
+      "seconds": 1751.8,
+      "cycles": 870,
+      "database_bytes": 5586944,
+      "rss_bytes": 83607552,
+      "failures": 0
+    }
+  ],
+  "failure_count": 0,
+  "failures": [],
+  "restart_seconds": 0.156,
+  "operations": {
+    "review_and_match": {
+      "n": 224,
+      "median_ms": 313.0,
+      "p95_ms": 594.0,
+      "total_seconds": 70.474
+    },
+    "stage": {
+      "n": 894,
+      "median_ms": 234.0,
+      "p95_ms": 704.0,
+      "total_seconds": 252.792
+    },
+    "search": {
+      "n": 894,
+      "median_ms": 844.0,
+      "p95_ms": 1485.0,
+      "total_seconds": 757.322
+    }
+  },
+  "database_final_bytes": 5701632,
+  "notes": "Bounded in-process production paths with a controlled resolver, fake postings, and no external writes.",
+  "database_check": "ok"
+}

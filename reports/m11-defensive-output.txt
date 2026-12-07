@@ -1,0 +1,64 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 24 items
+
+tests/test_m11_defensive.py::test_production_session_expiry_logout_and_concurrent_bootstrap PASSED [  4%]
+tests/test_m11_defensive.py::test_private_downloads_validation_and_stop_without_frontend PASSED [  8%]
+tests/test_m11_defensive.py::test_capture_denial_expiry_scope_and_replay PASSED [ 12%]
+tests/test_m11_defensive.py::test_remote_provider_rejects_out_of_policy_configuration[https://127.0.0.1/v1] PASSED [ 16%]
+tests/test_m11_defensive.py::test_remote_provider_rejects_out_of_policy_configuration[https://external.example:8443/v1] PASSED [ 20%]
+tests/test_m11_defensive.py::test_remote_provider_rejects_out_of_policy_configuration[https://local.internal/v1] PASSED [ 25%]
+tests/test_m11_defensive.py::test_provider_uses_pinned_transport_and_ignores_proxy_configuration PASSED [ 29%]
+tests/test_m11_defensive.py::test_public_dns_rejects_any_non_public_answer PASSED [ 33%]
+tests/test_m11_defensive.py::test_only_allowed_raster_decoder_is_selected PASSED [ 37%]
+tests/test_m11_defensive.py::test_explicit_verbal_requirements_and_exact_duration_review[The institute requires a doctorate. Hybrid work is mandatory.-facts0-NOT_SATISFIED] PASSED [ 41%]
+tests/test_m11_defensive.py::test_explicit_verbal_requirements_and_exact_duration_review[The post requires a seven-month internship.-facts1-NOT_SATISFIED] PASSED [ 45%]
+tests/test_m11_defensive.py::test_explicit_verbal_requirements_and_exact_duration_review[An exactly three-month contract commitment is required.-facts2-UNKNOWN] PASSED [ 50%]
+tests/test_m11_defensive.py::test_explicit_verbal_requirements_and_exact_duration_review[The team does not require a master's degree.-facts3-UNKNOWN] PASSED [ 54%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[0] PASSED [ 58%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[1] PASSED [ 62%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[2] PASSED [ 66%]
+tests/test_m11_defensive.py::test_private_candidate_evidence_backup_restore_and_delete PASSED [ 70%]
+tests/test_m11_defensive.py::test_actual_gmail_delivery_uncertainty_reaches_intervention PASSED [ 75%]
+tests/test_m11_defensive.py::test_untrusted_sources_are_evidence_without_execution PASSED [ 79%]
+tests/test_m11_defensive.py::test_real_document_and_ocr_preserve_review_boundary PASSED [ 83%]
+tests/test_m11_defensive.py::test_model_output_cannot_supply_candidate_evidence PASSED [ 87%]
+tests/test_m11_browser.py::test_entry_states_and_sensitive_intervention_in_production_browser FAILED [ 91%]
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 95%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [100%]
+
+================================== FAILURES ===================================
+_____ test_entry_states_and_sensitive_intervention_in_production_browser ______
+tests\test_m11_browser.py:54: in test_entry_states_and_sensitive_intervention_in_production_browser
+    expect(page.locator("#global-query")).to_be_focused()
+E   AssertionError: Locator expected to be focused
+E   Actual value: inactive
+E   Call log:
+E     - Expect "to_be_focused" locator("#global-query") with timeout 5000ms
+E     - waiting for locator("#global-query")
+E       14 � locator resolved to <input value="" id="global-query" placeholder="Find a workspace, role, or employer�"/>
+E          - unexpected value "inactive"
+E
+E   Aria snapshot:
+E   - textbox "Search workspaces and records":
+E     - /placeholder: Find a workspace, role, or employer�
+=========================== short test summary info ===========================
+FAILED tests/test_m11_browser.py::test_entry_states_and_sensitive_intervention_in_production_browser - AssertionError: Locator expected to be focused
+Actual value: inactive
+Call log:
+  - Expect "to_be_focused" locator("#global-query") with timeout 5000ms
+  - waiting for locator("#global-query")
+    14 � locator resolved to <input value="" id="global-query" placeholder="Find a workspace, role, or employer�"/>
+       - unexpected value "inactive"
+
+Aria snapshot:
+- textbox "Search workspaces and records":
+  - /placeholder: Find a workspace, role, or employer�
+=================== 1 failed, 23 passed in 92.20s (0:01:32) ===================

@@ -1,0 +1,667 @@
+[
+  {
+    "cell": null,
+    "code": "S608",
+    "end_location": {
+      "column": 149,
+      "row": 52
+    },
+    "filename": "E:\\HERMES\\hermes\\applicant_ledger.py",
+    "fix": null,
+    "location": {
+      "column": 27,
+      "row": 52
+    },
+    "message": "Possible SQL injection vector through string-based query construction",
+    "name": "hardcoded-sql-expression",
+    "noqa_row": 52,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression"
+  },
+  {
+    "cell": null,
+    "code": "S608",
+    "end_location": {
+      "column": 123,
+      "row": 262
+    },
+    "filename": "E:\\HERMES\\hermes\\axon.py",
+    "fix": null,
+    "location": {
+      "column": 38,
+      "row": 262
+    },
+    "message": "Possible SQL injection vector through string-based query construction",
+    "name": "hardcoded-sql-expression",
+    "noqa_row": 262,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression"
+  },
+  {
+    "cell": null,
+    "code": "S607",
+    "end_location": {
+      "column": 118,
+      "row": 48
+    },
+    "filename": "E:\\HERMES\\hermes\\axon_cli.py",
+    "fix": null,
+    "location": {
+      "column": 48,
+      "row": 47
+    },
+    "message": "Starting a process with a partial executable path",
+    "name": "start-process-with-partial-path",
+    "noqa_row": 47,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/start-process-with-partial-path"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 44,
+      "row": 77
+    },
+    "filename": "E:\\HERMES\\hermes\\axon_inputs.py",
+    "fix": null,
+    "location": {
+      "column": 30,
+      "row": 77
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 77,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S314",
+    "end_location": {
+      "column": 42,
+      "row": 46
+    },
+    "filename": "E:\\HERMES\\hermes\\candidate.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 46
+    },
+    "message": "Using `xml` to parse untrusted data is known to be vulnerable to XML attacks; use `defusedxml` equivalents",
+    "name": "suspicious-xml-element-tree-usage",
+    "noqa_row": 46,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/suspicious-xml-element-tree-usage"
+  },
+  {
+    "cell": null,
+    "code": "S607",
+    "end_location": {
+      "column": 113,
+      "row": 136
+    },
+    "filename": "E:\\HERMES\\hermes\\cli.py",
+    "fix": null,
+    "location": {
+      "column": 40,
+      "row": 135
+    },
+    "message": "Starting a process with a partial executable path",
+    "name": "start-process-with-partial-path",
+    "noqa_row": 135,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/start-process-with-partial-path"
+  },
+  {
+    "cell": null,
+    "code": "S311",
+    "end_location": {
+      "column": 65,
+      "row": 126
+    },
+    "filename": "E:\\HERMES\\hermes\\fixtures_m4.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 126
+    },
+    "message": "Standard pseudo-random generators are not suitable for cryptographic purposes",
+    "name": "suspicious-non-cryptographic-random-usage",
+    "noqa_row": 126,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/suspicious-non-cryptographic-random-usage"
+  },
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 46,
+      "row": 28
+    },
+    "filename": "E:\\HERMES\\hermes\\gmail.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 28
+    },
+    "message": "Possible hardcoded password assigned to: \"TOKEN\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 28,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "S608",
+    "end_location": {
+      "column": 107,
+      "row": 171
+    },
+    "filename": "E:\\HERMES\\hermes\\hunter.py",
+    "fix": null,
+    "location": {
+      "column": 31,
+      "row": 171
+    },
+    "message": "Possible SQL injection vector through string-based query construction",
+    "name": "hardcoded-sql-expression",
+    "noqa_row": 171,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression"
+  },
+  {
+    "cell": null,
+    "code": "S608",
+    "end_location": {
+      "column": 127,
+      "row": 197
+    },
+    "filename": "E:\\HERMES\\hermes\\hunter.py",
+    "fix": null,
+    "location": {
+      "column": 39,
+      "row": 197
+    },
+    "message": "Possible SQL injection vector through string-based query construction",
+    "name": "hardcoded-sql-expression",
+    "noqa_row": 197,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression"
+  },
+  {
+    "cell": null,
+    "code": "S608",
+    "end_location": {
+      "column": 103,
+      "row": 210
+    },
+    "filename": "E:\\HERMES\\hermes\\hunter.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 209
+    },
+    "message": "Possible SQL injection vector through string-based query construction",
+    "name": "hardcoded-sql-expression",
+    "noqa_row": 210,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression"
+  },
+  {
+    "cell": null,
+    "code": "S310",
+    "end_location": {
+      "column": 124,
+      "row": 178
+    },
+    "filename": "E:\\HERMES\\hermes\\provider.py",
+    "fix": null,
+    "location": {
+      "column": 27,
+      "row": 178
+    },
+    "message": "Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.",
+    "name": "suspicious-url-open-usage",
+    "noqa_row": 178,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/suspicious-url-open-usage"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 11,
+      "row": 56
+    },
+    "filename": "E:\\HERMES\\hermes\\provider_setup.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 56
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 56,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 11,
+      "row": 170
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_evaluate.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 170
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 170,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S310",
+    "end_location": {
+      "column": 71,
+      "row": 29
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 29
+    },
+    "message": "Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.",
+    "name": "suspicious-url-open-usage",
+    "noqa_row": 29,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/suspicious-url-open-usage"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 32,
+      "row": 40
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 40
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 40,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 100
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 100
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 100,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 38,
+      "row": 102
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 102
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 102,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 36,
+      "row": 107
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 22,
+      "row": 107
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 107,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 109
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 109
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 109,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 111
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 111
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 111,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 23,
+      "row": 116
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 116
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 116,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 23,
+      "row": 117
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 117
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 117,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 123
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 123
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 123,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 124
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 124
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 124,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 126
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 126
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 126,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 127
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 127
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 127,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 132
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 132
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 132,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 133
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 133
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 133,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 19,
+      "row": 134
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 134
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 134,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 23,
+      "row": 141
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 141
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 141,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 23,
+      "row": 142
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 142
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 142,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 23,
+      "row": 143
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_packaging.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 143
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 143,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  },
+  {
+    "cell": null,
+    "code": "S607",
+    "end_location": {
+      "column": 80,
+      "row": 21
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_secret_scan.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 21
+    },
+    "message": "Starting a process with a partial executable path",
+    "name": "start-process-with-partial-path",
+    "noqa_row": 21,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/start-process-with-partial-path"
+  },
+  {
+    "cell": null,
+    "code": "S101",
+    "end_location": {
+      "column": 15,
+      "row": 188
+    },
+    "filename": "E:\\HERMES\\scripts\\m11_workload.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 188
+    },
+    "message": "Use of `assert` detected",
+    "name": "assert",
+    "noqa_row": 188,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert"
+  }
+]

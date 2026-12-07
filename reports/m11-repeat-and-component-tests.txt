@@ -1,0 +1,141 @@
+Each run used a fresh pytest process and fictional data.
+Repeat 1
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items / 1 deselected / 2 selected
+
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 50%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [100%]
+
+============================== slowest durations ==============================
+3.14s call     tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once
+0.78s call     tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once
+0.17s setup    tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once
+0.03s setup    tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once
+0.00s teardown tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once
+0.00s teardown tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once
+======================= 2 passed, 1 deselected in 5.00s =======================
+Repeat 2
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items / 1 deselected / 2 selected
+
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 50%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [100%]
+
+============================== slowest durations ==============================
+3.05s call     tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once
+0.79s call     tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once
+0.13s setup    tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once
+0.03s setup    tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once
+0.00s teardown tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once
+0.00s teardown tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once
+======================= 2 passed, 1 deselected in 4.77s =======================
+Repeat 3
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 3 items / 1 deselected / 2 selected
+
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 50%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [100%]
+
+============================== slowest durations ==============================
+3.03s call     tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once
+0.83s call     tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once
+0.17s setup    tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once
+0.03s setup    tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once
+0.00s teardown tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once
+0.00s teardown tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once
+======================= 2 passed, 1 deselected in 4.81s =======================
+Separate workload timings
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 14 items
+
+tests/test_m10.py::test_durable_tasks_cancel_and_recover_without_external_replay PASSED [  7%]
+tests/test_m47.py::test_independent_dynamic_browser_submission PASSED    [ 14%]
+tests/test_m47.py::test_mixed_capabilities_preserve_local_data_and_advance_unblocked_peer PASSED [ 21%]
+tests/test_m47.py::test_owner_session_is_reused_expires_and_can_be_revoked PASSED [ 28%]
+tests/test_m47.py::test_network_and_submit_edges_fail_closed[cross] PASSED [ 35%]
+tests/test_m47.py::test_network_and_submit_edges_fail_closed[redirect] PASSED [ 42%]
+tests/test_m47.py::test_network_and_submit_edges_fail_closed[override] PASSED [ 50%]
+tests/test_m47.py::test_network_and_submit_edges_fail_closed[tamper] PASSED [ 57%]
+tests/test_m47.py::test_missing_receipt_and_browser_interruption_do_not_resubmit[ambiguous] PASSED [ 64%]
+tests/test_m47.py::test_missing_receipt_and_browser_interruption_do_not_resubmit[crash] PASSED [ 71%]
+tests/test_m47.py::test_manifest_drift_emergency_stop_and_private_cleanup PASSED [ 78%]
+tests/test_m47.py::test_official_provider_configuration_and_applicant_cli PASSED [ 85%]
+tests/test_m8.py::test_public_refresh_recovery_and_revokes_stale_applicant_approval PASSED [ 92%]
+tests/test_m9.py::test_actual_windows_ocr_and_owner_transcription PASSED [100%]
+
+============================== slowest durations ==============================
+8.01s call     tests/test_m47.py::test_network_and_submit_edges_fail_closed[tamper]
+5.73s call     tests/test_m47.py::test_mixed_capabilities_preserve_local_data_and_advance_unblocked_peer
+4.28s call     tests/test_m47.py::test_manifest_drift_emergency_stop_and_private_cleanup
+4.27s call     tests/test_m47.py::test_owner_session_is_reused_expires_and_can_be_revoked
+4.10s call     tests/test_m47.py::test_independent_dynamic_browser_submission
+2.97s call     tests/test_m47.py::test_missing_receipt_and_browser_interruption_do_not_resubmit[ambiguous]
+2.97s call     tests/test_m47.py::test_missing_receipt_and_browser_interruption_do_not_resubmit[crash]
+1.46s call     tests/test_m47.py::test_network_and_submit_edges_fail_closed[override]
+1.28s call     tests/test_m47.py::test_network_and_submit_edges_fail_closed[cross]
+1.16s call     tests/test_m47.py::test_network_and_submit_edges_fail_closed[redirect]
+0.65s call     tests/test_m9.py::test_actual_windows_ocr_and_owner_transcription
+0.47s call     tests/test_m8.py::test_public_refresh_recovery_and_revokes_stale_applicant_approval
+0.12s call     tests/test_m47.py::test_official_provider_configuration_and_applicant_cli
+0.09s setup    tests/test_m47.py::test_missing_receipt_and_browser_interruption_do_not_resubmit[ambiguous]
+0.07s setup    tests/test_m47.py::test_mixed_capabilities_preserve_local_data_and_advance_unblocked_peer
+0.06s setup    tests/test_m47.py::test_missing_receipt_and_browser_interruption_do_not_resubmit[crash]
+0.06s setup    tests/test_m47.py::test_network_and_submit_edges_fail_closed[tamper]
+0.06s setup    tests/test_m47.py::test_owner_session_is_reused_expires_and_can_be_revoked
+0.06s setup    tests/test_m47.py::test_network_and_submit_edges_fail_closed[cross]
+0.05s setup    tests/test_m47.py::test_manifest_drift_emergency_stop_and_private_cleanup
+0.05s setup    tests/test_m47.py::test_official_provider_configuration_and_applicant_cli
+0.05s call     tests/test_m10.py::test_durable_tasks_cancel_and_recover_without_external_replay
+0.05s setup    tests/test_m47.py::test_network_and_submit_edges_fail_closed[redirect]
+0.04s setup    tests/test_m47.py::test_network_and_submit_edges_fail_closed[override]
+0.04s setup    tests/test_m9.py::test_actual_windows_ocr_and_owner_transcription
+0.02s setup    tests/test_m47.py::test_independent_dynamic_browser_submission
+0.02s setup    tests/test_m8.py::test_public_refresh_recovery_and_revokes_stale_applicant_approval
+0.00s setup    tests/test_m10.py::test_durable_tasks_cancel_and_recover_without_external_replay
+0.00s teardown tests/test_m47.py::test_manifest_drift_emergency_stop_and_private_cleanup
+0.00s teardown tests/test_m47.py::test_owner_session_is_reused_expires_and_can_be_revoked
+0.00s teardown tests/test_m47.py::test_independent_dynamic_browser_submission
+0.00s teardown tests/test_m47.py::test_network_and_submit_edges_fail_closed[tamper]
+0.00s teardown tests/test_m9.py::test_actual_windows_ocr_and_owner_transcription
+0.00s teardown tests/test_m47.py::test_network_and_submit_edges_fail_closed[override]
+0.00s teardown tests/test_m47.py::test_missing_receipt_and_browser_interruption_do_not_resubmit[ambiguous]
+0.00s teardown tests/test_m47.py::test_network_and_submit_edges_fail_closed[redirect]
+0.00s teardown tests/test_m47.py::test_network_and_submit_edges_fail_closed[cross]
+0.00s teardown tests/test_m47.py::test_missing_receipt_and_browser_interruption_do_not_resubmit[crash]
+0.00s teardown tests/test_m47.py::test_mixed_capabilities_preserve_local_data_and_advance_unblocked_peer
+0.00s teardown tests/test_m47.py::test_official_provider_configuration_and_applicant_cli
+0.00s teardown tests/test_m8.py::test_public_refresh_recovery_and_revokes_stale_applicant_approval
+0.00s teardown tests/test_m10.py::test_durable_tasks_cancel_and_recover_without_external_replay
+============================= 14 passed in 39.00s =============================

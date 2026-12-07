@@ -38,7 +38,7 @@ The launcher uses the repository environment first, validates the Windows depend
 | LinkedIn | Paste, upload or explicitly capture visible evidence. Open the original page for owner-controlled outreach. |
 | Optional single-post X API read | Configure an entitled app-only token in `HERMES_X_BEARER_TOKEN` before launching. |
 | Gmail | Enable Gmail API for an authorized Google Cloud Desktop OAuth client. In Settings choose the client JSON, expected owner email and `read`, `draft` and/or `send` as needed. Complete Google’s consent screen. Read scope is needed for independent sent-copy reconciliation. |
-| Model assistance | Offline is the default. Set a reviewed provider endpoint, model name and credential environment variable in Settings. Supply the variable value to the launcher environment. Remote assistance requires explicit field-label disclosure consent. Use the separate diagnostic action to confirm connectivity. |
+| Model assistance | Offline is the default. Review the provider endpoint and model name in Settings. Remote endpoints use HTTPS on port 443. Official API keys are restricted to their official origin. Use a dedicated `HERMES_*_KEY` variable for a custom endpoint. Ollama uses credential-free loopback. Remote assistance requires explicit field-label disclosure consent. The diagnostic confirms the selected configuration. |
 | Employer watchlist | Register verified employer identities and public sources. Owner-triggered refresh respects existing cooldowns. |
 
 Email drafts can be created offline. A Gmail draft, a send approval and an actual external send are separate actions. A documented Gmail or browser receipt is verified only through the existing execution ledger. Owner-entered references use an owner-reported status. Capture tokens, Gmail OAuth secrets and API credentials are never stored in browser local storage.
@@ -55,6 +55,8 @@ npm --prefix .\frontend run build
 ~~~
 
 The frontend uses the same FastAPI origin for development checks. Rebuild after frontend changes. This keeps browser verification on the same session, Host and CSRF boundaries as the packaged application. [Vite guide](https://vite.dev/guide/).
+
+For a fresh installation, use a dedicated Windows Python virtual environment and install the built HERMES wheel. The packaged browser assets require no Node installation at runtime. To uninstall, shut down HERMES and remove its Python distribution from that environment with `python -m pip uninstall hermes-career`. Review the database, backups and exports before removing any data. Remove the unpacked extension separately in the browser's extension manager. [Wheel verification](../reports/m11-packaging.json)
 
 AXON and NEXUS add tables to the existing versioned SQLite database without replacing it. The main data is still under the owner’s Windows DPAPI identity. The default database is `%LOCALAPPDATA%\HERMES\hermes.sqlite3`. Override it using `-Database` or `HERMES_DB`. Before upgrading, shut down HERMES and any CLI workers, then make a coherent SQLite backup in a private folder, using SQLite’s backup utility or copying the main file together with any retained WAL files after a clean shutdown. Keep backups under the same Windows identity or plan a reviewed export before changing accounts or machines. Restore a copy to a separate path to check it before replacing the working database. Shut down NEXUS before invoking the CLI’s existing owner-data deletion so no worker can write results after deletion.
 

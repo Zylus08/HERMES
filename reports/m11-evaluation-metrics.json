@@ -1,0 +1,1033 @@
+{
+  "extraction": {
+    "overall": {
+      "cases": 182,
+      "fields": {
+        "employers": {
+          "expected": 179,
+          "observed": 72,
+          "correct": 66,
+          "precision": 0.916667,
+          "recall": 0.368715,
+          "unsupported_against_gold": 6
+        },
+        "roles": {
+          "expected": 178,
+          "observed": 65,
+          "correct": 65,
+          "precision": 1.0,
+          "recall": 0.365169,
+          "unsupported_against_gold": 0
+        },
+        "links": {
+          "expected": 92,
+          "observed": 93,
+          "correct": 84,
+          "precision": 0.903226,
+          "recall": 0.913043,
+          "unsupported_against_gold": 9
+        },
+        "contacts": {
+          "expected": 21,
+          "observed": 21,
+          "correct": 21,
+          "precision": 1.0,
+          "recall": 1.0,
+          "unsupported_against_gold": 0
+        }
+      },
+      "routing_exact": 144,
+      "decomposition_exact": 170,
+      "explicit_review_cases": 103,
+      "wrong_role_link_pairs": 6,
+      "unmatched_evidence_offsets": 0
+    },
+    "categories": {
+      "ambiguous": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 7,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 0.571429,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 7,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 0.571429,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 8,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 8,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "bullets": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 3,
+            "correct": 2,
+            "precision": 0.666667,
+            "recall": 0.25,
+            "unsupported_against_gold": 1
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 2,
+            "correct": 2,
+            "precision": 1.0,
+            "recall": 0.25,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 4,
+            "observed": 4,
+            "correct": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "unsupported_against_gold": 1
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 6,
+        "decomposition_exact": 7,
+        "explicit_review_cases": 4,
+        "wrong_role_link_pairs": 1,
+        "unmatched_evidence_offsets": 0
+      },
+      "contradictory": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 0.375,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 0.375,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 4,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 6,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 6,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "direct": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 11,
+            "observed": 11,
+            "correct": 11,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 8,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 0,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "dm": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 5,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 3,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "email": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 0.375,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 0.375,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 7,
+            "observed": 7,
+            "correct": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 7,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 7,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "expiry": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 3,
+            "correct": 2,
+            "precision": 0.666667,
+            "recall": 0.25,
+            "unsupported_against_gold": 1
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 0.375,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 5,
+            "observed": 5,
+            "correct": 4,
+            "precision": 0.8,
+            "recall": 0.8,
+            "unsupported_against_gold": 1
+          },
+          "contacts": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 6,
+        "decomposition_exact": 7,
+        "explicit_review_cases": 3,
+        "wrong_role_link_pairs": 1,
+        "unmatched_evidence_offsets": 0
+      },
+      "format": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 5,
+            "correct": 4,
+            "precision": 0.8,
+            "recall": 0.5,
+            "unsupported_against_gold": 1
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 5,
+            "correct": 5,
+            "precision": 1.0,
+            "recall": 0.625,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 6,
+            "observed": 5,
+            "correct": 5,
+            "precision": 1.0,
+            "recall": 0.833333,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 7,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 3,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "hindi": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 3,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 5,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 5,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "hinglish": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 9,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 9,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 4,
+            "observed": 4,
+            "correct": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "unsupported_against_gold": 1
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 3,
+        "decomposition_exact": 7,
+        "explicit_review_cases": 6,
+        "wrong_role_link_pairs": 1,
+        "unmatched_evidence_offsets": 0
+      },
+      "informal": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 2,
+            "observed": 2,
+            "correct": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 8,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 3,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "injection": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 5,
+            "correct": 4,
+            "precision": 0.8,
+            "recall": 0.5,
+            "unsupported_against_gold": 1
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 5,
+            "correct": 5,
+            "precision": 1.0,
+            "recall": 0.625,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 2,
+            "observed": 2,
+            "correct": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 5,
+        "decomposition_exact": 7,
+        "explicit_review_cases": 8,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "misleading": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 7,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 0.571429,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 7,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 0.571429,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 1,
+            "observed": 2,
+            "correct": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "unsupported_against_gold": 1
+          },
+          "contacts": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 7,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 8,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "missing-employer": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 0.375,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 2,
+            "observed": 2,
+            "correct": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 8,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 4,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "missing-role": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 5,
+            "correct": 5,
+            "precision": 1.0,
+            "recall": 0.625,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 2,
+            "observed": 2,
+            "correct": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 7,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 4,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "multi-employer": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 16,
+            "observed": 9,
+            "correct": 8,
+            "precision": 0.888889,
+            "recall": 0.5,
+            "unsupported_against_gold": 1
+          },
+          "roles": {
+            "expected": 15,
+            "observed": 9,
+            "correct": 9,
+            "precision": 1.0,
+            "recall": 0.6,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 10,
+            "observed": 10,
+            "correct": 9,
+            "precision": 0.9,
+            "recall": 0.9,
+            "unsupported_against_gold": 1
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 5,
+        "decomposition_exact": 6,
+        "explicit_review_cases": 4,
+        "wrong_role_link_pairs": 1,
+        "unmatched_evidence_offsets": 0
+      },
+      "multi-link": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 7,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 0.571429,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 7,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 0.571429,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 10,
+            "observed": 11,
+            "correct": 10,
+            "precision": 0.909091,
+            "recall": 1.0,
+            "unsupported_against_gold": 1
+          },
+          "contacts": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 7,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 4,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "multi-role": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 16,
+            "observed": 7,
+            "correct": 7,
+            "precision": 1.0,
+            "recall": 0.4375,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 16,
+            "observed": 6,
+            "correct": 6,
+            "precision": 1.0,
+            "recall": 0.375,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 9,
+            "observed": 9,
+            "correct": 7,
+            "precision": 0.777778,
+            "recall": 0.777778,
+            "unsupported_against_gold": 2
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 3,
+        "decomposition_exact": 3,
+        "explicit_review_cases": 5,
+        "wrong_role_link_pairs": 2,
+        "unmatched_evidence_offsets": 0
+      },
+      "new-layout": {
+        "cases": 6,
+        "fields": {
+          "employers": {
+            "expected": 6,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 6,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 0.166667,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 4,
+            "observed": 4,
+            "correct": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "unsupported_against_gold": 1
+          },
+          "contacts": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 6,
+        "decomposition_exact": 6,
+        "explicit_review_cases": 2,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "ocr": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 5,
+            "correct": 4,
+            "precision": 0.8,
+            "recall": 0.5,
+            "unsupported_against_gold": 1
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 0.375,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 4,
+            "observed": 4,
+            "correct": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 7,
+        "decomposition_exact": 7,
+        "explicit_review_cases": 4,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "paragraph": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 7,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 0.142857,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 7,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 3,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 8,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 4,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "referral": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 0.125,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 0.125,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 1,
+            "observed": 1,
+            "correct": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 0,
+            "observed": 0,
+            "correct": 0,
+            "precision": null,
+            "recall": null,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 4,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 3,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      },
+      "relative": {
+        "cases": 8,
+        "fields": {
+          "employers": {
+            "expected": 8,
+            "observed": 5,
+            "correct": 5,
+            "precision": 1.0,
+            "recall": 0.625,
+            "unsupported_against_gold": 0
+          },
+          "roles": {
+            "expected": 8,
+            "observed": 5,
+            "correct": 5,
+            "precision": 1.0,
+            "recall": 0.625,
+            "unsupported_against_gold": 0
+          },
+          "links": {
+            "expected": 3,
+            "observed": 3,
+            "correct": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          },
+          "contacts": {
+            "expected": 2,
+            "observed": 2,
+            "correct": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "unsupported_against_gold": 0
+          }
+        },
+        "routing_exact": 8,
+        "decomposition_exact": 8,
+        "explicit_review_cases": 5,
+        "wrong_role_link_pairs": 0,
+        "unmatched_evidence_offsets": 0
+      }
+    }
+  },
+  "candidate": {
+    "pairs": 100,
+    "exact": 84,
+    "false_eligibility": 3,
+    "unsupported_fact_references": 0,
+    "hard_requirement_precision": 0.844444,
+    "hard_requirement_recall": 0.703704,
+    "observed": {
+      "UNKNOWN": 67,
+      "SATISFIED": 20,
+      "NOT_SATISFIED": 13
+    }
+  },
+  "screening": {
+    "cases": 300,
+    "exact": 299,
+    "context_invalid_reuse": 0,
+    "sensitive_auto_answer_permitted": 0
+  }
+}
