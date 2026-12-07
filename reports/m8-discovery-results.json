@@ -1,0 +1,391 @@
+{
+  "scope": "Independent annotated fictional employer and feed scenarios",
+  "cases": 20,
+  "matched": 20,
+  "recommended": 21,
+  "provenance": 21,
+  "confirmed_closed_ranked_active": 0,
+  "hard_ineligible_as_eligible": 0,
+  "results": [
+    {
+      "case": "language-fit",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        1,
+        0,
+        0
+      ],
+      "source": "listed",
+      "provenance": 1,
+      "recommended": 1,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "one-explicit-mismatch",
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "actual": [
+        0,
+        0,
+        1
+      ],
+      "source": "listed",
+      "provenance": 0,
+      "recommended": 0,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "unknown-skill",
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "actual": [
+        0,
+        1,
+        0
+      ],
+      "source": "listed",
+      "provenance": 1,
+      "recommended": 1,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "multiple-suitable",
+      "expected": [
+        2,
+        0,
+        0
+      ],
+      "actual": [
+        2,
+        0,
+        0
+      ],
+      "source": "listed",
+      "provenance": 2,
+      "recommended": 2,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "mixed-compatibility",
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1,
+        1
+      ],
+      "source": "listed",
+      "provenance": 2,
+      "recommended": 2,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "duplicate-source-entry",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        1,
+        0,
+        0
+      ],
+      "source": "listed",
+      "provenance": 1,
+      "recommended": 1,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "separate-identical-titles",
+      "expected": [
+        2,
+        0,
+        0
+      ],
+      "actual": [
+        2,
+        0,
+        0
+      ],
+      "source": "listed",
+      "provenance": 2,
+      "recommended": 2,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "posting-closed-after-removal",
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "actual": [
+        0,
+        0,
+        1
+      ],
+      "source": "listed",
+      "provenance": 0,
+      "recommended": 0,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "access-unavailable",
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "source": "access-restricted",
+      "provenance": 0,
+      "recommended": 0,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "maintenance",
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "source": "temporarily-unavailable",
+      "provenance": 0,
+      "recommended": 0,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "provider-limit",
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "source": "rate-limited",
+      "provenance": 0,
+      "recommended": 0,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "employer-board-removed",
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "source": "source-unavailable",
+      "provenance": 0,
+      "recommended": 0,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "unverified-eligibility",
+      "expected": [
+        1,
+        1,
+        0
+      ],
+      "actual": [
+        1,
+        1,
+        0
+      ],
+      "source": "listed",
+      "provenance": 2,
+      "recommended": 2,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "explicit-tenure",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        1,
+        0,
+        0
+      ],
+      "source": "listed",
+      "provenance": 1,
+      "recommended": 1,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "explicit-education",
+      "expected": [
+        0,
+        0,
+        1
+      ],
+      "actual": [
+        0,
+        0,
+        1
+      ],
+      "source": "listed",
+      "provenance": 0,
+      "recommended": 0,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "verified-degree",
+      "expected": [
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        1,
+        0,
+        0
+      ],
+      "source": "listed",
+      "provenance": 1,
+      "recommended": 1,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "job-description-change",
+      "expected": [
+        0,
+        2,
+        0
+      ],
+      "actual": [
+        0,
+        2,
+        0
+      ],
+      "source": "listed",
+      "provenance": 2,
+      "recommended": 2,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "related-skill-insufficient",
+      "expected": [
+        0,
+        2,
+        0
+      ],
+      "actual": [
+        0,
+        2,
+        0
+      ],
+      "source": "listed",
+      "provenance": 2,
+      "recommended": 2,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "eligibility-mismatch-dominates",
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "actual": [
+        1,
+        0,
+        1
+      ],
+      "source": "listed",
+      "provenance": 1,
+      "recommended": 1,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    },
+    {
+      "case": "several-department-options",
+      "expected": [
+        2,
+        1,
+        0
+      ],
+      "actual": [
+        2,
+        1,
+        0
+      ],
+      "source": "listed",
+      "provenance": 3,
+      "recommended": 3,
+      "confirmed_closed_ranked_active": 0,
+      "hard_ineligible_as_eligible": 0,
+      "match": true
+    }
+  ]
+}

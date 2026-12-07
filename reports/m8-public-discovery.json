@@ -1,0 +1,59 @@
+{
+  "scope": "genuine public read only",
+  "observed_at": "2026-12-06T20:46:15.657557+00:00",
+  "candidate_data_used": false,
+  "boards": [
+    {
+      "connector": "greenhouse",
+      "reviewed_board": "https://job-boards.greenhouse.io/greenhouse",
+      "observed": "listed",
+      "published": 18,
+      "complete": true,
+      "sample": [
+        {
+          "posting": "https://job-boards.greenhouse.io/greenhouse/jobs/8354007",
+          "source": "https://boards-api.greenhouse.io/v1/boards/greenhouse/jobs?content=true"
+        }
+      ]
+    },
+    {
+      "connector": "lever",
+      "reviewed_board": "https://jobs.lever.co/safe",
+      "observed": "listed",
+      "published": 16,
+      "complete": true,
+      "sample": [
+        {
+          "posting": "https://jobs.lever.co/safe/8543068c-35f2-4115-bff6-6b6372d65e5d",
+          "source": "https://api.lever.co/v0/postings/safe?mode=json&limit=100&skip=0"
+        }
+      ]
+    },
+    {
+      "connector": "ashby",
+      "reviewed_board": "https://jobs.ashbyhq.com/ashby",
+      "observed": "listed",
+      "published": 72,
+      "complete": true,
+      "sample": [
+        {
+          "posting": "https://jobs.ashbyhq.com/Ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2",
+          "source": "https://api.ashbyhq.com/posting-api/job-board/ashby"
+        }
+      ]
+    },
+    {
+      "connector": "smartrecruiters",
+      "reviewed_board": "https://careers.smartrecruiters.com/SmartRecruiters",
+      "observed": "listed",
+      "published": 2,
+      "complete": true,
+      "sample": [
+        {
+          "posting": "https://jobs.smartrecruiters.com/smartrecruiters/744000164793960-senior-engineering-operations-specialist-delivery-coaching-",
+          "source": "https://api.smartrecruiters.com/v1/companies/SmartRecruiters/postings/744000164793960"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Language: python
+Command:  E:/HERMES/.venv/Scripts/python.exe -m mypy hermes
+Source:   explicit --cmd
+Running...
+------------------------------------------------------------
+Success: no issues found in 47 source files
+
+------------------------------------------------------------
+VERDICT: PASS

@@ -1,0 +1,23 @@
+{
+  "scope": "independent localhost Gmail and public board services with fictional records",
+  "active": "prepared",
+  "closed": 2,
+  "ineligible": "explained and redirected to alternatives",
+  "restricted": "manual handoff",
+  "duplicate": "coalesced exact posting",
+  "employer_ambiguity": "requires review",
+  "email_application": "SENT_VERIFIED",
+  "recruiter_outreach": "review-only draft",
+  "confirmation": "application-confirmation",
+  "assessment": "technical-assessment",
+  "interview": "INTERVIEW_SCHEDULED",
+  "rejection": "REJECTED",
+  "unrelated_mail": "discarded",
+  "ambiguous_association": "review",
+  "calendar_items": 2,
+  "local_email_transfers": 1,
+  "external_mail_transfers": 0,
+  "restart": "resumed pagination without duplication"
+}
+.
+1 passed, 10 deselected in 8.68s

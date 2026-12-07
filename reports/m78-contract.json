@@ -1,0 +1,17 @@
+{
+  "mode": "implement",
+  "objective": "Extend HERMES with permissioned Gmail communication and evidence-backed public opportunity discovery",
+  "acceptance_criteria": [
+    "Reproduce and preserve the 115 M6 test identities",
+    "Validate scoped desktop OAuth and bounded Gmail synchronization against an independent local API",
+    "Verify evidence-backed lifecycle, association, deadlines and exact communication authorization",
+    "Verify controlled execution, durable admission and reconciliation without external deliveries",
+    "Retrieve legitimate public openings, preserve provenance and rank evidence-backed alternatives",
+    "Exercise fallback, watchlist freshness and historical duplicate suppression",
+    "Publish annotated datasets, per-case outcomes and separate local implementation and evidence commits"
+  ],
+  "risk": "high",
+  "allowed_write_scope": ["hermes", "tests", "docs", "reports", "scripts", "README.md"],
+  "decision": {"planning": "deep", "context_depth": "dependency", "verification_depth": "full", "delegation": "none",
+    "reason_codes": ["oauth", "private-mailbox", "external-send", "durable-admission", "public-discovery", "regression"]}
+}

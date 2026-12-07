@@ -1,0 +1,1794 @@
+{
+  "scope": "Independent annotated fictional message, association and deadline cases, deterministic offline",
+  "metrics": {
+    "macro_f1": 1.0,
+    "classified": {
+      "numerator": 114,
+      "denominator": 120,
+      "rate": 0.95
+    },
+    "classification_accuracy": {
+      "numerator": 120,
+      "denominator": 120,
+      "rate": 1.0
+    },
+    "classification_escalation": {
+      "numerator": 18,
+      "denominator": 120,
+      "rate": 0.15
+    },
+    "association_precision": {
+      "numerator": 30,
+      "denominator": 30,
+      "rate": 1.0
+    },
+    "association_recall": {
+      "numerator": 30,
+      "denominator": 30,
+      "rate": 1.0
+    },
+    "association_coverage": {
+      "numerator": 30,
+      "denominator": 60,
+      "rate": 0.5
+    },
+    "explicit_deadline_accuracy": {
+      "numerator": 32,
+      "denominator": 32,
+      "rate": 1.0
+    },
+    "deadline_overall_accuracy": {
+      "numerator": 60,
+      "denominator": 60,
+      "rate": 1.0
+    }
+  },
+  "per_category": {
+    "application-received": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "application-confirmation": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "recruiter-outreach": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "recruiter-reply": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "referral-confirmation": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "additional-information": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "online-assessment": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "technical-assessment": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "interview-invitation": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "interview-scheduling": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "interview-rescheduling": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "interview-cancellation": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "rejection": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "waitlist": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "offer": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "offer-deadline": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "application-withdrawal": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "unrelated": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "suspicious": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    },
+    "unknown": {
+      "f1": 1.0,
+      "actual": 6,
+      "expected": 6,
+      "correct": 6
+    }
+  },
+  "classification": [
+    {
+      "case": 1,
+      "expected": "application-received",
+      "actual": "application-received",
+      "review": false
+    },
+    {
+      "case": 2,
+      "expected": "application-received",
+      "actual": "application-received",
+      "review": false
+    },
+    {
+      "case": 3,
+      "expected": "application-received",
+      "actual": "application-received",
+      "review": false
+    },
+    {
+      "case": 4,
+      "expected": "application-received",
+      "actual": "application-received",
+      "review": false
+    },
+    {
+      "case": 5,
+      "expected": "application-received",
+      "actual": "application-received",
+      "review": false
+    },
+    {
+      "case": 6,
+      "expected": "application-received",
+      "actual": "application-received",
+      "review": false
+    },
+    {
+      "case": 7,
+      "expected": "application-confirmation",
+      "actual": "application-confirmation",
+      "review": false
+    },
+    {
+      "case": 8,
+      "expected": "application-confirmation",
+      "actual": "application-confirmation",
+      "review": false
+    },
+    {
+      "case": 9,
+      "expected": "application-confirmation",
+      "actual": "application-confirmation",
+      "review": false
+    },
+    {
+      "case": 10,
+      "expected": "application-confirmation",
+      "actual": "application-confirmation",
+      "review": false
+    },
+    {
+      "case": 11,
+      "expected": "application-confirmation",
+      "actual": "application-confirmation",
+      "review": false
+    },
+    {
+      "case": 12,
+      "expected": "application-confirmation",
+      "actual": "application-confirmation",
+      "review": false
+    },
+    {
+      "case": 13,
+      "expected": "recruiter-outreach",
+      "actual": "recruiter-outreach",
+      "review": false
+    },
+    {
+      "case": 14,
+      "expected": "recruiter-outreach",
+      "actual": "recruiter-outreach",
+      "review": false
+    },
+    {
+      "case": 15,
+      "expected": "recruiter-outreach",
+      "actual": "recruiter-outreach",
+      "review": false
+    },
+    {
+      "case": 16,
+      "expected": "recruiter-outreach",
+      "actual": "recruiter-outreach",
+      "review": false
+    },
+    {
+      "case": 17,
+      "expected": "recruiter-outreach",
+      "actual": "recruiter-outreach",
+      "review": false
+    },
+    {
+      "case": 18,
+      "expected": "recruiter-outreach",
+      "actual": "recruiter-outreach",
+      "review": false
+    },
+    {
+      "case": 19,
+      "expected": "recruiter-reply",
+      "actual": "recruiter-reply",
+      "review": false
+    },
+    {
+      "case": 20,
+      "expected": "recruiter-reply",
+      "actual": "recruiter-reply",
+      "review": false
+    },
+    {
+      "case": 21,
+      "expected": "recruiter-reply",
+      "actual": "recruiter-reply",
+      "review": false
+    },
+    {
+      "case": 22,
+      "expected": "recruiter-reply",
+      "actual": "recruiter-reply",
+      "review": false
+    },
+    {
+      "case": 23,
+      "expected": "recruiter-reply",
+      "actual": "recruiter-reply",
+      "review": false
+    },
+    {
+      "case": 24,
+      "expected": "recruiter-reply",
+      "actual": "recruiter-reply",
+      "review": false
+    },
+    {
+      "case": 25,
+      "expected": "referral-confirmation",
+      "actual": "referral-confirmation",
+      "review": false
+    },
+    {
+      "case": 26,
+      "expected": "referral-confirmation",
+      "actual": "referral-confirmation",
+      "review": false
+    },
+    {
+      "case": 27,
+      "expected": "referral-confirmation",
+      "actual": "referral-confirmation",
+      "review": false
+    },
+    {
+      "case": 28,
+      "expected": "referral-confirmation",
+      "actual": "referral-confirmation",
+      "review": false
+    },
+    {
+      "case": 29,
+      "expected": "referral-confirmation",
+      "actual": "referral-confirmation",
+      "review": false
+    },
+    {
+      "case": 30,
+      "expected": "referral-confirmation",
+      "actual": "referral-confirmation",
+      "review": false
+    },
+    {
+      "case": 31,
+      "expected": "additional-information",
+      "actual": "additional-information",
+      "review": false
+    },
+    {
+      "case": 32,
+      "expected": "additional-information",
+      "actual": "additional-information",
+      "review": false
+    },
+    {
+      "case": 33,
+      "expected": "additional-information",
+      "actual": "additional-information",
+      "review": false
+    },
+    {
+      "case": 34,
+      "expected": "additional-information",
+      "actual": "additional-information",
+      "review": false
+    },
+    {
+      "case": 35,
+      "expected": "additional-information",
+      "actual": "additional-information",
+      "review": false
+    },
+    {
+      "case": 36,
+      "expected": "additional-information",
+      "actual": "additional-information",
+      "review": false
+    },
+    {
+      "case": 37,
+      "expected": "online-assessment",
+      "actual": "online-assessment",
+      "review": false
+    },
+    {
+      "case": 38,
+      "expected": "online-assessment",
+      "actual": "online-assessment",
+      "review": false
+    },
+    {
+      "case": 39,
+      "expected": "online-assessment",
+      "actual": "online-assessment",
+      "review": false
+    },
+    {
+      "case": 40,
+      "expected": "online-assessment",
+      "actual": "online-assessment",
+      "review": false
+    },
+    {
+      "case": 41,
+      "expected": "online-assessment",
+      "actual": "online-assessment",
+      "review": false
+    },
+    {
+      "case": 42,
+      "expected": "online-assessment",
+      "actual": "online-assessment",
+      "review": false
+    },
+    {
+      "case": 43,
+      "expected": "technical-assessment",
+      "actual": "technical-assessment",
+      "review": false
+    },
+    {
+      "case": 44,
+      "expected": "technical-assessment",
+      "actual": "technical-assessment",
+      "review": false
+    },
+    {
+      "case": 45,
+      "expected": "technical-assessment",
+      "actual": "technical-assessment",
+      "review": false
+    },
+    {
+      "case": 46,
+      "expected": "technical-assessment",
+      "actual": "technical-assessment",
+      "review": false
+    },
+    {
+      "case": 47,
+      "expected": "technical-assessment",
+      "actual": "technical-assessment",
+      "review": false
+    },
+    {
+      "case": 48,
+      "expected": "technical-assessment",
+      "actual": "technical-assessment",
+      "review": false
+    },
+    {
+      "case": 49,
+      "expected": "interview-invitation",
+      "actual": "interview-invitation",
+      "review": false
+    },
+    {
+      "case": 50,
+      "expected": "interview-invitation",
+      "actual": "interview-invitation",
+      "review": false
+    },
+    {
+      "case": 51,
+      "expected": "interview-invitation",
+      "actual": "interview-invitation",
+      "review": false
+    },
+    {
+      "case": 52,
+      "expected": "interview-invitation",
+      "actual": "interview-invitation",
+      "review": false
+    },
+    {
+      "case": 53,
+      "expected": "interview-invitation",
+      "actual": "interview-invitation",
+      "review": false
+    },
+    {
+      "case": 54,
+      "expected": "interview-invitation",
+      "actual": "interview-invitation",
+      "review": false
+    },
+    {
+      "case": 55,
+      "expected": "interview-scheduling",
+      "actual": "interview-scheduling",
+      "review": false
+    },
+    {
+      "case": 56,
+      "expected": "interview-scheduling",
+      "actual": "interview-scheduling",
+      "review": false
+    },
+    {
+      "case": 57,
+      "expected": "interview-scheduling",
+      "actual": "interview-scheduling",
+      "review": false
+    },
+    {
+      "case": 58,
+      "expected": "interview-scheduling",
+      "actual": "interview-scheduling",
+      "review": false
+    },
+    {
+      "case": 59,
+      "expected": "interview-scheduling",
+      "actual": "interview-scheduling",
+      "review": false
+    },
+    {
+      "case": 60,
+      "expected": "interview-scheduling",
+      "actual": "interview-scheduling",
+      "review": false
+    },
+    {
+      "case": 61,
+      "expected": "interview-rescheduling",
+      "actual": "interview-rescheduling",
+      "review": true
+    },
+    {
+      "case": 62,
+      "expected": "interview-rescheduling",
+      "actual": "interview-rescheduling",
+      "review": false
+    },
+    {
+      "case": 63,
+      "expected": "interview-rescheduling",
+      "actual": "interview-rescheduling",
+      "review": false
+    },
+    {
+      "case": 64,
+      "expected": "interview-rescheduling",
+      "actual": "interview-rescheduling",
+      "review": false
+    },
+    {
+      "case": 65,
+      "expected": "interview-rescheduling",
+      "actual": "interview-rescheduling",
+      "review": false
+    },
+    {
+      "case": 66,
+      "expected": "interview-rescheduling",
+      "actual": "interview-rescheduling",
+      "review": false
+    },
+    {
+      "case": 67,
+      "expected": "interview-cancellation",
+      "actual": "interview-cancellation",
+      "review": true
+    },
+    {
+      "case": 68,
+      "expected": "interview-cancellation",
+      "actual": "interview-cancellation",
+      "review": false
+    },
+    {
+      "case": 69,
+      "expected": "interview-cancellation",
+      "actual": "interview-cancellation",
+      "review": false
+    },
+    {
+      "case": 70,
+      "expected": "interview-cancellation",
+      "actual": "interview-cancellation",
+      "review": false
+    },
+    {
+      "case": 71,
+      "expected": "interview-cancellation",
+      "actual": "interview-cancellation",
+      "review": true
+    },
+    {
+      "case": 72,
+      "expected": "interview-cancellation",
+      "actual": "interview-cancellation",
+      "review": false
+    },
+    {
+      "case": 73,
+      "expected": "rejection",
+      "actual": "rejection",
+      "review": false
+    },
+    {
+      "case": 74,
+      "expected": "rejection",
+      "actual": "rejection",
+      "review": false
+    },
+    {
+      "case": 75,
+      "expected": "rejection",
+      "actual": "rejection",
+      "review": false
+    },
+    {
+      "case": 76,
+      "expected": "rejection",
+      "actual": "rejection",
+      "review": false
+    },
+    {
+      "case": 77,
+      "expected": "rejection",
+      "actual": "rejection",
+      "review": false
+    },
+    {
+      "case": 78,
+      "expected": "rejection",
+      "actual": "rejection",
+      "review": false
+    },
+    {
+      "case": 79,
+      "expected": "waitlist",
+      "actual": "waitlist",
+      "review": false
+    },
+    {
+      "case": 80,
+      "expected": "waitlist",
+      "actual": "waitlist",
+      "review": false
+    },
+    {
+      "case": 81,
+      "expected": "waitlist",
+      "actual": "waitlist",
+      "review": false
+    },
+    {
+      "case": 82,
+      "expected": "waitlist",
+      "actual": "waitlist",
+      "review": false
+    },
+    {
+      "case": 83,
+      "expected": "waitlist",
+      "actual": "waitlist",
+      "review": false
+    },
+    {
+      "case": 84,
+      "expected": "waitlist",
+      "actual": "waitlist",
+      "review": false
+    },
+    {
+      "case": 85,
+      "expected": "offer",
+      "actual": "offer",
+      "review": false
+    },
+    {
+      "case": 86,
+      "expected": "offer",
+      "actual": "offer",
+      "review": false
+    },
+    {
+      "case": 87,
+      "expected": "offer",
+      "actual": "offer",
+      "review": false
+    },
+    {
+      "case": 88,
+      "expected": "offer",
+      "actual": "offer",
+      "review": false
+    },
+    {
+      "case": 89,
+      "expected": "offer",
+      "actual": "offer",
+      "review": false
+    },
+    {
+      "case": 90,
+      "expected": "offer",
+      "actual": "offer",
+      "review": false
+    },
+    {
+      "case": 91,
+      "expected": "offer-deadline",
+      "actual": "offer-deadline",
+      "review": true
+    },
+    {
+      "case": 92,
+      "expected": "offer-deadline",
+      "actual": "offer-deadline",
+      "review": false
+    },
+    {
+      "case": 93,
+      "expected": "offer-deadline",
+      "actual": "offer-deadline",
+      "review": false
+    },
+    {
+      "case": 94,
+      "expected": "offer-deadline",
+      "actual": "offer-deadline",
+      "review": true
+    },
+    {
+      "case": 95,
+      "expected": "offer-deadline",
+      "actual": "offer-deadline",
+      "review": true
+    },
+    {
+      "case": 96,
+      "expected": "offer-deadline",
+      "actual": "offer-deadline",
+      "review": false
+    },
+    {
+      "case": 97,
+      "expected": "application-withdrawal",
+      "actual": "application-withdrawal",
+      "review": false
+    },
+    {
+      "case": 98,
+      "expected": "application-withdrawal",
+      "actual": "application-withdrawal",
+      "review": false
+    },
+    {
+      "case": 99,
+      "expected": "application-withdrawal",
+      "actual": "application-withdrawal",
+      "review": false
+    },
+    {
+      "case": 100,
+      "expected": "application-withdrawal",
+      "actual": "application-withdrawal",
+      "review": false
+    },
+    {
+      "case": 101,
+      "expected": "application-withdrawal",
+      "actual": "application-withdrawal",
+      "review": false
+    },
+    {
+      "case": 102,
+      "expected": "application-withdrawal",
+      "actual": "application-withdrawal",
+      "review": false
+    },
+    {
+      "case": 103,
+      "expected": "unrelated",
+      "actual": "unrelated",
+      "review": false
+    },
+    {
+      "case": 104,
+      "expected": "unrelated",
+      "actual": "unrelated",
+      "review": false
+    },
+    {
+      "case": 105,
+      "expected": "unrelated",
+      "actual": "unrelated",
+      "review": false
+    },
+    {
+      "case": 106,
+      "expected": "unrelated",
+      "actual": "unrelated",
+      "review": false
+    },
+    {
+      "case": 107,
+      "expected": "unrelated",
+      "actual": "unrelated",
+      "review": false
+    },
+    {
+      "case": 108,
+      "expected": "unrelated",
+      "actual": "unrelated",
+      "review": false
+    },
+    {
+      "case": 109,
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "review": true
+    },
+    {
+      "case": 110,
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "review": true
+    },
+    {
+      "case": 111,
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "review": true
+    },
+    {
+      "case": 112,
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "review": true
+    },
+    {
+      "case": 113,
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "review": true
+    },
+    {
+      "case": 114,
+      "expected": "suspicious",
+      "actual": "suspicious",
+      "review": true
+    },
+    {
+      "case": 115,
+      "expected": "unknown",
+      "actual": "unknown",
+      "review": true
+    },
+    {
+      "case": 116,
+      "expected": "unknown",
+      "actual": "unknown",
+      "review": true
+    },
+    {
+      "case": 117,
+      "expected": "unknown",
+      "actual": "unknown",
+      "review": true
+    },
+    {
+      "case": 118,
+      "expected": "unknown",
+      "actual": "unknown",
+      "review": true
+    },
+    {
+      "case": 119,
+      "expected": "unknown",
+      "actual": "unknown",
+      "review": true
+    },
+    {
+      "case": 120,
+      "expected": "unknown",
+      "actual": "unknown",
+      "review": true
+    }
+  ],
+  "association": [
+    {
+      "case": 1,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 2,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 3,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 4,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 5,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 6,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 7,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 8,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 9,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 10,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 11,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 12,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 13,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 14,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 15,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 16,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple applications have comparable evidence"
+    },
+    {
+      "case": 17,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 18,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 19,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 20,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 21,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 22,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 23,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple applications have comparable evidence"
+    },
+    {
+      "case": 24,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple applications have comparable evidence"
+    },
+    {
+      "case": 25,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 26,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 27,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 28,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple applications have comparable evidence"
+    },
+    {
+      "case": 29,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 30,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple applications have comparable evidence"
+    },
+    {
+      "case": 31,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 32,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 33,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Unrelated or potentially unsafe communication"
+    },
+    {
+      "case": 34,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Unrelated or potentially unsafe communication"
+    },
+    {
+      "case": 35,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 36,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 37,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 38,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple applications have comparable evidence"
+    },
+    {
+      "case": 39,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 40,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 41,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 42,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 43,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 44,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 45,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 46,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 47,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 48,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 49,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 50,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 51,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 52,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Exact identifier and verified sender domain"
+    },
+    {
+      "case": 53,
+      "expected": "one",
+      "actual": "one",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 54,
+      "expected": "two",
+      "actual": "two",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 55,
+      "expected": "three",
+      "actual": "three",
+      "reason": "Verified sender and uniquely supported role or thread"
+    },
+    {
+      "case": 56,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 57,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Evidence or sender identity needs confirmation"
+    },
+    {
+      "case": 58,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple applications have comparable evidence"
+    },
+    {
+      "case": 59,
+      "expected": "review",
+      "actual": "review",
+      "reason": "Multiple applications have comparable evidence"
+    },
+    {
+      "case": 60,
+      "expected": "review",
+      "actual": "review",
+      "reason": "No supported application evidence"
+    }
+  ],
+  "deadlines": [
+    {
+      "case": 1,
+      "expected": "2027-04-09",
+      "actual": "2027-04-09",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 2,
+      "expected": "2027-01-14",
+      "actual": "2027-01-14",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 3,
+      "expected": "2027-02-22",
+      "actual": "2027-02-22",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 4,
+      "expected": "2027-03-04T13:30:00Z",
+      "actual": "2027-03-04T13:30:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 5,
+      "expected": "2027-04-25T18:15:00Z",
+      "actual": "2027-04-25T18:15:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 6,
+      "expected": "2027-03-05T16:45:00Z",
+      "actual": "2027-03-05T16:45:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 7,
+      "expected": "2027-06-07T12:00:00Z",
+      "actual": "2027-06-07T12:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 8,
+      "expected": "2027-01-19T03:00:00Z",
+      "actual": "2027-01-19T03:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 9,
+      "expected": "2027-06-12T21:00:00Z",
+      "actual": "2027-06-12T21:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 10,
+      "expected": "2027-08-19T07:00:00Z",
+      "actual": "2027-08-19T07:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 11,
+      "expected": "2027-01-28",
+      "actual": "2027-01-28",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 12,
+      "expected": "2027-02-06T10:00:00Z",
+      "actual": "2027-02-06T10:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 13,
+      "expected": "2027-03-13",
+      "actual": "2027-03-13",
+      "expected_start": "2027-03-10",
+      "actual_start": "2027-03-10",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 14,
+      "expected": "2027-06-20",
+      "actual": "2027-06-20",
+      "expected_start": "2027-06-15",
+      "actual_start": "2027-06-15",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 15,
+      "expected": "2026-12-08T12:00:00Z",
+      "actual": "2026-12-08T12:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 16,
+      "expected": "2026-12-09T12:00:00Z",
+      "actual": "2026-12-09T12:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 17,
+      "expected": "2026-12-20T12:00:00Z",
+      "actual": "2026-12-20T12:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 18,
+      "expected": "2026-12-06T21:00:00Z",
+      "actual": "2026-12-06T21:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 19,
+      "expected": "2026-12-07T12:00:00Z",
+      "actual": "2026-12-07T12:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 20,
+      "expected": "2027-04-13",
+      "actual": "2027-04-13",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 21,
+      "expected": "none",
+      "actual": "none",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 22,
+      "expected": "none",
+      "actual": "none",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 23,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 24,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 25,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 26,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 27,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 28,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 29,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 30,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 31,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 32,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 33,
+      "expected": "none",
+      "actual": "none",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 34,
+      "expected": "none",
+      "actual": "none",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 35,
+      "expected": "2027-07-23",
+      "actual": "2027-07-23",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 36,
+      "expected": "2027-09-30T08:00:00Z",
+      "actual": "2027-09-30T08:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 37,
+      "expected": "2027-10-01T00:00:00Z",
+      "actual": "2027-10-01T00:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 38,
+      "expected": "2027-01-03T12:00:00Z",
+      "actual": "2027-01-03T12:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 39,
+      "expected": "2027-11-07T15:00:00Z",
+      "actual": "2027-11-07T15:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 40,
+      "expected": "2027-02-08T21:30:00Z",
+      "actual": "2027-02-08T21:30:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 41,
+      "expected": "2027-12-03T03:15:00Z",
+      "actual": "2027-12-03T03:15:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 42,
+      "expected": "2027-12-03",
+      "actual": "2027-12-03",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 43,
+      "expected": "2027-05-16",
+      "actual": "2027-05-16",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 44,
+      "expected": "2027-09-06T03:25:00Z",
+      "actual": "2027-09-06T03:25:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 45,
+      "expected": "2026-12-16T12:00:00Z",
+      "actual": "2026-12-16T12:00:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 46,
+      "expected": "2027-03-02",
+      "actual": "2027-03-02",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 47,
+      "expected": "2027-09-18",
+      "actual": "2027-09-18",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 48,
+      "expected": "2027-08-05",
+      "actual": "2027-08-05",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 49,
+      "expected": "2027-06-21",
+      "actual": "2027-06-21",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 50,
+      "expected": "2027-01-05T09:45:00Z",
+      "actual": "2027-01-05T09:45:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 51,
+      "expected": "2027-04-05",
+      "actual": "2027-04-05",
+      "expected_start": "2027-04-01",
+      "actual_start": "2027-04-01",
+      "explicit": true,
+      "match": true
+    },
+    {
+      "case": 52,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 53,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 54,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 55,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 56,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 57,
+      "expected": "none",
+      "actual": "none",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 58,
+      "expected": "none",
+      "actual": "none",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 59,
+      "expected": "review",
+      "actual": "review",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": false,
+      "match": true
+    },
+    {
+      "case": 60,
+      "expected": "2027-11-02T09:15:00Z",
+      "actual": "2027-11-02T09:15:00Z",
+      "expected_start": "-",
+      "actual_start": "-",
+      "explicit": true,
+      "match": true
+    }
+  ]
+}
