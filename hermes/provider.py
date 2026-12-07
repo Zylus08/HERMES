@@ -9,13 +9,14 @@ from os import environ
 from time import sleep
 from typing import Protocol
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.parse import urlsplit, urlunsplit
+from urllib.request import HTTPSHandler, HTTPRedirectHandler, ProxyHandler, Request, build_opener
 from uuid import UUID
 
 from pydantic import Field, SecretStr, ValidationError, model_validator
 
 from .models import Model
+from .security import MOCK_HOST, PinnedHTTPS, UnsafeURL, checked_url
 
 
 class Hint(Model):
@@ -54,21 +55,27 @@ class ProviderConfig(Model):
             if self.base_url or self.api_key_env:
                 raise ValueError("Offline provider accepts no network configuration")
             return self
-        url = urlsplit(self.base_url or "")
+        base = self.base_url or ""
+        url = urlsplit(base)
         loopback = url.hostname in {"127.0.0.1", "::1", "localhost"}
-        if (not url.hostname or url.username is not None or url.password is not None or url.query or url.fragment
-                or (url.scheme != "https" and not (self.provider == "ollama" and loopback and url.scheme == "http"))):
-            raise ValueError("Choose an explicit HTTPS provider or a loopback HTTP Ollama endpoint")
-        if not loopback and not self.allow_remote_labels:
-            raise ValueError("Remote field-label disclosure requires allow_remote_labels")
-        if loopback and self.provider != "ollama":
-            raise ValueError("Use the Ollama provider for loopback endpoints")
+        if (not base.isascii() or any(ord(char) <= 32 or ord(char) == 127 for char in base)
+                or "\\" in base or url.username is not None or url.password is not None or url.query or url.fragment):
+            raise ValueError("Provider endpoint must be a clean URL without credentials or parameters")
+        if self.provider == "ollama":
+            if not loopback or url.scheme != "http" or url.port == 0 or self.api_key_env:
+                raise ValueError("Ollama requires an HTTP loopback endpoint without an API credential")
+            return self
+        url = checked_url(base)
+        if url.hostname == MOCK_HOST or not self.allow_remote_labels:
+            raise ValueError("Remote providers require public HTTPS and explicit field-label disclosure")
         known = {"OPENAI_API_KEY": "api.openai.com", "GROQ_API_KEY": "api.groq.com",
                  "GEMINI_API_KEY": "generativelanguage.googleapis.com", "GOOGLE_API_KEY": "generativelanguage.googleapis.com"}
         if self.api_key_env in known and url.hostname != known[self.api_key_env]:
             if self.api_key_env == "OPENAI_API_KEY":
                 raise ValueError("The standard OpenAI credential is restricted to the official OpenAI origin")
             raise ValueError("The named provider credential is restricted to its official origin")
+        if self.api_key_env and self.api_key_env not in known and not re.fullmatch(r"HERMES_[A-Z0-9_]+_KEY", self.api_key_env):
+            raise ValueError("Custom providers require a dedicated HERMES_*_KEY environment variable")
         official = {"groq": ("api.groq.com", "/openai/v1"), "gemini": ("generativelanguage.googleapis.com", "/v1beta/openai")}
         if self.provider in official and ((url.hostname, url.path.rstrip("/")) != official[self.provider] or url.port not in (None, 443)):
             raise ValueError("This provider requires its official OpenAI-compatible HTTPS endpoint")
@@ -126,20 +133,31 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+class PublicProviderHTTPS(HTTPSHandler):
+    def https_open(self, request):
+        return self.do_open(PinnedHTTPS, request)
+
+
 class OpenAICompatibleProvider:
     def __init__(self, config: ProviderConfig):
         self.config = config
         self.usage = Usage()
         self._key = SecretStr(environ.get(config.api_key_env or "", ""))
-        self._client = build_opener(NoRedirect())
+        self._client = build_opener(ProxyHandler({}), NoRedirect(), PublicProviderHTTPS())
 
     def classify(self, hint: Hint) -> Proposal | None:
         config = self.config
         if self.usage.calls >= config.max_calls:
             return None
         base = (config.base_url or "").rstrip("/")
-        if config.provider == "ollama" and not base.endswith("/v1"):
-            base += "/v1"
+        if config.provider == "ollama":
+            target = urlsplit(base)
+            host = "127.0.0.1" if target.hostname == "localhost" else target.netloc
+            if target.hostname == "localhost" and target.port:
+                host += f":{target.port}"
+            base = urlunsplit(("http", host, target.path, "", ""))
+            if not base.endswith("/v1"):
+                base += "/v1"
         key = self._key.get_secret_value()
         if config.api_key_env and not key:
             self.usage.failures += 1
@@ -179,6 +197,10 @@ class OpenAICompatibleProvider:
                 self.usage.last_error = f"provider-http-{exc.code}"
                 if exc.code not in {408, 429, 500, 502, 503, 504}:
                     break
+            except UnsafeURL:
+                self.usage.failures += 1
+                self.usage.last_error = "provider-destination-policy"
+                break
             except (TimeoutError, URLError, OSError):
                 self.usage.failures += 1
                 self.usage.last_error = "provider-network-or-timeout"

@@ -68,6 +68,7 @@ export function Dialog({ title, close, children }: { title: string; close: () =>
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     dialog.current?.showModal();
+    dialog.current?.querySelector<HTMLElement>("[data-dialog-initial-focus]")?.focus();
   }, []);
   return <dialog ref={dialog} aria-labelledby="dialog-title" onCancel={(event) => { event.preventDefault(); close(); }}>
     <div className="dialog-head"><h2 id="dialog-title">{title}</h2><button onClick={close} aria-label="Close dialog">×</button></div>
@@ -146,7 +147,7 @@ export function CommandPalette({ close }: { close: () => void }) {
     .map(([page, [label, , note]]) => ({ page, label, note, id: undefined })), ...results];
   const select = (entry?: RecordData) => { if (entry) { go(entry.page as Page, entry.id); close(); } };
   return <Dialog title="Search HERMES" close={close}><label className="visually-hidden" htmlFor="global-query">Search workspaces and records</label>
-    <input id="global-query" autoFocus placeholder="Find a workspace, role, or employer…" value={query}
+    <input id="global-query" data-dialog-initial-focus placeholder="Find a workspace, role, or employer…" value={query}
       onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => {
         if (event.key === "Enter") { event.preventDefault(); select(entries[index]); }
         if (event.key === "ArrowDown") { event.preventDefault(); setIndex((item) => Math.min(item + 1, entries.length - 1)); }

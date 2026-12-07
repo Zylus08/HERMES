@@ -3,9 +3,7 @@
 import base64
 import binascii
 import re
-import tempfile
 from datetime import UTC, date, datetime, timedelta
-from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
@@ -388,15 +386,8 @@ class NexusServices:
                 analysis = extract(job, build_provider(provider) if provider.provider != "offline" else None)
                 return {"analysis": analysis, "fit": evaluate(job, analysis, self.store.profile())}
             case "axon-outreach":
-                with tempfile.TemporaryDirectory(prefix="hermes-docs-") as folder:
-                    paths = []
-                    for document in request.documents:
-                        target = Path(folder) / document.filename
-                        if target.exists():
-                            raise ValueError("Choose uniquely named attachments")
-                        target.write_bytes(document.bytes())
-                        paths.append(target)
-                    return self.axon.outreach(request.id, address=request.recipient, documents=tuple(paths))
+                documents = tuple((document.filename, document.bytes()) for document in request.documents)
+                return self.axon.outreach(request.id, address=request.recipient, documents=documents)
             case "applications-prepare":
                 results = []
                 for index, identity in enumerate(dict.fromkeys(map(str, request.ids))):
@@ -430,10 +421,7 @@ class NexusServices:
                 self.sentinel.owner_event(request.id, request.outcome, request.evidence)
                 return self.sentinel.lifecycle(request.id)
             case "candidate-stage":
-                with tempfile.TemporaryDirectory(prefix="hermes-document-") as folder:
-                    path = Path(folder) / request.filename
-                    path.write_bytes(request.bytes())
-                    stage = self.store.stage(path)
+                stage = self.store.stage_bytes(request.filename, request.bytes())
                 return knowledge.review(self.store, stage)
             case "candidate-resume":
                 owner = self.store.profile()

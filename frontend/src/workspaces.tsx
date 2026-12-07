@@ -342,6 +342,7 @@ export function Health() {
     {data && <Panel title="Service status"><Definition rows={[["Local API", "Loopback only"], ["Inference provider", pretty(data.provider.provider)],
       ["Gmail capabilities", data.gmail.connected ? data.gmail.capabilities.join(", ") : "Disconnected"], ["Browser channel", pretty(data.browser.channel)],
       ["Browser permissions", data.browser.permissions], ["Candidate revision", data.profile_revision],
+      ["Task worker", <Status value={data.worker_running ? "Running" : "Stopped"} />],
       ["Execution", <Status value={data.stopped ? "Stopped" : "Ready"} />]]} /></Panel>}
     <Panel title="Durable task history">
       {history.data?.length ? <ul className="plain-list">{history.data.map((row) =>

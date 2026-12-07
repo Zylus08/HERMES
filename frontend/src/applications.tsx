@@ -173,12 +173,12 @@ export function Interventions() {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
     void operation.run("screening-review", { id: selected?.id, reuse: values.get("reuse"), answer: values.get("answer") || null,
-      facts: String(values.get("facts")).split(",").map((item) => item.trim()).filter(Boolean) }, () => select(null));
+      facts: String(values.get("facts") || "").split(",").map((item) => item.trim()).filter(Boolean) }, () => select(null));
   }
   return <><Header title="Interventions" text="Resolve only the decisions and evidence that require your review." />
     {operation.feedback}
     <Panel title="Review inbox"><div className="toolbar"><label>Type<select value={kind} onChange={(event) => filter(event.target.value)}>
-      <option value="">All interventions</option>{["screening", "application", "opportunity", "deadline", "mail"].map((item) => <option key={item} value={item}>{pretty(item)}</option>)}</select></label></div>
+      <option value="">All interventions</option>{["screening", "application", "opportunity", "deadline", "mail", "mail-send"].map((item) => <option key={item} value={item}>{pretty(item)}</option>)}</select></label></div>
       <Notice error={resource.error} loading={resource.loading} />
       {items.length ? <ul className="plain-list">{items.map((row, index) =>
         <li key={row.id || index}><div><strong>{row.title}</strong><small>{row.reason || pretty(row.type)}</small></div>
@@ -188,6 +188,7 @@ export function Interventions() {
             if (row.type === "opportunity") go("opportunities", row.id);
             if (row.type === "deadline") go("deadlines");
             if (row.type === "mail") go("communications");
+            if (row.type === "mail-send") go("communications", row.id);
           }}>Review</button>{row.id && <button disabled={operation.busy} onClick={() => void operation.run("intervention-defer", { id: row.id })}>Defer 24h</button>}</div></li>)}</ul>
         : !resource.loading && <Empty>No unresolved interventions in this view.</Empty>}
     </Panel>
@@ -195,8 +196,10 @@ export function Interventions() {
       <p>{selected.question}</p><p className="muted">{[selected.employer, selected.section, selected.context].filter(Boolean).join(" · ")}</p>
       <form className="stack" onSubmit={decide}>
         <label>Decision<select name="reuse">{(selected.sensitivity === "review" ? ["never"] : ["once", "equivalent", "employer", "role", "context", "never"]).map((value) => <option key={value} value={value}>{value === "never" ? "Reject inferred answer" : pretty(value)}</option>)}</select></label>
-        <label>Reviewed answer<input name="answer" maxLength={500} /></label>
-        <label>Verified candidate fact IDs<input name="facts" placeholder="Comma-separated IDs from Candidate Intelligence" /></label>
+        {selected.sensitivity !== "review" && <>
+          <label>Reviewed answer<input name="answer" maxLength={500} /></label>
+          <label>Verified candidate fact IDs<input name="facts" placeholder="Comma-separated IDs from Candidate Intelligence" /></label>
+        </>}
         <div className="actions"><button className="primary" disabled={operation.busy}>Record scoped decision</button><button type="button" onClick={() => go("candidate")}>Edit candidate evidence</button></div>
       </form>
     </Dialog>}

@@ -227,7 +227,7 @@ class Liaison:
                 raise Conflict("Current recruitment state suppresses follow-up")
 
     def prepare(self, app: str, contact_id: str, category: str, *, subject: str | None = None, cc: tuple[str, ...] = (), bcc: tuple[str, ...] = (),
-                documents: tuple[Path, ...] = (), include_resume: bool = False, requested_email: str | None = None,
+                documents: tuple[Path | tuple[str, bytes], ...] = (), include_resume: bool = False, requested_email: str | None = None,
                 instruction: str = "", mode: Scope = Scope.REVIEW_REQUIRED, tone: str = "professional", length: str = "short", offline_sender: str | None = None) -> dict:
         if category not in CATEGORIES or tone not in {"professional", "research", "formal", "direct"} or length not in {"short", "standard", "detailed"}:
             raise ValueError("Choose a supported communication category, length and tone")
@@ -267,8 +267,9 @@ class Liaison:
             if not resume:
                 raise Conflict("Register an approved résumé for this target role")
             attachments.append(_attachment("resume.pdf", self.store.asset(resume)))
-        for file in documents:
-            attachments.append(_attachment(file.name, read_bounded(file)))
+        for document in documents:
+            name, content = (document.name, read_bounded(document)) if isinstance(document, Path) else document
+            attachments.append(_attachment(name, content))
         prescribed = re.search(r"(?:^|\n)\s*(?:required subject|subject(?: line)?)\s*:\s*([^\r\n]+)", instruction, re.I)
         if category == "email-application":
             if prescribed and subject and subject != prescribed[1].strip():

@@ -36,9 +36,9 @@ DEGREE_RANK = {"associate": 0, "bachelor": 1, "master": 2, "doctorate": 3}
 YEARS = r"(?P<years>\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:\+\s*|(?:–|-|to)\s*\d{1,2}\s*)?years?\b"
 NUMBERS = {word: i for i, word in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
 HEADINGS = re.compile(r"\b(?P<heading>minimum qualifications|required qualifications|requirements|must[- ]haves|essential qualifications|preferred qualifications|desired qualifications|nice to have|responsibilities|research interests)\s*[:\n]", re.I)
-HARD = re.compile(r"\b(?:required|must|minimum|mandatory|at least|essential|need to|prerequisite)\b", re.I)
+HARD = re.compile(r"\b(?:require[sd]?|must|minimum|mandatory|at least|essential|need to|prerequisite)\b", re.I)
 SOFT = re.compile(r"\b(?:preferred|desired|desirable|bonus|nice to have|advantage|a plus|helpful|optional|beneficial)\b", re.I)
-DISCLAIMER = re.compile(r"\b(?:no experience required|not required|no degree required|degree is not required|or equivalent experience)\b", re.I)
+DISCLAIMER = re.compile(r"\b(?:no experience required|not required|no degree required|degree is not required|(?:do|does|did) not require|or equivalent experience)\b", re.I)
 SEPARATORS = re.compile(r"\n|;|(?<=[.!?])\s+(?=[A-Z])")
 EMPLOYMENT = r"full[- ]time|part[- ]time|internship|contract|apprenticeship|temporary"
 DOCUMENT = re.compile(r"\b(?:curriculum vitae|cover letter|academic transcript|transcripts?|writing sample|research statement|portfolio|r[eé]sum[eé]|cv|references)\b", re.I)
@@ -177,7 +177,9 @@ def extract(job: Job, provider: ClassifierProvider | None = None) -> JobAnalysis
                 add("graduation_year", dates, uncertainty="Year boundary needs interpretation" if len(dates) > 2 else "", comparison=operator)
         duration = re.search(r"\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[ -]+months?\b", phrase, re.I)
         if duration and re.search(r"intern|contract|availability|available|commit", phrase, re.I):
-            add("duration_months", _number(duration[1]), comparison="minimum")
+            timing = re.search(r"\b(?:exact(?:ly)?|fixed|calendar dates)\b", phrase, re.I)
+            add("duration_months", _number(duration[1]), comparison="minimum",
+                uncertainty="An exact duration or calendar commitment requires review" if timing else "")
         employment = re.search(r"\b(" + EMPLOYMENT + r")\b", phrase, re.I)
         if employment:
             term = re.sub(r"\s+", "-", employment[1].casefold())

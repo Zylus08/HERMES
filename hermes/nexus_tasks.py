@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import sqlite3
 from collections.abc import Callable
 from threading import Event, Thread
 from uuid import uuid4
@@ -42,15 +43,16 @@ class TaskQueue:
               payload BLOB, output BLOB, error TEXT, cancel INTEGER NOT NULL DEFAULT 0)""")
 
     def submit(self, action: str, payload: dict) -> dict:
-        if self.store.stopped() and action in EXTERNAL:
-            raise Conflict("Emergency stop is active")
         now, identity = utcnow().isoformat(), str(uuid4())
+        sealed = _encode(payload)
         with self.store.connect(write=True) as db:
+            if action in EXTERNAL and self.store._stopped(db):
+                raise Conflict("Emergency stop is active")
             active = db.execute("SELECT COUNT(*) FROM nexus_tasks WHERE status IN ('queued','running')").fetchone()[0]
             if active >= 30:
                 raise Conflict("The local queue is full")
             db.execute("INSERT INTO nexus_tasks VALUES(?,?,?,?, 'queued', 0, 'Waiting for worker', ?, NULL, NULL, 0)",
-                       (identity, action, now, now, _encode(payload)))
+                       (identity, action, now, now, sealed))
         self.wake.set()
         return self.get(identity)
 
@@ -139,6 +141,17 @@ class TaskQueue:
             LOG.error("Unhandled task failure for %s", action)
             status = "needs-reconciliation" if action in EXTERNAL else "failed"
             error = "Unexpected local task error"
+
+        for tries in range(3):
+            try:
+                self._record_result(identity, action, status, output, error)
+                return
+            except sqlite3.OperationalError as exc:
+                if not self._contention(exc) or tries == 2:
+                    raise
+                self.stop.wait(0.15)
+
+    def _record_result(self, identity, action, status, output, error):
         with self.store.connect(write=True) as db:
             if db.execute("SELECT payload FROM nexus_tasks WHERE id=?", (identity,)).fetchone()[0] is None:
                 output, error = None, None
@@ -151,14 +164,27 @@ class TaskQueue:
                            ORDER BY created DESC LIMIT -1 OFFSET 250)""")
 
     def start(self):
+        if self.thread and self.thread.is_alive():
+            raise Conflict("A dashboard worker is already running")
         self.recover()
         self.stop.clear()
 
         def loop():
             while not self.stop.is_set():
-                row = self._claim()
+                try:
+                    row = self._claim()
+                except sqlite3.OperationalError as exc:
+                    if not self._contention(exc):
+                        LOG.error("Local worker could not read its queue")
+                        return
+                    self.stop.wait(0.25)
+                    continue
                 if row:
-                    self._work(row)
+                    try:
+                        self._work(row)
+                    except sqlite3.Error:
+                        LOG.error("Local worker could not persist an operation outcome")
+                        return
                 else:
                     self.wake.wait(0.5)
                     self.wake.clear()
@@ -171,3 +197,7 @@ class TaskQueue:
         self.wake.set()
         if self.thread:
             self.thread.join(timeout=4)
+
+    @staticmethod
+    def _contention(error: sqlite3.OperationalError) -> bool:
+        return ((getattr(error, "sqlite_errorcode", 0) or 0) & 0xff) in {sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED}

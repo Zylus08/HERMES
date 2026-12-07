@@ -321,10 +321,15 @@ class Store:
         return updated
 
     def stage(self, path: Path) -> str:
-        raw = read_bounded(path)
-        text = extract_document(path, raw)
+        return self.stage_bytes(path.name, read_bounded(path))
+
+    def stage_bytes(self, filename: str, raw: bytes) -> str:
+        if not 0 < len(raw) <= MAX_DOCUMENT:
+            raise ValueError("Document must be between 1 byte and 8 MiB")
+        name = Path(filename).name
+        text = extract_document(Path(name), raw)
         stage = str(uuid4())
-        payload = {"source": path.name, "sha256": sha256(raw), "text": text, "proposed_claims": staged_claims(text)}
+        payload = {"source": name, "sha256": sha256(raw), "text": text, "proposed_claims": staged_claims(text)}
         with self.connect(write=True) as db:
             db.execute("INSERT INTO staging VALUES (?,?,?)", (stage, utcnow().isoformat(), seal(json.dumps(payload).encode())))
         return stage

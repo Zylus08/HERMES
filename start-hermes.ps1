@@ -17,7 +17,7 @@ if ($NoOpen) { $arguments += '--no-open' }
 
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    & $python -c 'import fastapi, playwright, PIL, uvicorn, win32crypt; import sys; assert (3, 12) <= sys.version_info[:2] < (3, 15)'
+    & $python -c "import fastapi, playwright, PIL, uvicorn, win32crypt; import sys; assert (3, 12) <= sys.version_info[:2] < (3, 15); assert int(PIL.__version__.split('.')[0]) >= 13"
     if ($LASTEXITCODE -ne 0) {
         throw 'Install the project in its Python environment before launching. See docs/NEXUS.md.'
     }

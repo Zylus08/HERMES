@@ -93,6 +93,12 @@ class Views:
                          "reason": (row["association"] or {}).get("reason") or "Confirm the application association"}
                         for row in self.services.sentinel.messages(account)
                         if row["action"] not in {"confirm", "reject", "unrelated"} and (row["association"] or {}).get("review"))
+            with self.store.connect() as db:
+                uncertain = db.execute("""SELECT id,state FROM mail_outbox WHERE account=? AND record IS NOT NULL
+                    AND state IN ('SEND_AMBIGUOUS','SENT_UNVERIFIED') ORDER BY rowid DESC""", (account,)).fetchall()
+            rows.extend({"type": "mail-send", "id": row["id"], "title": "Email delivery needs reconciliation",
+                         "reason": "Review the exact draft and available sent-copy evidence", "state": row["state"]}
+                        for row in uncertain)
         hidden = {item["id"] for item in self.store.private_settings("nexus:defer:")
                   if datetime.fromisoformat(item["until"]) > utcnow()}
         return [row for row in rows if row.get("id") not in hidden]
@@ -191,4 +197,5 @@ class Views:
         browser = service.browser_settings()
         return {"provider": public_config(config_for(self.store)), "gmail": gmail.status(self.store),
                 "browser": {**browser, "permissions": sum(p.current for p in service.applicant.permissions())},
-                "stopped": self.store.stopped(), "profile_revision": self.store.profile().revision}
+                "stopped": self.store.stopped(), "profile_revision": self.store.profile().revision,
+                "worker_running": bool(service.tasks.thread and service.tasks.thread.is_alive())}

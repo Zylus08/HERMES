@@ -2,6 +2,8 @@ from collections.abc import Callable
 from dataclasses import asdict
 from urllib.parse import urlsplit
 
+from pydantic import ValidationError
+
 from .classification import relocation_context
 from .provider import Hint, ProviderConfig, build_provider
 from .store import Store
@@ -9,7 +11,13 @@ from .store import Store
 
 def config_for(store: Store) -> ProviderConfig:
     entry = store.private_setting("owner-provider-configuration")
-    return ProviderConfig.model_validate(entry) if entry else ProviderConfig()
+    if entry:
+        try:
+            return ProviderConfig.model_validate(entry)
+        except ValidationError:
+            # Keep existing databases usable while the owner reviews a legacy endpoint.
+            pass
+    return ProviderConfig()
 
 
 def public_config(config: ProviderConfig) -> dict:

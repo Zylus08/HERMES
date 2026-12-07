@@ -52,11 +52,14 @@ def _records(records: list) -> list[str]:
 
 
 def _ocr(suffix: str, data: bytes, transcript: str) -> tuple[str, str, list[dict]]:
-    from PIL import Image
+    from PIL import Image, __version__
+
+    if int(__version__.split(".", 1)[0]) < 13:
+        raise ValueError("Update HERMES dependencies to use the supported screenshot decoder")
 
     try:
-        with Image.open(io.BytesIO(data)) as image:
-            if (image.format != IMAGE_SUFFIXES[suffix] or getattr(image, "n_frames", 1) != 1
+        with Image.open(io.BytesIO(data), formats=[IMAGE_SUFFIXES[suffix]]) as image:
+            if (getattr(image, "n_frames", 1) != 1
                     or min(image.size) < 10 or max(image.size) > 4096 or image.width * image.height > 12_000_000):
                 raise ValueError("Use a single PNG or JPEG screenshot up to 4096 pixels per edge")
             image.load()
