@@ -1,0 +1,10 @@
+{
+  "wheel": "hermes_career-0.1.0-py3-none-any.whl",
+  "packaged_assets": [
+    "hermes/axon_winocr.ps1",
+    "hermes/nexus_ui/assets/nexus.css",
+    "hermes/nexus_ui/assets/nexus.js",
+    "hermes/nexus_ui/index.html"
+  ],
+  "verified": true
+}

@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+tests/test_m910_journey.py::test_one_controlled_dashboard_walkthrough PASSED [100%]
+
+============================= 1 passed in 35.27s ==============================

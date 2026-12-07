@@ -1,0 +1,9 @@
+{
+  "Production frontend": "PASS",
+  "Duplicate port": "PASS",
+  "Environment": "PASS",
+  "Exit": 0,
+  "Loopback": "PASS",
+  "One-use authentication": "PASS",
+  "Dashboard shutdown": "PASS"
+}

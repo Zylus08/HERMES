@@ -1,0 +1,21 @@
+{
+  "mode": "implement",
+  "objective": "Ship universal intake and a Windows-first local Mission Control over the current HERMES services",
+  "acceptance_criteria": [
+    "Reproduce and preserve the 145 M8 test identities",
+    "Capture, retain evidence, extract, review, deduplicate, and route varied opportunities without authorizing external writes",
+    "Exercise a paired user-initiated Chromium capture and actual local raster OCR",
+    "Serve production React workspaces from the protected FastAPI loopback application",
+    "Verify durable tasks, exact approvals, privacy controls, and operator workflows through Playwright",
+    "Record independent held-back evaluation cases, actual screenshots, gate dispositions, and local commits"
+  ],
+  "risk": "high",
+  "allowed_write_scope": ["hermes", "frontend", "extension", "tests", "docs", "reports", "scripts", "README.md", "pyproject.toml", ".gitignore", "start-hermes.ps1"],
+  "decision": {
+    "planning": "deep",
+    "context_depth": "dependency",
+    "verification_depth": "full",
+    "delegation": "none",
+    "reason_codes": ["untrusted-intake", "local-api-access", "desktop-session", "privileged-operation", "regression"]
+  }
+}

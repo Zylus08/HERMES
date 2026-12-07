@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 13 items
+
+tests/test_m9.py::test_frozen_extraction_evaluation PASSED               [  7%]
+tests/test_m9.py::test_source_provenance_corrections_and_batch_dedup PASSED [ 15%]
+tests/test_m9.py::test_html_resolution_and_redirect_to_social_blocked PASSED [ 23%]
+tests/test_m9.py::test_email_referral_and_packaged_formats PASSED        [ 30%]
+tests/test_m9.py::test_capture_is_write_only_and_revocable PASSED        [ 38%]
+tests/test_m9.py::test_official_x_read_is_explicit_and_provenanced PASSED [ 46%]
+tests/test_m9.py::test_mixed_batch_isolates_routes_and_role_evidence PASSED [ 53%]
+tests/test_m9.py::test_actual_windows_ocr_and_owner_transcription PASSED [ 61%]
+tests/test_m10.py::test_local_session_and_authorization_boundaries PASSED [ 69%]
+tests/test_m10.py::test_durable_tasks_cancel_and_recover_without_external_replay PASSED [ 76%]
+tests/test_m10.py::test_owner_purge_clears_new_private_records PASSED    [ 84%]
+tests/test_m10.py::test_controlled_approval_browser_mail_and_recruitment PASSED [ 92%]
+tests/test_m10.py::test_production_dashboard_in_chromium PASSED          [100%]
+
+======================== 13 passed in 64.33s (0:01:04) ========================

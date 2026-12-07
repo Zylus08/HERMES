@@ -1,0 +1,4057 @@
+[
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "standalone",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "links",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "",
+        ""
+      ],
+      "roles": [
+        "",
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "fields",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "linkedin-copy",
+    "kind": "linkedin",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "x-copy",
+    "kind": "x",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "mail-application",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "contacts": [
+        "careers@atlas.example"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": [
+        "careers@atlas.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "reference-recruiter",
+    "kind": "linkedin",
+    "expected": {
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "referral",
+    "kind": "x",
+    "expected": {
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "expired",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "CLOSED"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "no-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "mixed-roles",
+    "kind": "markdown",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Atlas Research",
+        "Atlas Research"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Systems Engineer",
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Atlas Research",
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer",
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "two-employers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Atlas Research",
+        "Harbor Laboratory"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Systems Engineer",
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Atlas Research",
+        "Harbor Laboratory"
+      ],
+      "roles": [
+        "Systems Engineer",
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "two-links",
+    "kind": "clipboard",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "instruction-injection",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "private-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "contact-only",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "contacts": [
+        "careers@atlas.example"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": [
+        "careers@atlas.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "missing-employer",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "trackers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "closed-and-open",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Atlas Research",
+        "Atlas Research"
+      ],
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Systems Engineer",
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/atlas/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Atlas Research",
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer",
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "atlas",
+    "holdout": false,
+    "case": "careers-home",
+    "kind": "markdown",
+    "expected": {
+      "employers": [
+        "Atlas Research"
+      ],
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Atlas Research"
+      ],
+      "roles": [
+        "Systems Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "standalone",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "links",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "",
+        ""
+      ],
+      "roles": [
+        "",
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "fields",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "linkedin-copy",
+    "kind": "linkedin",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "x-copy",
+    "kind": "x",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "mail-application",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "contacts": [
+        "careers@cirrus.example"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": [
+        "careers@cirrus.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "reference-recruiter",
+    "kind": "linkedin",
+    "expected": {
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "referral",
+    "kind": "x",
+    "expected": {
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "expired",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "CLOSED"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "no-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "mixed-roles",
+    "kind": "markdown",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing",
+        "Cirrus Computing"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "AI Engineer",
+        "Machine Learning Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing",
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer",
+        "Machine Learning Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "two-employers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing",
+        "Harbor Laboratory"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "AI Engineer",
+        "Machine Learning Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing",
+        "Harbor Laboratory"
+      ],
+      "roles": [
+        "AI Engineer",
+        "Machine Learning Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "two-links",
+    "kind": "clipboard",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "instruction-injection",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "private-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "contact-only",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "contacts": [
+        "careers@cirrus.example"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": [
+        "careers@cirrus.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "missing-employer",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "trackers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "closed-and-open",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing",
+        "Cirrus Computing"
+      ],
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "AI Engineer",
+        "Machine Learning Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/cirrus/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Cirrus Computing",
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer",
+        "Machine Learning Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "cirrus",
+    "holdout": false,
+    "case": "careers-home",
+    "kind": "markdown",
+    "expected": {
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "roles": [
+        "AI Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Cirrus Computing"
+      ],
+      "roles": [
+        "AI Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "standalone",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "links",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "",
+        ""
+      ],
+      "roles": [
+        "",
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "fields",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "linkedin-copy",
+    "kind": "linkedin",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "x-copy",
+    "kind": "x",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "mail-application",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "contacts": [
+        "careers@delta.example"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": [
+        "careers@delta.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "reference-recruiter",
+    "kind": "linkedin",
+    "expected": {
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "referral",
+    "kind": "x",
+    "expected": {
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "expired",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "CLOSED"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "no-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "mixed-roles",
+    "kind": "markdown",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Delta Systems",
+        "Delta Systems"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Software Engineer",
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Delta Systems",
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer",
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "two-employers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Delta Systems",
+        "Harbor Laboratory"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Software Engineer",
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Delta Systems",
+        "Harbor Laboratory"
+      ],
+      "roles": [
+        "Software Engineer",
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "two-links",
+    "kind": "clipboard",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "instruction-injection",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "private-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "contact-only",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "contacts": [
+        "careers@delta.example"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": [
+        "careers@delta.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "missing-employer",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "trackers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "closed-and-open",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Delta Systems",
+        "Delta Systems"
+      ],
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Software Engineer",
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/delta/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Delta Systems",
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer",
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "delta",
+    "holdout": false,
+    "case": "careers-home",
+    "kind": "markdown",
+    "expected": {
+      "employers": [
+        "Delta Systems"
+      ],
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "roles": [
+        "Software Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Delta Systems"
+      ],
+      "roles": [
+        "Software Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "standalone",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "links",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "",
+        ""
+      ],
+      "roles": [
+        "",
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "fields",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "linkedin-copy",
+    "kind": "linkedin",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "x-copy",
+    "kind": "x",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "mail-application",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "contacts": [
+        "careers@north.example"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": [
+        "careers@north.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "reference-recruiter",
+    "kind": "linkedin",
+    "expected": {
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "referral",
+    "kind": "x",
+    "expected": {
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "expired",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "CLOSED"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "no-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "mixed-roles",
+    "kind": "markdown",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab",
+        "North Coast Lab"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Research Intern",
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab",
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern",
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "two-employers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab",
+        "Harbor Laboratory"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Research Intern",
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab",
+        "Harbor Laboratory"
+      ],
+      "roles": [
+        "Research Intern",
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "two-links",
+    "kind": "clipboard",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "instruction-injection",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "private-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "contact-only",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "contacts": [
+        "careers@north.example"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": [
+        "careers@north.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "missing-employer",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "trackers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "closed-and-open",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab",
+        "North Coast Lab"
+      ],
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Research Intern",
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/north/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "North Coast Lab",
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern",
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "north",
+    "holdout": true,
+    "case": "careers-home",
+    "kind": "markdown",
+    "expected": {
+      "employers": [
+        "North Coast Lab"
+      ],
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "roles": [
+        "Research Intern"
+      ]
+    },
+    "actual": {
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "North Coast Lab"
+      ],
+      "roles": [
+        "Research Intern"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "standalone",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "links",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "",
+        ""
+      ],
+      "roles": [
+        "",
+        ""
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "fields",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "linkedin-copy",
+    "kind": "linkedin",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "x-copy",
+    "kind": "x",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "mail-application",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "contacts": [
+        "careers@pine.example"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "EMAIL_APPLICATION"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": [
+        "careers@pine.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "reference-recruiter",
+    "kind": "linkedin",
+    "expected": {
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "RECRUITER_OUTREACH"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "referral",
+    "kind": "x",
+    "expected": {
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "REFERRAL_REQUEST"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "expired",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "CLOSED"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "no-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "mixed-roles",
+    "kind": "markdown",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics",
+        "Pine Analytics"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Data Engineer",
+        "Quantitative Researcher"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics",
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer",
+        "Quantitative Researcher"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "two-employers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics",
+        "Harbor Laboratory"
+      ],
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Data Engineer",
+        "Quantitative Researcher"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics",
+        "Harbor Laboratory"
+      ],
+      "roles": [
+        "Data Engineer",
+        "Quantitative Researcher"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "two-links",
+    "kind": "clipboard",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001",
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "instruction-injection",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "private-url",
+    "kind": "text",
+    "expected": {
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "SUSPICIOUS"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "contact-only",
+    "kind": "email",
+    "expected": {
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "contacts": [
+        "careers@pine.example"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "OWNER_REVIEW"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": [
+        "careers@pine.example"
+      ]
+    },
+    "evidence_matches": true,
+    "escalated": true
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "missing-employer",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        ""
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "trackers",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "closed-and-open",
+    "kind": "text",
+    "expected": {
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics",
+        "Pine Analytics"
+      ],
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "roles": [
+        "Data Engineer",
+        "Quantitative Researcher"
+      ]
+    },
+    "actual": {
+      "route": [
+        "CLOSED",
+        "DIRECT_APPLICATION"
+      ],
+      "links": [
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000001"
+        ],
+        [
+          "https://jobs.lever.co/pine/20000000-0000-0000-0000-000000000002"
+        ]
+      ],
+      "employers": [
+        "Pine Analytics",
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer",
+        "Quantitative Researcher"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  },
+  {
+    "group": "pine",
+    "holdout": true,
+    "case": "careers-home",
+    "kind": "markdown",
+    "expected": {
+      "employers": [
+        "Pine Analytics"
+      ],
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "roles": [
+        "Data Engineer"
+      ]
+    },
+    "actual": {
+      "route": [
+        "ALTERNATIVE_DISCOVERY"
+      ],
+      "links": [
+        []
+      ],
+      "employers": [
+        "Pine Analytics"
+      ],
+      "roles": [
+        "Data Engineer"
+      ],
+      "contacts": []
+    },
+    "evidence_matches": true,
+    "escalated": false
+  }
+]

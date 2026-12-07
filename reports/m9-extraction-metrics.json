@@ -1,0 +1,173 @@
+{
+  "all": {
+    "cases": 100,
+    "fields": {
+      "employers": {
+        "matched": 95,
+        "retrieved": 95,
+        "annotated": 95,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      },
+      "roles": {
+        "matched": 105,
+        "retrieved": 105,
+        "annotated": 105,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      },
+      "links": {
+        "matched": 90,
+        "retrieved": 90,
+        "annotated": 90,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      },
+      "contacts": {
+        "matched": 10,
+        "retrieved": 10,
+        "annotated": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      }
+    },
+    "routing": {
+      "exact": 100,
+      "total": 100
+    },
+    "decomposition": {
+      "exact_role_counts": 20,
+      "total": 20
+    },
+    "evidence": {
+      "matching_offsets": 100,
+      "total": 100
+    },
+    "reviews": {
+      "cases_escalated": 30,
+      "total": 100
+    }
+  },
+  "holdout": {
+    "cases": 40,
+    "fields": {
+      "employers": {
+        "matched": 38,
+        "retrieved": 38,
+        "annotated": 38,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      },
+      "roles": {
+        "matched": 42,
+        "retrieved": 42,
+        "annotated": 42,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      },
+      "links": {
+        "matched": 36,
+        "retrieved": 36,
+        "annotated": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      },
+      "contacts": {
+        "matched": 4,
+        "retrieved": 4,
+        "annotated": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      }
+    },
+    "routing": {
+      "exact": 40,
+      "total": 40
+    },
+    "decomposition": {
+      "exact_role_counts": 8,
+      "total": 8
+    },
+    "evidence": {
+      "matching_offsets": 40,
+      "total": 40
+    },
+    "reviews": {
+      "cases_escalated": 12,
+      "total": 40
+    }
+  },
+  "development": {
+    "cases": 60,
+    "fields": {
+      "employers": {
+        "matched": 57,
+        "retrieved": 57,
+        "annotated": 57,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      },
+      "roles": {
+        "matched": 63,
+        "retrieved": 63,
+        "annotated": 63,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      },
+      "links": {
+        "matched": 54,
+        "retrieved": 54,
+        "annotated": 54,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      },
+      "contacts": {
+        "matched": 6,
+        "retrieved": 6,
+        "annotated": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "case_accuracy": 1.0,
+        "unsupported_observations": 0
+      }
+    },
+    "routing": {
+      "exact": 60,
+      "total": 60
+    },
+    "decomposition": {
+      "exact_role_counts": 12,
+      "total": 12
+    },
+    "evidence": {
+      "matching_offsets": 60,
+      "total": 60
+    },
+    "reviews": {
+      "cases_escalated": 18,
+      "total": 60
+    }
+  }
+}
