@@ -6,6 +6,7 @@ from datetime import UTC, date, datetime, timedelta
 from enum import StrEnum
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from pydantic import AwareDatetime, Field
@@ -60,7 +61,7 @@ class Lifecycle(StrEnum):
 
 EVENTS = {
     Kind.RECEIVED: Lifecycle.EMPLOYER_ACKNOWLEDGED, Kind.CONFIRMATION: Lifecycle.EMPLOYER_ACKNOWLEDGED,
-    Kind.REFERRAL: Lifecycle.EMPLOYER_ACKNOWLEDGED, Kind.OUTREACH: Lifecycle.RECRUITER_REPLIED, Kind.REPLY: Lifecycle.RECRUITER_REPLIED,
+    Kind.REFERRAL: Lifecycle.EMPLOYER_ACKNOWLEDGED, Kind.REPLY: Lifecycle.RECRUITER_REPLIED,
     Kind.ASSESSMENT: Lifecycle.ASSESSMENT_PENDING, Kind.TECHNICAL: Lifecycle.ASSESSMENT_PENDING,
     Kind.INTERVIEW: Lifecycle.INTERVIEW_REQUESTED, Kind.SCHEDULING: Lifecycle.INTERVIEW_REQUESTED,
     Kind.RESCHEDULED: Lifecycle.INTERVIEW_REQUESTED, Kind.CANCELLED: Lifecycle.INTERVIEW_REQUESTED, Kind.REJECTION: Lifecycle.REJECTED,
@@ -170,7 +171,15 @@ class Sentinel:
         self.applicant, self.live = ApplicantLedger(store), LiveLedger(store)
 
     def targets(self) -> list[Target]:
+        from .opportunity_sources import Employer, source_matches
+
+        employers = [Employer.model_validate(value) for value in self.store.private_settings("m8:employer:")]
         records = {target.id: target for value in self.store.private_settings("m7:target:") if (target := Target.model_validate(value))}
+        with self.store.connect() as db:
+            mail_applications = {}
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mail_attempts'").fetchone():
+                mail_applications = {row["app"]: row["admitted"] for row in db.execute("""SELECT o.app,MAX(a.admitted) AS admitted
+                    FROM mail_attempts a JOIN mail_outbox o ON o.id=a.outbox WHERE o.kind='email-application' GROUP BY o.app""")}
         applicant = self.applicant
         for row in applicant.rows():
             identity = row["id"]
@@ -180,15 +189,18 @@ class Sentinel:
             if not data.get("posting"):
                 continue
             job = Job.model_validate(data["posting"])
+            matches = [employer for employer in employers if any(source_matches(source, job.url) for source in employer.sources if source.kind != "careers") or (
+                job.employer.casefold() == employer.name.casefold() and urlsplit(job.url).hostname in {urlsplit(employer.website).hostname, urlsplit(employer.careers).hostname})]
+            domains = matches[0].recruiting_domains if len(matches) == 1 else ()
             report = applicant.report(identity)
             receipt = (report.get("evidence") or {}).get("reference")
             owner_ref = (report.get("owner_evidence") or {}).get("reference")
             identifiers = tuple(filter(None, [job.key.rsplit(":", 1)[-1] if ":" in job.key and not job.key.startswith("https:") else None, receipt, owner_ref]))
-            attempted = (report.get("attempt") or {}).get("admitted")
+            attempted = (report.get("attempt") or {}).get("admitted") or mail_applications.get(identity)
             official = _execution(row["state"], row["level"])
-            if owner_ref and official != Lifecycle.SUBMISSION_VERIFIED:
+            if (owner_ref or identity in mail_applications) and official != Lifecycle.SUBMISSION_VERIFIED:
                 official = Lifecycle.SUBMITTED_UNVERIFIED
-            records[identity] = Target(id=identity, job=job, identifiers=identifiers,
+            records[identity] = Target(id=identity, job=job, identifiers=identifiers, domains=domains,
                                        submitted=datetime.fromisoformat(attempted) if attempted else None, state=official)
         live = self.live
         for row in live.list():
@@ -277,7 +289,9 @@ class Sentinel:
         if action != "confirm" and (stale or old in FINAL or lower):
             outcome = old
         if message.category in {Kind.INTERVIEW, Kind.RESCHEDULED} and outcome == Lifecycle.INTERVIEW_REQUESTED and any(
-            item.kind == "interview" and item.due and not item.uncertainty for item in message.deadlines):
+            item.kind == "interview" and item.due and not item.uncertainty and re.search(
+                r"\b(?:interview (?:is |will be )?(?:on|at|scheduled|confirmed|moved)|interview.{0,25}will take place|rescheduled (?:from|to))\b",
+                item.evidence, re.I) for item in message.deadlines):
             outcome = Lifecycle.INTERVIEW_SCHEDULED
         self._event(db, target, Event(source="gmail", timestamp=message.received, evidence=message.message_id, previous=old, new=outcome,
                                      confidence=decision.confidence, reviewed=action == "confirm"), f"mail:{account}:{message.message_id}:{association}")
@@ -391,16 +405,25 @@ class Sentinel:
     def upcoming(self, account: str) -> list[dict]:
         rows = self.messages(account)
         latest: dict[tuple, tuple[str, dict]] = {}
-        for row in rows:
+        suspended: dict[tuple, str] = {}
+        for row in sorted(rows, key=lambda item: item["classification"]["received"], reverse=True):
             message, association = row["classification"], row["association"] or {}
             if row["action"] in {"reject", "unrelated"}:
                 continue
+            app = association.get("app")
+            category = message["category"]
+            stamp = message["received"]
+            if app and category in {Kind.REJECTION, Kind.WITHDRAWAL}:
+                suspended.setdefault((app, "*"), stamp)
+            elif app and (category == Kind.CANCELLED or category == Kind.RESCHEDULED and not message["deadlines"]):
+                suspended.setdefault((app, "interview"), stamp)
             for item in message["deadlines"]:
-                key = (association.get("app") or message["thread"], item["kind"])
+                key = (app or message["thread"], item["kind"])
+                if app and max(suspended.get((app, "*"), ""), suspended.get(key, "")) >= stamp:
+                    continue
                 current = latest.get(key)
-                stamp = message["received"]
                 if not current or stamp > current[0]:
-                    latest[key] = (stamp, {**item, "message": message["message_id"], "application": association.get("app"), "category": message["category"]})
+                    latest[key] = (stamp, {**item, "message": message["message_id"], "application": app, "category": category})
         results = []
         now = utcnow()
         for _, item in latest.values():

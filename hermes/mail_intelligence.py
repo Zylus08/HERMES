@@ -137,10 +137,13 @@ def deadlines(text: str, received: datetime, category: str = "") -> tuple[Deadli
             continue
         if not re.search(r"\d|tomorrow|next |soon|asap|friday|monday|tuesday|wednesday|thursday|saturday|sunday", phrase, re.I):
             continue
+        response = re.search(r"\b(?:reply|respond|response|book|select|choose|confirm your availability)\b", phrase, re.I)
+        meeting = re.search(r"\binterview\b", phrase, re.I) or category in {Kind.INTERVIEW, Kind.SCHEDULING, Kind.RESCHEDULED}
         mode = ("offer" if re.search(r"\boffer\b", phrase, re.I) or category == Kind.OFFER_DEADLINE else
-                "interview" if re.search(r"\binterview\b", phrase, re.I) or category in {Kind.INTERVIEW, Kind.SCHEDULING, Kind.RESCHEDULED} else
+                "response" if response else "interview-window" if meeting and re.search(r"\bwindow\b|\bbetween\b", phrase, re.I) else
+                "interview" if meeting else
                 "assessment" if re.search(r"assessment|coding challenge|test", phrase, re.I) or category in {Kind.ASSESSMENT, Kind.TECHNICAL} else
-                "follow-up" if re.search(r"follow.up", phrase, re.I) else "response" if re.search(r"reply|respond|response", phrase, re.I) else "application")
+                "follow-up" if re.search(r"follow.up", phrase, re.I) else "application")
         base: DeadlineEvidence = {"kind": mode, "evidence": phrase[:500]}
         absolute = list(ABSOLUTE.finditer(phrase))
         relative = RELATIVE.search(phrase)

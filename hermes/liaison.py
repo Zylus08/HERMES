@@ -19,8 +19,9 @@ from .applicant_ledger import foreign_attempt
 from .candidate import read_bounded, select_resume
 from .career_documents import Kind as DraftKind, generate
 from .gmail import Gmail, configured, email_address, google_id
+from .ingestion import normalize
 from .job_intelligence import evaluate, extract, role_for
-from .mail_intelligence import SUSPICIOUS
+from .mail_intelligence import SUSPICIOUS, deadlines
 from .models import Model, utcnow
 from .resolver import sanitize
 from .security import RemoteUnavailable, seal, sha256, unseal
@@ -33,6 +34,7 @@ SCHEMA = (
     "CREATE INDEX IF NOT EXISTS mail_outbox_app ON mail_outbox(app)",
     "CREATE TABLE IF NOT EXISTS mail_grants(id TEXT PRIMARY KEY,account TEXT,scope TEXT,expires TEXT,remaining INTEGER,revoked INTEGER NOT NULL DEFAULT 0,reviewed BLOB)",
     "CREATE TABLE IF NOT EXISTS mail_attempts(id TEXT PRIMARY KEY,outbox TEXT UNIQUE,duplicate TEXT UNIQUE,account TEXT,admitted TEXT)",
+    "CREATE TABLE IF NOT EXISTS mail_opportunity_aliases(outbox TEXT,url_hash TEXT,PRIMARY KEY(outbox,url_hash))",
     "CREATE TABLE IF NOT EXISTS gmail_drafts(outbox TEXT PRIMARY KEY,account TEXT,digest TEXT,state TEXT,receipt BLOB)",
 )
 
@@ -381,9 +383,10 @@ class Liaison:
                 target = self.sentinel.target(draft.manifest.app)
                 urls = tuple(dict.fromkeys(filter(None, (target.job.url, target.job.apply_url))))
                 if target.submitted or target.state in {Lifecycle.SUBMITTED_UNVERIFIED, Lifecycle.SUBMISSION_VERIFIED} or any(
-                    foreign_attempt(db, name, target.job.key, urls) for name in ("live_attempts", "browser_attempts")) or db.execute(
-                    "SELECT 1 FROM mail_attempts a JOIN mail_outbox o ON o.id=a.outbox WHERE o.job_key=? AND o.kind='email-application'", (target.job.key,)).fetchone():
+                    foreign_attempt(db, name, target.job.key, urls) for name in ("live_attempts", "browser_attempts", "mail_attempts")):
                     raise Conflict("This opportunity already has an admitted application")
+                db.executemany("INSERT OR IGNORE INTO mail_opportunity_aliases VALUES(?,?)",
+                               ((identity, sha256(normalize(url)[1].encode())) for url in urls))
             if not db.execute("INSERT OR IGNORE INTO mail_attempts VALUES(?,?,?,?,?)", (uuid4().hex, identity, row["duplicate"], account, utcnow().isoformat())).rowcount:
                 raise Conflict("A matching message was already admitted")
             db.execute("UPDATE mail_grants SET remaining=remaining-1 WHERE id=?", (grant,))
@@ -473,6 +476,10 @@ class Liaison:
         for target in self.sentinel.targets():
             current = self.sentinel.lifecycle(target.id)["current"]
             if not target.submitted or target.submitted > cutoff or current in FINAL_FOLLOWUP:
+                continue
+            schedule = deadlines(target.job.description, target.submitted)
+            if any(not item.uncertainty and item.kind in {"application", "follow-up"}
+                   and (item.due and item.due > utcnow() or item.date_only and item.date_only >= utcnow().date()) for item in schedule):
                 continue
             if any((item["association"] or {}).get("app") == target.id or target.id in (item["association"] or {}).get("candidates", []) for item in inbox):
                 continue

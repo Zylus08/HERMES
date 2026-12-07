@@ -87,7 +87,7 @@ def delete_owner_data(store: Store) -> dict:
             db.execute("DELETE FROM assets WHERE synthetic=0")
             db.execute("DELETE FROM staging")
             db.execute("DELETE FROM settings WHERE id IN ('owner-preferences','owner-provider-configuration') OR id LIKE 'm4-session:%' OR id LIKE 'm47-session:%' OR id LIKE 'm6-intervention:%' OR id LIKE 'm6-draft:%'")
-            db.execute("DELETE FROM settings WHERE id LIKE 'm7:%'")
+            db.execute("DELETE FROM settings WHERE id LIKE 'm7:%' OR id LIKE 'm8:%'")
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mail_messages'").fetchone():
                 db.execute("DELETE FROM mail_associations")
                 db.execute("DELETE FROM mail_messages")

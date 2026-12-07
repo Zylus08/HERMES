@@ -1,0 +1,21 @@
+scenario|response|openings|eligible|review|excluded
+language-fit|200|Systems Engineer@Python|1|0|0
+one-explicit-mismatch|200|Quant Researcher@PhD|0|0|1
+unknown-skill|200|Database Engineer@PostgreSQL|0|1|0
+multiple-suitable|200|Software Engineer@Python;Systems Engineer@Rust|2|0|0
+mixed-compatibility|200|Systems Engineer@Rust;Platform Engineer@10 years of experience;Software Engineer@Java|1|1|1
+duplicate-source-entry|200|Software Engineer@Python;Software Engineer@Python=0|1|0|0
+separate-identical-titles|200|Software Engineer@Rust;Software Engineer@Python|2|0|0
+posting-closed-after-removal|200|-|0|0|1
+access-unavailable|403|-|0|0|0
+maintenance|503|-|0|0|0
+provider-limit|429|-|0|0|0
+employer-board-removed|410|-|0|0|0
+unverified-eligibility|200|Research Intern@Statistics;Software Engineer@Python|1|1|0
+explicit-tenure|200|Software Engineer@At least 3 years of experience|1|0|0
+explicit-education|200|Machine Learning Researcher@A master's degree|0|0|1
+verified-degree|200|Systems Engineer@A bachelor's degree|1|0|0
+job-description-change|200|Systems Engineer@Python and SQL;Software Engineer@Linux|0|2|0
+related-skill-insufficient|200|Systems Engineer@C++;ML Engineer@PyTorch|0|2|0
+eligibility-mismatch-dominates|200|AI Engineer@Python and PhD;Software Engineer@Rust|1|0|1
+several-department-options|200|Research Intern@Python;ML Engineer@Rust;Engineering Associate@Docker|2|1|0

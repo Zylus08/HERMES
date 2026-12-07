@@ -10,7 +10,7 @@ from .applicant_policy import BrowserBlocked, BrowserManifest, BrowserPermission
 from .models import CandidateProfile, State, utcnow
 from .privacy import redact
 from .resolver import sanitize
-from .security import seal, unseal
+from .security import seal, sha256, unseal
 from .store import Store
 
 
@@ -41,7 +41,14 @@ def foreign_attempt(db, table: str, canonical: str, urls: tuple[str, ...]) -> bo
     elif table == "live_attempts":
         rows = db.execute("SELECT l.fingerprint AS canonical,l.url FROM live_attempts a JOIN live_applications l ON a.app=l.id")
     elif table == "mail_attempts":
-        return db.execute("SELECT 1 FROM mail_attempts a JOIN mail_outbox o ON a.outbox=o.id WHERE o.job_key=? AND o.kind='email-application'", (canonical,)).fetchone() is not None
+        exact = db.execute("SELECT 1 FROM mail_attempts a JOIN mail_outbox o ON a.outbox=o.id WHERE o.job_key=? AND o.kind='email-application'", (canonical,)).fetchone()
+        if exact or not urls or not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mail_opportunity_aliases'").fetchone():
+            return bool(exact)
+        from .ingestion import normalize
+
+        hashes = tuple({sha256(normalize(url)[1].encode()) for url in urls})
+        placeholders = ",".join("?" for _ in hashes)
+        return db.execute(f"SELECT 1 FROM mail_opportunity_aliases s JOIN mail_attempts a ON a.outbox=s.outbox WHERE s.url_hash IN ({placeholders})", hashes).fetchone() is not None
     else:
         raise ValueError("Unknown external attempt ledger")
     from .ingestion import normalize

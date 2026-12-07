@@ -28,3 +28,16 @@ flowchart LR
 ## Evidence and operations
 
 Never dump applicant bodies into diagnostic logs. Store redacted evidence as IDs, event types and timestamps. Pause on ambiguous confirmation, challenge pages, unknown mandatory fields and sensitive declarations. Preserve a tombstone for every reserved attempt. Invalidate permissions and stop execution before investigating a suspected local compromise. Live writes require an identified consenting test tenant, an owner authorization reference and verified site permission.
+## M7–M8 communication and discovery controls
+
+| Threat | Enforcement and verification boundary |
+|---|---|
+| OAuth token theft or cross-account mailbox leakage | Desktop loopback OAuth requires state and PKCE. Access uses fixed Google origins and a verified account. The connector seals credentials with DPAPI and scopes messages, drafts and grants by account. Disconnection revokes local grants and can revoke Google access. |
+| Malicious mail, phishing and attachment execution | Mail is untrusted text. Classification receives bounded content, ignores quoted conversations as primary evidence and flags sensitive phishing patterns. Attachments remain metadata. Outbound PDFs require explicit selection and exact reviewed hashes. |
+| Recipient substitution, unintended sends and duplicate delivery | The contact registry uses exact owner-provided or reviewed public addresses. The separate communication grant binds recipients, content, attachment hashes, revision, account, expiration and maximum sends. Durable admission and a stable Message-ID support reconciliation after response loss. |
+| Excessive outreach or unwanted contact | Review-only follow-up recommendations use submission timing, replies, previous admissions, lifecycle state and contact suppression. Explicit Gmail send approval is required for each exact message under a bounded grant. |
+| Employer impersonation or fabricated listings | Employer identity and sources have reviewed provenance. Ranking uses published records tied to exact endorsed boards, source health and verified candidate facts. Weak or conflicting email associations go to owner review. |
+| Discovery SSRF, restricted sites and abusive polling | HTTPS destinations are sanitized and DNS is checked and pinned. Cross-host redirects from a source are rejected. Public HTML observes robots directives and exact hosts. Watchlists require explicit enrollment and use bounded requests, caching and backoff. |
+| Stale opportunity facts or approvals | Source changes refresh local evidence and invalidate affected unadmitted browser and email approvals. A source failure leaves older publication evidence stale until refreshed. |
+
+The independent test services exercised these paths with fictional data. Current external evidence is limited to public job-board reads. [Communication guide](m7-communications.md) · [Discovery guide](m8-discovery.md) · [Evaluation](../reports/m78-evaluation.md)

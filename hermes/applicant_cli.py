@@ -15,7 +15,7 @@ from .models import Role, Weights
 from .provider import build_provider
 from .provider_setup import config_for
 from .resolver import sanitize
-from .store import Store
+from .store import Conflict, Store
 
 
 def parser(sub) -> None:
@@ -25,6 +25,7 @@ def parser(sub) -> None:
     add.add_argument("urls", nargs="*")
     add.add_argument("--file", action="append", type=Path, default=[])
     add.add_argument("--role", type=Role, choices=list(Role))
+    add.add_argument("--discover", action="store_true", help="Run employer-scoped fallback for each recorded opportunity")
     start = operations.add_parser("work", help="Run one stage for all permissioned applications in a batch")
     start.add_argument("id", nargs="?", type=UUID)
     start.add_argument("--batch", type=UUID)
@@ -57,6 +58,9 @@ def parser(sub) -> None:
     handoff = operations.add_parser("handoff", help="Review the saved checklist, optionally open your normal browser")
     handoff.add_argument("id", type=UUID)
     handoff.add_argument("--open", action="store_true")
+    alternatives = operations.add_parser("alternatives", help="Find alternatives for a closed or unsuitable opening")
+    alternatives.add_argument("id", type=UUID)
+    alternatives.add_argument("--related", action="store_true")
     packet_cmd = operations.add_parser("packet", help="Render a private applicant handoff packet")
     packet_cmd.add_argument("id", type=UUID)
     packet_cmd.add_argument("--format", choices=("text", "html", "json"), default="text")
@@ -105,7 +109,18 @@ def dispatch(args, store: Store) -> object:
         sources = [url.strip() for text in args.urls for url in text.splitlines() if url.strip()]
         for path in args.file:
             sources.extend(item for item in read_urls(path) if item.strip())
-        return intake(ledger, sources, role=args.role)
+        queued = intake(ledger, sources, role=args.role)
+        if args.discover:
+            from .hunter import Hunter
+
+            service = Hunter(store)
+            for item in queued["applications"]:
+                if item.get("id"):
+                    try:
+                        item["discovery"] = service.alternatives(item["id"], only_alternatives=False)
+                    except (BrowserBlocked, Conflict, ValueError) as error:
+                        item["discovery"] = {"outcome": "review-required", "reason": str(error)}
+        return queued
     if name == "permission":
         operation = args.capability_command
         if operation == "schema":
@@ -160,6 +175,10 @@ def dispatch(args, store: Store) -> object:
                 blocked.append({"id": identity, "reason": str(exc)})
         return {"approved": approved, "blocked": blocked, "submit": submit}
     app = str(args.id)
+    if name == "alternatives":
+        from .hunter import Hunter
+
+        return Hunter(store).alternatives(app, include_related=args.related)
     if name in {"handoff", "packet"}:
         review = ledger.review(app)
         result = packet(ledger, app, args.format, args.output) if name == "packet" else review

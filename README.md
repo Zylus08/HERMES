@@ -86,3 +86,6 @@ The default database is `%LOCALAPPDATA%\HERMES\hermes.sqlite3`. Keep personal so
 - [M5–M6 owner quick-start](docs/m6-owner-guide.md)
 - [M5–M6 security review](docs/m56-security.md)
 - [M5–M6 verification evidence](reports/m56-evaluation.md)
+- [M7 Gmail, recruiter communications and lifecycle guide](docs/m7-communications.md)
+- [M8 employer discovery, alternatives and watchlists](docs/m8-discovery.md)
+- [M7–M8 verification evidence](reports/m78-evaluation.md)

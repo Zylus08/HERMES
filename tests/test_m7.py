@@ -9,7 +9,7 @@ import pytest
 from hermes.cli import dispatch, parser
 from hermes.gmail import DesktopClient, Gmail, OAUTH_KEY, _loopback, configured, connect, disconnect, status
 from hermes.liaison import Contact, Liaison, Scope, SendState
-from hermes.mail_intelligence import Kind
+from hermes.mail_intelligence import Kind, classify, from_gmail
 from hermes.mock_portal import synthetic_pdf
 from hermes.models import Role, utcnow
 from hermes.privacy import delete_owner_data
@@ -118,6 +118,9 @@ def test_incremental_sync_restart_expiry_rate_limit_and_owner_correction(owner, 
         assert all(q.get("format") != ["full"] for _, _, path, q in api.reads if path.endswith("/m8"))
         lifecycle = liaison.sentinel.lifecycle("app-one")
         assert lifecycle["current"] == Lifecycle.INTERVIEW_SCHEDULED and lifecycle["execution_snapshot"] == Lifecycle.SUBMITTED_UNVERIFIED
+        scheduling = classify(from_gmail(message("schedule", "t8", "Interview invitation for Systems Engineer",
+            "Application ID: APP-456.\nPlease book your interview by 2027-01-10 at 17:00 UTC.")))
+        assert scheduling.deadlines[0].kind == "response"
         assert liaison.sentinel.lifecycle("app-two")["current"] == Lifecycle.REJECTED
         liaison.sentinel.review(gmail.connection.account, "m5", "confirm", "app-two")
         liaison.sentinel.review(gmail.connection.account, "m5", "reject", None)
@@ -140,7 +143,7 @@ def _approve(liaison, gmail, draft):
 
 def test_controlled_email_application_and_duplicate_tombstone(owner):
     store, liaison = owner
-    posting = liaison.sentinel.target("app-one").job.model_copy(update={"key": "test:email-application"})
+    posting = liaison.sentinel.target("app-one").job.model_copy(update={"key": "test:email-application", "url": "https://careers.example.org/jobs/email-application"})
     liaison.sentinel.register_target(Target(id="app-email", job=posting, state=Lifecycle.PREPARED))
     with MailAPI() as api:
         connect_test(store, api, "read", "draft", "send")
