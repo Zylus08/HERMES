@@ -111,8 +111,9 @@ class Store:
             db.close()
 
     @contextmanager
-    def worker(self) -> Iterator[None]:
-        with self.path.with_suffix(self.path.suffix + ".worker").open("a+b") as file:
+    def worker(self, *, scope: str = "") -> Iterator[None]:
+        suffix = self.path.suffix + (f".{scope}" if scope else "") + ".worker"
+        with self.path.with_suffix(suffix).open("a+b") as file:
             file.seek(0)
             try:
                 if sys.platform == "win32":

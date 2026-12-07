@@ -182,6 +182,9 @@ def _proposal(text: str, at: int, inherited: tuple[int, str] | None, when: datet
                 cite(field, hit.start(), hit.end())
     urls = list(URL.finditer(text))[:60]
     for hit in list(ADDRESS.finditer(text))[:32]:
+        header = text[text.rfind("\n", 0, hit.start()) + 1:hit.start()]
+        if re.match(r"\s*(from|to|cc|bcc|reply-to|delivered-to)\s*:", header, re.I):
+            continue
         address = hit[0].casefold()
         if address not in contacts and not any(link.start() <= hit.start() < link.end() for link in urls):
             contacts.append(address)

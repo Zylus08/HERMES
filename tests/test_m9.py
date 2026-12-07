@@ -43,15 +43,16 @@ def evaluate_patterns():
                                    else values.format(**context) for values in case[field]]
             excerpts = all(text[e.start:e.end] == e.quote for plan in plans for e in plan.evidence)
             results.append({"group": board, "holdout": group["held_back"], "case": case["id"],
-                            "kind": case["kind"], "expected": expected, "actual": {key: actual[key] for key in expected},
-                            "evidence_matches": excerpts})
+                            "kind": case["kind"], "expected": expected, "actual": actual,
+                            "evidence_matches": excerpts, "escalated": any(plan.review for plan in plans)})
     return results
 
 
 def test_frozen_extraction_evaluation():
     results = evaluate_patterns()
     assert len(results) == 100 and sum(result["holdout"] for result in results) == 40
-    failures = [result for result in results if result["expected"] != result["actual"] or not result["evidence_matches"]]
+    failures = [result for result in results if result["expected"] != {key: result["actual"][key] for key in result["expected"]}
+                or not result["evidence_matches"]]
     assert failures == []
 
 

@@ -80,7 +80,7 @@ def prune(store: Store) -> dict:
 
 def delete_owner_data(store: Store) -> dict:
     LiveLedger(store)
-    with store.worker():
+    with store.worker(scope="nexus"), store.worker():
         with store.connect(write=True) as db:
             db.execute("PRAGMA secure_delete=ON")
             db.execute("DELETE FROM profiles WHERE synthetic=0")
@@ -88,6 +88,13 @@ def delete_owner_data(store: Store) -> dict:
             db.execute("DELETE FROM staging")
             db.execute("DELETE FROM settings WHERE id IN ('owner-preferences','owner-provider-configuration') OR id LIKE 'm4-session:%' OR id LIKE 'm47-session:%' OR id LIKE 'm6-intervention:%' OR id LIKE 'm6-draft:%'")
             db.execute("DELETE FROM settings WHERE id LIKE 'm7:%' OR id LIKE 'm8:%'")
+            db.execute("DELETE FROM settings WHERE id LIKE 'm9:%' OR id LIKE 'nexus:%'")
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='axon_sources'").fetchone():
+                db.execute("DELETE FROM axon_opportunities")
+                db.execute("DELETE FROM axon_sources")
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='nexus_tasks'").fetchone():
+                db.execute("""UPDATE nexus_tasks SET payload=NULL,output=NULL,error=NULL,cancel=1,
+                    status=CASE WHEN status='queued' THEN 'cancelled' ELSE status END""")
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mail_messages'").fetchone():
                 db.execute("DELETE FROM mail_associations")
                 db.execute("DELETE FROM mail_messages")

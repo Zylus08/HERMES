@@ -18,7 +18,7 @@ from .adapters import ADAPTERS
 from .applicant_ledger import ApplicantLedger
 from .applicant_policy import BrowserBlocked, Level
 from .applicant_workflow import _artifact, capability
-from .axon_extract import EMAIL_APPLY, Kind, Proposal, Route, extract_opportunities, social_kind
+from .axon_extract import ADDRESS, EMAIL_APPLY, Kind, Proposal, Route, extract_opportunities, social_kind
 from .job_intelligence import Outcome
 from .models import Availability, Job, Model, State, utcnow
 from .portal_catalog import recognize
@@ -189,18 +189,52 @@ class Axon:
             raise Conflict("Opportunity does not exist")
         return self._detail(row)
 
-    def list(self, *, route: Route | None = None, query: str = "", offset: int = 0, limit: int = 50) -> dict:
+    def list(self, *, route: Route | None = None, query: str = "", offset: int = 0, limit: int = 50,
+             filters: dict | None = None, sort: str = "latest", awaiting: bool = False) -> dict:
+        filters = filters or {}
+        try:
+            minimum = float(filters.get("minimum", 0))
+        except ValueError as exc:
+            raise ValueError("Enter a numeric minimum compatibility score") from exc
+        if "minimum" in filters and not 0 <= minimum <= 100:
+            raise ValueError("Minimum compatibility must be between 0 and 100")
         with self.store.connect() as db:
-            rows = db.execute("""SELECT o.* FROM axon_opportunities o JOIN axon_sources s ON s.id=o.source
-                WHERE (? IS NULL OR o.route=?) ORDER BY s.created DESC,o.source_position""", (route, route))
+            rows = db.execute("""SELECT o.*,s.meta,s.created,j.level,j.state FROM axon_opportunities o JOIN axon_sources s ON s.id=o.source
+                LEFT JOIN applicant_jobs j ON j.id=o.application WHERE (? IS NULL OR o.route=?)
+                AND (NOT ? OR o.review IS NULL) ORDER BY s.created DESC,o.source_position""", (route, route, awaiting))
             items = []
             needle = query.casefold().strip()
             for row in rows:
                 item = self._detail(row)
-                proposal = item["reviewed"] or item["proposal"]
-                if needle and needle not in " ".join(str(proposal.get(field, "")) for field in ("employer", "role", "route", "links")).casefold():
+                proposal = item["proposal"]
+                reviewed = item["reviewed"] or {}
+                title = {**proposal, **reviewed}
+                if needle and needle not in " ".join(str(title.get(field, "")) for field in ("employer", "role", "route", "links")).casefold():
                     continue
-                items.append({**item, "proposal": {key: value for key, value in item["proposal"].items() if key not in {"summary", "evidence"}}})
+                kind = _decode(row["meta"])["kind"]
+                fit = reviewed.get("fit", {})
+                deadline = min((entry["due"] or entry["date_only"] for entry in proposal["deadlines"]
+                                if entry["due"] or entry["date_only"]), default="")
+                values = {"employer": title["employer"], "role": title["role"],
+                          "employment": " ".join(e["value"] for e in proposal["evidence"] if e["field"] == "employment"),
+                          "location": " ".join(e["value"] for e in proposal["evidence"] if e["field"] == "location"),
+                          "source": kind, "availability": (reviewed.get("availability") or row["state"] or title["route"]),
+                          "eligibility": fit.get("eligibility"), "capability": row["level"], "deadline": deadline,
+                          "imported": row["created"], "review": "reviewed" if reviewed else "pending"}
+                if any(value.casefold() not in str(values.get(field) or "").casefold()
+                       for field, value in filters.items() if field != "minimum"):
+                    continue
+                score = fit.get("compatibility")
+                if "minimum" in filters and (score is None or score < minimum):
+                    continue
+                items.append({**item, "metadata": values, "compatibility": score,
+                              "proposal": {key: value for key, value in proposal.items() if key not in {"summary", "evidence"}}})
+        if sort == "oldest":
+            items.sort(key=lambda item: item["metadata"]["imported"])
+        elif sort in {"employer", "deadline"}:
+            items.sort(key=lambda item: (item["metadata"][sort] or "~").casefold())
+        elif sort == "compatibility":
+            items.sort(key=lambda item: -(item["compatibility"] if item["compatibility"] is not None else -1))
         return {"total": len(items), "items": items[offset:offset + limit]}
 
     def _review(self, item: dict, review: Review) -> tuple[Proposal, str | None]:
@@ -243,6 +277,8 @@ class Axon:
         reason = ""
         availability = Availability.UNKNOWN
         verified_link = False
+        public_posting = None
+        link_resolution = None
         if link:
             try:
                 match = official(link)
@@ -260,11 +296,13 @@ class Axon:
                     verified_link = True
                 else:
                     result = self.resolver(link)
+                    link_resolution = result.model_dump(mode="json", exclude={"posting"})
                     key, target = result.canonical_key, result.official_url or result.url
                     if social_kind(target):
                         raise UnsafeURL("Social content requires an explicit owner capture")
                     handoff = target
                     reason = result.reason
+                    public_posting = result.posting
                     if result.platform and result.official_url:
                         job = self.lookup(result.platform, target)
                         verified_link = True
@@ -278,33 +316,48 @@ class Axon:
                         route = Route.HANDOFF
                     else:
                         verified_link = result.state == "RESOLVED"
+                        if public_posting:
+                            availability = Availability.ACTIVE
             except UnsafeURL:
                 return {"route": Route.SUSPICIOUS, "employer": employer, "role": role,
                         "reason": "Link destination failed validation"}, None
             except (RemoteUnavailable, BrowserBlocked, ValueError):
                 reason = "Public listing verification unavailable; review manually"
         if job is None:
+            if public_posting:
+                from .applicant_packet import public_text
+
+                employer = public_posting.get("employer") or employer
+                role = public_posting.get("role") or role
+                description = public_text(public_posting.get("description") or "") or proposal.summary
+            else:
+                description = proposal.summary
             job = Job(platform="tenant-static", key=key, url=target, employer=employer or (urlsplit(target).hostname or "Employer awaiting review"),
-                      role=role or "Role awaiting review", description=proposal.summary,
+                      role=role or "Role awaiting review", description=description,
                       availability=availability, apply_url=handoff if link else None)
         elif job.apply_url:
             handoff = job.apply_url
         if previous := self._existing(job.key, target):
             return {"route": route, "employer": job.employer, "role": job.role, "link": target}, previous
         permission = next((item for item in self.ledger.permissions() if item.key == job.key), None) if verified_link else None
-        checklist = _artifact(owner, job, permission.role if permission else None, handoff, description_origin="verified-public-listing" if job.platform != "tenant-static" else "owner-supplied")
+        public_description = job.platform != "tenant-static" or bool(public_posting and public_posting.get("description"))
+        checklist = _artifact(owner, job, permission.role if permission else None, handoff,
+                              description_origin="verified-public-listing" if public_description else "owner-supplied")
         level, capability_reason = capability(permission, owner.revision)
         state = State.APPLICATION_PREPARED if owner.revision else State.JOB_EXTRACTED
         if job.availability == Availability.CLOSED:
             level, state, route = Level.L0, State.CLOSED, Route.CLOSED
+            permission = None
         elif checklist["intelligence"]["eligibility"] == Outcome.NOT_SATISFIED:
             level, state, route = Level.L0, State.INELIGIBLE, Route.INELIGIBLE
+            permission = None
         elif job.availability == Availability.AUTHENTICATION:
             state, route = State.AUTHENTICATION_REQUIRED, Route.HANDOFF
         elif job.availability == Availability.TEMPORARY:
             state = State.FAILED_RETRYABLE
         review = {"route": route, "employer": job.employer, "role": job.role, "link": target or None,
-                  "reason": reason or capability_reason, "fit": checklist["intelligence"], "handoff": handoff or None}
+                  "reason": reason or capability_reason, "fit": checklist["intelligence"], "handoff": handoff or None,
+                  "availability": job.availability, "link_resolution": link_resolution}
         return review, self.ledger.add(batch, job.key, job.url, permission, level, state, reason or capability_reason, checklist)
 
     def commit_one(self, review: Review, batch: str) -> dict:
@@ -323,7 +376,7 @@ class Axon:
                                                     (application or {}).get("id"), identity))
         return self.detail(identity)
 
-    def commit(self, reviews: list[Review]) -> dict:
+    def commit(self, reviews: list[Review], *, progress=None) -> dict:
         if not 1 <= len(reviews) <= 50 or len({item.id for item in reviews}) != len(reviews):
             raise ValueError("Review between 1 and 50 distinct opportunities per batch")
         for review in reviews:
@@ -332,7 +385,12 @@ class Axon:
                 self._review(item, review)
         with self.store.worker():
             batch = str(uuid4())
-            return {"batch": batch, "items": [self.commit_one(review, batch) for review in reviews]}
+            items = []
+            for index, review in enumerate(reviews):
+                if progress:
+                    progress(30 + index * 60 // len(reviews), f"Reviewing destination {index + 1} of {len(reviews)}")
+                items.append(self.commit_one(review, batch))
+            return {"batch": batch, "items": items}
 
     def outreach(self, identity: str, *, address: str | None = None, documents=()) -> dict:
         from .career_documents import generate
@@ -369,7 +427,10 @@ class Axon:
         address = email_address(address).casefold()
         if address not in proposal.contacts:
             raise Conflict("Use an exact contact stated in the original evidence")
-        if route == Route.EMAIL and not any(address in line.casefold() and EMAIL_APPLY.search(line) for line in proposal.summary.splitlines()):
+        if route == Route.EMAIL and not any(
+            EMAIL_APPLY.search(line) and address in {match[0].casefold() for match in ADDRESS.finditer(line)}
+            for line in proposal.summary.splitlines()
+        ):
             raise Conflict("The application instructions do not identify this exact recipient")
         category = {Route.EMAIL: "email-application", Route.OUTREACH: "recruiter", Route.REFERRAL: "referral"}[route]
         liaison = Liaison(self.store)

@@ -9,7 +9,7 @@ from urllib.parse import urljoin, urlsplit
 
 from playwright.sync_api import Browser, Error as BrowserError, Locator, Page, StorageState, sync_playwright
 
-from .applicant_ledger import ApplicantLedger, FINAL
+from .applicant_ledger import ApplicantLedger, EXECUTION_BLOCKED
 from .applicant_network import BrowserBridge, BrowserTransport, pinned_browser_transport
 from .applicant_policy import BrowserBlocked, BrowserIntervention, BrowserManifest, BrowserPermission, FieldPlan
 from .browser import Intervention
@@ -135,7 +135,8 @@ class NativeOperator:
         if self.fault:
             self.fault(when)
 
-    def work(self, *, batch: str | None = None, app: str | None = None, stage: str = "inspect") -> list[dict]:
+    def work(self, *, batch: str | None = None, app: str | None = None, stage: str = "inspect",
+             expected_digest: str | None = None) -> list[dict]:
         if stage not in {"inspect", "fill", "submit"}:
             raise ValueError("Unknown browser stage")
         with self.ledger.store.worker():
@@ -143,7 +144,7 @@ class NativeOperator:
             rows = self.ledger.rows(batch, app)
             if not rows:
                 raise BrowserBlocked("Choose an existing applicant batch or ID")
-            active = [row for row in rows if row["permission"] and row["state"] not in FINAL and row["reason"] != "owner-paused"]
+            active = [row for row in rows if row["permission"] and row["state"] not in EXECUTION_BLOCKED and row["reason"] != "owner-paused"]
             if active and not self.ledger.store.stopped():
                 with sync_playwright() as playwright:
                     browser: Browser | None = None
@@ -156,13 +157,13 @@ class NativeOperator:
                                                                        timeout=15000, args=["--disable-quic", "--dns-prefetch-disable",
                                                                            "--host-resolver-rules=MAP * ~NOTFOUND",
                                                                            "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"])
-                            self._one(browser, row["id"], stage)
+                            self._one(browser, row["id"], stage, expected_digest=expected_digest)
                     finally:
                         if browser and browser.is_connected():
                             browser.close()
             return [self.ledger.report(row["id"]) for row in rows]
 
-    def _one(self, browser: Browser, app: str, stage: str) -> None:
+    def _one(self, browser: Browser, app: str, stage: str, *, expected_digest: str | None = None) -> None:
         bridge = None
 
         def checkpoint(name: str, next_action: str, requires: str) -> None:
@@ -193,7 +194,9 @@ class NativeOperator:
                 previous = self.ledger.get(app)["digest"]
                 self.ledger.save(app, manifest)
                 checkpoint("manifest-review", "resolve-missing-fields" if manifest.unresolved else "review-current-manifest", "owner-approval")
-                if stage == "inspect" or previous != manifest.digest() or stage == "submit" and manifest.unresolved:
+                if (stage == "inspect" or previous != manifest.digest()
+                        or expected_digest is not None and expected_digest != manifest.digest()
+                        or stage == "submit" and manifest.unresolved):
                     self._hold(page)
                     return
                 self.ledger.confirm_fill(app, manifest, submit=stage == "submit")

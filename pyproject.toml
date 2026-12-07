@@ -23,7 +23,7 @@ hermes = "hermes.cli:main"
 include = ["hermes*"]
 
 [tool.setuptools.package-data]
-hermes = ["axon_winocr.ps1"]
+hermes = ["axon_winocr.ps1", "nexus_ui/index.html", "nexus_ui/assets/*.js", "nexus_ui/assets/*.css"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

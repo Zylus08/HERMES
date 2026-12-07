@@ -1,6 +1,6 @@
 # HERMES
 
-HERMES is a Windows-first, local career application engine by Saksham Mishra. Use `applicant intake` to resolve links, prepare a local checklist and choose between guarded Chromium assistance and manual handoff. Chromium generated independently verified requests in a separate local test application. The M4.6 static transport remains available as a separate authorized integration. Automated execution on a genuine site requires a permitted and verified applicant workflow and exact owner consent.
+HERMES is a Windows-first, local career application engine by Saksham Mishra. Mission Control lets you review mixed opportunity sources, prepare applications and outreach, and track recruitment outcomes from your browser. Guarded Chromium assistance and external communication require the corresponding permission and exact owner approval.
 
 ## Installation
 
@@ -13,7 +13,15 @@ py -3.12 -m venv .venv
 
 If `py -3.12` is unavailable and `python --version` reports 3.12, use `python -m venv .venv`. Chrome is the default. Pass `--channel msedge` before the command to use Edge. For Playwright-managed Chromium, install it with `python -m playwright install chromium` from the virtual environment and use `--channel chromium`.
 
-## Run the first workflow
+## Launch Mission Control
+
+~~~powershell
+.\start-hermes.ps1
+~~~
+
+See the [owner quick-start and recovery guide](docs/NEXUS.md) and the [AXON intake and browser capture guide](docs/AXON.md).
+
+## Run the CLI fixture workflow
 
 ```powershell
 New-Item -ItemType Directory -Force .hermes | Out-Null

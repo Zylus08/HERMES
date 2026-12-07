@@ -145,7 +145,7 @@ class Hunter:
         return f"m8:feed:{employer.id}:{sha256(source.key.encode())[:24]}"
 
     def _posting_board(self, job: Job) -> Employer | None:
-        proof = official(job.url)
+        proof = official(job.url) if job.url else None
         if not proof or proof[1] != job.key:
             return None
         board, _ = posting_path(job.url, proof[2])
@@ -362,7 +362,8 @@ class Hunter:
                                             **self.company(row.id, refresh=refresh)} for row in related[:6]]
         return result
 
-    def alternatives(self, app: str, *, include_related: bool = False, only_alternatives: bool = True) -> dict:
+    def alternatives(self, app: str, *, include_related: bool = False, only_alternatives: bool = True,
+                     also_when_open: bool = False) -> dict:
         review = self.ledger.review(app)
         plan = review["checklist"]
         if not plan.get("posting"):
@@ -372,7 +373,7 @@ class Hunter:
         origin = {"application": app, "availability": job.availability, "eligibility": fit.eligibility,
                   "requirements": [row.model_dump(mode="json") for row in fit.requirements if row.outcome != Outcome.SATISFIED], "handoff": plan["handoff_url"]}
         employer, proof = self.resolve(job.employer, job=job)
-        if job.availability not in {Availability.CLOSED, Availability.INACCESSIBLE} and fit.eligibility != Outcome.NOT_SATISFIED:
+        if not also_when_open and job.availability not in {Availability.CLOSED, Availability.INACCESSIBLE} and fit.eligibility != Outcome.NOT_SATISFIED:
             email = _email_call(job, employer) if employer else None
             disposition = ("email-application-review" if email else "manual-handoff" if review["application"]["level"] in {Level.L0, Level.L1}
                       else "prepare-original")

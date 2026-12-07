@@ -200,6 +200,8 @@ def _operation(source: Source, offset: int = 0) -> str:
 
 
 def source_matches(source: Source, url: str) -> bool:
+    if not url:
+        return False
     direct = official(url)
     if source.kind in {"greenhouse", "lever", "ashby"}:
         return bool(direct and direct[1].rsplit(":", 1)[0] == source.key)

@@ -18,6 +18,7 @@ SESSION_PREFIX = "m47-session:"
 FINAL = {
     State.SUBMISSION_VERIFIED, State.SUBMITTED_UNVERIFIED, State.SUBMISSION_AMBIGUOUS, State.SUBMISSION_IN_PROGRESS, State.CANCELLED,
 }
+EXECUTION_BLOCKED = FINAL | {State.CLOSED, State.INELIGIBLE}
 SCHEMA = (
     "CREATE TABLE IF NOT EXISTS browser_permissions(id TEXT PRIMARY KEY, job_key TEXT UNIQUE, record BLOB NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)",
     """CREATE TABLE IF NOT EXISTS applicant_jobs(id TEXT PRIMARY KEY, batch TEXT NOT NULL, canonical TEXT UNIQUE NOT NULL, url TEXT NOT NULL,
@@ -191,7 +192,7 @@ class ApplicantLedger:
     def approve(self, app: str, digest: str, *, submit: bool) -> None:
         with self.store.connect(write=True) as db:
             row = db.execute("SELECT * FROM applicant_jobs WHERE id=?", (app,)).fetchone()
-            if not row or row["state"] in FINAL or row["reason"] == "owner-paused" or not row["draft"] or row["digest"] != digest or not digest:
+            if not row or row["state"] in EXECUTION_BLOCKED or row["reason"] == "owner-paused" or not row["draft"] or row["digest"] != digest or not digest:
                 raise BrowserBlocked("Approval requires the exact current, reviewed browser manifest")
             manifest = BrowserManifest.model_validate_json(unseal(row["draft"]))
             permission = self._permission(db, row["permission"])
@@ -202,6 +203,7 @@ class ApplicantLedger:
             # Setting fill consent after submit consent intentionally narrows the grant.
             db.execute("INSERT OR REPLACE INTO applicant_grants VALUES(?,?,?,?,?)", (app, digest, submit, now.isoformat(),
                          min(permission.expires_at, now + timedelta(minutes=30)).isoformat()))
+            self._grant(db, app, manifest, submit=submit)
 
     def revoke_grant(self, app: str) -> None:
         with self.store.connect(write=True) as db:
@@ -210,16 +212,39 @@ class ApplicantLedger:
     def pause(self, app: str, enabled: bool) -> None:
         with self.store.connect(write=True) as db:
             row = db.execute("SELECT state FROM applicant_jobs WHERE id=?", (app,)).fetchone()
-            if not row or row["state"] in FINAL:
+            if not row or row["state"] in EXECUTION_BLOCKED:
                 raise BrowserBlocked("A completed or admitted app cannot be paused or resumed")
             db.execute("DELETE FROM applicant_grants WHERE app=?", (app,))
             self._move(db, app, State.BLOCKED if enabled else State.QUEUED, "owner-paused" if enabled else "owner-resumed-prepare-again")
+
+    def cancel(self, app: str) -> None:
+        with self.store.connect(write=True) as db:
+            row = db.execute("SELECT state FROM applicant_jobs WHERE id=?", (app,)).fetchone()
+            if not row or row["state"] in FINAL:
+                raise BrowserBlocked("An admitted or completed application cannot be cancelled")
+            db.execute("DELETE FROM applicant_grants WHERE app=?", (app,))
+            self._move(db, app, State.CANCELLED, "owner-cancelled")
+
+    def authorization(self, app: str) -> dict:
+        with self.store.connect() as db:
+            row = db.execute("SELECT draft FROM applicant_jobs WHERE id=?", (app,)).fetchone()
+            if not row or not row["draft"]:
+                return {"fill": False, "submit": False}
+            manifest = BrowserManifest.model_validate_json(unseal(row["draft"]))
+            allowed = {"fill": False, "submit": False}
+            for operation in allowed:
+                try:
+                    self._grant(db, app, manifest, submit=operation == "submit")
+                    allowed[operation] = True
+                except BrowserBlocked:
+                    pass
+            return allowed
 
     def _grant(self, db, app: str, manifest: BrowserManifest, *, submit: bool) -> BrowserPermission:
         row = db.execute("SELECT * FROM applicant_jobs WHERE id=?", (app,)).fetchone()
         grant = db.execute("SELECT * FROM applicant_grants WHERE app=?", (app,)).fetchone()
         record = db.execute("SELECT revision,data FROM profiles WHERE synthetic=0 ORDER BY revision DESC LIMIT 1").fetchone()
-        if (self.store._stopped(db) or not row or row["state"] in FINAL or not grant or row["digest"] != manifest.digest()
+        if (self.store._stopped(db) or not row or row["state"] in EXECUTION_BLOCKED or not grant or row["digest"] != manifest.digest()
                 or grant["digest"] != manifest.digest() or datetime.fromisoformat(grant["expires"]) <= utcnow()
                 or not record or record["revision"] != manifest.revision or (submit and (not grant["submit"] or bool(manifest.unresolved)))):
             raise BrowserBlocked("Current owner approval is required for this exact browser action plan")
