@@ -24,7 +24,7 @@ from .models import Availability, Job, Model, State, utcnow
 from .portal_catalog import recognize
 from .resolver import HTTPResult, Resolution, official, request_public, resolve, sanitize
 from .security import MOCK_HOST, RemoteUnavailable, UnsafeURL, seal, sha256, unseal
-from .store import Conflict, Store
+from .store import Conflict, ReadProjection, Store
 
 MAX_UPLOAD = 8 * 1024 * 1024
 SCHEMA = (
@@ -107,6 +107,7 @@ class Axon:
     def __init__(self, store: Store, *, resolver=protected_resolution, lookup=None):
         self.store = store
         self.ledger = ApplicantLedger(store)
+        self.search_projection = ReadProjection()
         self.resolver = resolver
         self.lookup = lookup or (lambda platform, url: ADAPTERS[platform].lookup(url))
         with store.connect(write=True) as db:
@@ -192,6 +193,24 @@ class Axon:
             raise Conflict("Opportunity does not exist")
         return self._detail(row)
 
+    @staticmethod
+    def _search_card(plan, review, meta):
+        proposal = _decode(plan)
+        reviewed = _decode(review) if review else {}
+        title = {**proposal, **reviewed}
+        fit = reviewed.get("fit", {})
+        return {
+            "fingerprint": " ".join(str(title.get(field, "")) for field in ("employer", "role", "route", "links")).casefold(),
+            "employer": title["employer"], "role": title["role"], "route": title["route"],
+            "employment": " ".join(e["value"] for e in proposal["evidence"] if e["field"] == "employment"),
+            "location": " ".join(e["value"] for e in proposal["evidence"] if e["field"] == "location"),
+            "source": _decode(meta)["kind"], "availability": reviewed.get("availability"),
+            "eligibility": fit.get("eligibility"), "compatibility": fit.get("compatibility"),
+            "profile_revision": reviewed.get("profile_revision"), "fact_ids": tuple(fit.get("supporting_facts", ())),
+            "deadline": min((entry["due"] or entry["date_only"] for entry in proposal["deadlines"]
+                             if entry["due"] or entry["date_only"]), default=""),
+        }
+
     def list(self, *, route: Route | None = None, query: str = "", offset: int = 0, limit: int = 50,
              filters: dict | None = None, sort: str = "latest", awaiting: bool = False) -> dict:
         filters = filters or {}
@@ -201,44 +220,45 @@ class Axon:
             raise ValueError("Enter a numeric minimum compatibility score") from exc
         if "minimum" in filters and not 0 <= minimum <= 100:
             raise ValueError("Minimum compatibility must be between 0 and 100")
+        profile = self.store.profile()
+        current_facts = {str(item.id) for item in profile.facts if item.current()}
+        needle = query.casefold().strip()
         with self.store.connect() as db:
             rows = db.execute("""SELECT o.*,s.meta,s.created,j.level,j.state FROM axon_opportunities o JOIN axon_sources s ON s.id=o.source
                 LEFT JOIN applicant_jobs j ON j.id=o.application WHERE (? IS NULL OR o.route=?)
                 AND (NOT ? OR o.review IS NULL) ORDER BY s.created DESC,o.source_position""", (route, route, awaiting))
             items = []
-            needle = query.casefold().strip()
             for row in rows:
-                item = self._detail(row)
-                proposal = item["proposal"]
-                reviewed = item["reviewed"] or {}
-                title = {**proposal, **reviewed}
-                if needle and needle not in " ".join(str(title.get(field, "")) for field in ("employer", "role", "route", "links")).casefold():
+                card = self.search_projection.get(row["id"], (row["plan"], row["review"], row["meta"]), self._search_card)
+                if needle and needle not in card["fingerprint"]:
                     continue
-                kind = _decode(row["meta"])["kind"]
-                fit = reviewed.get("fit", {})
-                deadline = min((entry["due"] or entry["date_only"] for entry in proposal["deadlines"]
-                                if entry["due"] or entry["date_only"]), default="")
-                values = {"employer": title["employer"], "role": title["role"],
-                          "employment": " ".join(e["value"] for e in proposal["evidence"] if e["field"] == "employment"),
-                          "location": " ".join(e["value"] for e in proposal["evidence"] if e["field"] == "location"),
-                          "source": kind, "availability": (reviewed.get("availability") or row["state"] or title["route"]),
-                          "eligibility": fit.get("eligibility"), "capability": row["level"], "deadline": deadline,
-                          "imported": row["created"], "review": "reviewed" if reviewed else "pending"}
+                current = card["profile_revision"] == profile.revision and current_facts.issuperset(card["fact_ids"])
+                values = {key: card[key] for key in ("employer", "role", "employment", "location", "source", "deadline")}
+                values.update(availability=card["availability"] or row["state"] or card["route"],
+                              eligibility=card["eligibility"] if current else None, capability=row["level"],
+                              imported=row["created"], review="reviewed" if row["review"] else "pending")
                 if any(value.casefold() not in str(values.get(field) or "").casefold()
                        for field, value in filters.items() if field != "minimum"):
                     continue
-                score = fit.get("compatibility")
+                score = card["compatibility"] if current else None
                 if "minimum" in filters and (score is None or score < minimum):
                     continue
-                items.append({**item, "metadata": values, "compatibility": score,
-                              "proposal": {key: value for key, value in proposal.items() if key not in {"summary", "evidence"}}})
+                items.append((row, values, score, current))
         if sort == "oldest":
-            items.sort(key=lambda item: item["metadata"]["imported"])
+            items.sort(key=lambda item: item[1]["imported"])
         elif sort in {"employer", "deadline"}:
-            items.sort(key=lambda item: (item["metadata"][sort] or "~").casefold())
+            items.sort(key=lambda item: (item[1][sort] or "~").casefold())
         elif sort == "compatibility":
-            items.sort(key=lambda item: -(item["compatibility"] if item["compatibility"] is not None else -1))
-        return {"total": len(items), "items": items[offset:offset + limit]}
+            items.sort(key=lambda item: -(item[2] if item[2] is not None else -1))
+        page = []
+        for row, values, score, current in items[offset:offset + limit]:
+            item = self._detail(row)
+            for field in ("summary", "evidence"):
+                item["proposal"].pop(field, None)
+            if not current and item["reviewed"]:
+                item["reviewed"].pop("fit", None)
+            page.append({**item, "metadata": values, "compatibility": score})
+        return {"total": len(items), "items": page}
 
     def _review(self, item: dict, review: Review) -> tuple[Proposal, str | None]:
         proposal = Proposal.model_validate(item["proposal"])
@@ -371,7 +391,8 @@ class Axon:
             state = State.FAILED_RETRYABLE
         review = {"route": route, "employer": job.employer, "role": job.role, "link": target or None,
                   "reason": reason or capability_reason, "fit": checklist["intelligence"], "handoff": handoff or None,
-                  "availability": job.availability, "link_resolution": link_resolution, "association": association}
+                  "availability": job.availability, "link_resolution": link_resolution, "association": association,
+                  "profile_revision": owner.revision}
         return review, self.ledger.add(batch, job.key, job.url, permission, level, state, reason or capability_reason, checklist)
 
     def commit_one(self, review: Review, batch: str) -> dict:

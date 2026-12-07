@@ -1,5 +1,6 @@
 """Read-only dashboard views backed by the HERMES ledgers."""
 
+import json
 from collections import Counter, defaultdict
 from datetime import datetime
 from statistics import median
@@ -8,8 +9,9 @@ from . import gmail, knowledge, screening
 from .axon_extract import Route
 from .models import State, utcnow
 from .provider_setup import config_for, public_config
-from .security import sha256
+from .security import sha256, unseal
 from .sentinel import Lifecycle
+from .store import ReadProjection
 
 
 def rate(count, total):
@@ -20,23 +22,43 @@ class Views:
     def __init__(self, services):
         self.services = services
         self.store = services.store
+        self.application_projection = ReadProjection()
 
-    def applications(self):
-        ledger = self.services.applicant
+    @staticmethod
+    def _application_card(checklist):
+        saved = json.loads(unseal(checklist))
+        job = saved.get("posting") or {}
+        fit = saved.get("intelligence", {})
+        return {"role": job.get("role", ""), "employer": job.get("employer", ""),
+                "fixture": job.get("url", "").startswith("https://mock.hermes.invalid/"),
+                "availability": job.get("availability", "unknown"), "eligibility": fit.get("eligibility"),
+                "compatibility": fit.get("compatibility"), "handoff": saved.get("handoff_url") or None,
+                "profile_revision": saved.get("profile_revision"), "fact_ids": tuple(fit.get("supporting_facts", ()))}
+
+    def applications(self, *, query="", state="", offset=0, limit=None):
+        sql = """SELECT j.id,j.batch,j.canonical,j.url,j.permission,j.level,j.state,j.reason,j.digest,j.checklist,
+                        (SELECT occurred FROM applicant_events WHERE app=j.id ORDER BY occurred DESC LIMIT 1) updated
+                 FROM applicant_jobs j"""
+        state_filter = " WHERE j.state=?" if state else ""
         with self.store.connect() as db:
-            events = {row[0]: row[1] for row in db.execute("SELECT app,MAX(occurred) FROM applicant_events GROUP BY app")}
+            records = db.execute(sql + state_filter + " ORDER BY j.rowid DESC", (state,) if state else ()).fetchall()
+        profile = self.store.profile()
+        current_facts = {str(item.id) for item in profile.facts if item.current()}
+        needle = query.casefold()
         rows = []
-        for row in reversed(ledger.rows()):
-            checklist = ledger.review(row["id"])["checklist"]
-            job = checklist.get("posting") or {}
-            if job.get("url", "").startswith("https://mock.hermes.invalid/"):
+        total = 0
+        for row in records:
+            card = self.application_projection.get(row["id"], (row["checklist"],), self._application_card)
+            if card["fixture"] or needle not in f'{card["employer"]} {card["role"]} {row["state"]}'.casefold():
                 continue
-            fit = checklist.get("intelligence", {})
-            rows.append({**row, "role": job.get("role", ""), "employer": job.get("employer", ""),
-                         "availability": job.get("availability", "unknown"), "eligibility": fit.get("eligibility"),
-                         "compatibility": fit.get("compatibility"), "updated": events.get(row["id"]),
-                         "handoff": checklist.get("handoff_url") or None})
-        return rows
+            if limit is None or offset <= total < offset + limit:
+                item = {key: row[key] for key in row.keys() if key != "checklist"}
+                item.update({key: value for key, value in card.items() if key not in {"fixture", "profile_revision", "fact_ids"}})
+                if card["profile_revision"] != profile.revision or not current_facts.issuperset(card["fact_ids"]):
+                    item.update(eligibility=None, compatibility=None)
+                rows.append(item)
+            total += 1
+        return rows if limit is None else {"items": rows, "total": total}
 
     def deadlines(self):
         service = self.services

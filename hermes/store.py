@@ -1,10 +1,12 @@
 import json
 import sqlite3
 import sys
+from collections import OrderedDict
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
+from threading import Lock
 from typing import Any
 from urllib.parse import urlsplit
 from uuid import UUID, uuid4
@@ -77,6 +79,30 @@ NEXT = {
 
 class Conflict(RuntimeError):
     pass
+
+
+class ReadProjection:
+    """Bounded process-local summaries keyed by the persisted sealed record."""
+
+    def __init__(self, maximum: int = 8192):
+        self.maximum = maximum
+        self.entries = OrderedDict()
+        self.lock = Lock()
+
+    def get(self, identity, blobs, project):
+        version = tuple(sha256(blob) if blob is not None else None for blob in blobs)
+        with self.lock:
+            cached = self.entries.get(identity)
+            if cached and cached[0] == version:
+                self.entries.move_to_end(identity)
+                return cached[1]
+        result = project(*blobs)
+        with self.lock:
+            self.entries[identity] = (version, result)
+            self.entries.move_to_end(identity)
+            if len(self.entries) > self.maximum:
+                self.entries.popitem(last=False)
+        return result
 
 
 class Store:

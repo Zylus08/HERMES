@@ -29,6 +29,8 @@ SCHEMA = (
     """CREATE TABLE IF NOT EXISTS browser_attempts(id TEXT PRIMARY KEY, app TEXT UNIQUE REFERENCES applicant_jobs(id), canonical TEXT UNIQUE,
        destination TEXT NOT NULL, admitted TEXT NOT NULL, evidence BLOB)""",
     "CREATE TABLE IF NOT EXISTS applicant_events(seq INTEGER PRIMARY KEY, app TEXT REFERENCES applicant_jobs(id), state TEXT NOT NULL, reason TEXT NOT NULL, occurred TEXT NOT NULL)",
+    "CREATE INDEX IF NOT EXISTS applicant_events_latest ON applicant_events(app, occurred DESC)",
+    "CREATE INDEX IF NOT EXISTS applicant_jobs_state ON applicant_jobs(state)",
     "CREATE TABLE IF NOT EXISTS applicant_manual(app TEXT PRIMARY KEY REFERENCES applicant_jobs(id), evidence BLOB NOT NULL)",
 )
 

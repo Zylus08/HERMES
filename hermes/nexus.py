@@ -215,9 +215,7 @@ def create_app(store: Store, token: str, *, services: NexusServices | None = Non
     def applications(request: Request, query: str = Query("", max_length=200), offset: int = Query(0, ge=0),
                      state: str = Query("", max_length=80)):
         session(request)
-        rows = [row for row in views.applications() if (not state or state == row["state"])
-                and query.casefold() in f'{row["employer"]} {row["role"]} {row["state"]}'.casefold()]
-        return {"items": rows[offset:offset + 30], "total": len(rows)}
+        return views.applications(query=query, state=state, offset=offset, limit=30)
 
     @app.get("/api/application/{identity}")
     def application(request: Request, identity: UUID):
