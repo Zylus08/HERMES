@@ -1,8 +1,10 @@
 """Source-grounded requirement extraction and conservative compatibility analysis."""
 
 import math
+import operator
 import re
 from collections import defaultdict
+from datetime import date
 from enum import StrEnum
 from typing import Literal
 from uuid import UUID
@@ -15,8 +17,8 @@ from .security import sha256
 
 
 SKILLS = {
-    "python": ("python",), "cplusplus": ("c++", "cpp"), "csharp": ("c#", "c sharp"), "rust": ("rust",), "go": ("golang", "go language"),
-    "java": ("java",), "javascript": ("javascript",), "typescript": ("typescript",), "sql": ("sql",), "postgresql": ("postgresql", "postgres"),
+    "python": ("python",), "cplusplus": ("c++", "cpp"), "csharp": ("c#", "c sharp"), "rust": ("rust",), "go": ("golang", "go language", "go"),
+    "java": ("java",), "kotlin": ("kotlin",), "javascript": ("javascript",), "typescript": ("typescript",), "sql": ("sql",), "postgresql": ("postgresql", "postgres"),
     "mysql": ("mysql",), "pytorch": ("pytorch",), "tensorflow": ("tensorflow",), "jax": ("jax",), "scikit-learn": ("scikit-learn", "sklearn"),
     "numpy": ("numpy",), "pandas": ("pandas",), "cuda": ("cuda",), "linux": ("linux",), "kubernetes": ("kubernetes", "k8s"),
     "docker": ("docker",), "aws": ("aws", "amazon web services"), "azure": ("microsoft azure", "azure"), "gcp": ("gcp", "google cloud"),
@@ -29,19 +31,35 @@ SKILLS = {
 RELATED = {frozenset(pair) for pair in [("tensorflow", "pytorch"), ("tensorflow", "jax"), ("pytorch", "jax"), ("rust", "cplusplus"),
            ("postgresql", "mysql"), ("aws", "azure"), ("azure", "gcp"), ("aws", "gcp"), ("javascript", "typescript"), ("docker", "kubernetes")]}
 HIERARCHY = {"sql": {"postgresql", "mysql"}, "machine-learning": {"pytorch", "tensorflow", "jax", "scikit-learn"}, "hpc": {"cuda"}}
-SKILL_PATTERN = re.compile(r"(?<![\w+])(?:" + "|".join(re.escape(x) for x in sorted((s for values in SKILLS.values() for s in values), key=len, reverse=True)) + r")(?![\w+#-]|\.[\w])", re.I)
+SKILL_PATTERN = re.compile(r"(?<![\w+])(?:" + "|".join(
+    r"(?-i:Go)" if spelling == "go" else re.escape(spelling)
+    for spelling in sorted((word for aliases in SKILLS.values() for word in aliases), key=len, reverse=True)
+) + r")(?![\w+#-]|\.[\w])", re.I)
 SKILL_KEYS = {alias: key for key, aliases in SKILLS.items() for alias in (key, *aliases)}
 DEGREE = r"ph\.?d\.?|doctorate|doctoral degree|master(?:['’]s)?(?: degree)?|m\.?sc\.?|bachelor(?:['’]s)?(?: degree)?|b\.?sc\.?|b\.?tech\.?|associate degree"
 DEGREE_RANK = {"associate": 0, "bachelor": 1, "master": 2, "doctorate": 3}
 YEARS = r"(?P<years>\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:\+\s*|(?:–|-|to)\s*\d{1,2}\s*)?years?\b"
 NUMBERS = {word: i for i, word in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+NUMBER = r"(?:\d{1,2}|" + "|".join(NUMBERS) + r")"
+MONTHS = re.compile(rf"\b(?:(?P<lower>{NUMBER})[ \t]*(?:–|-|to|and)[ \t]*)?(?P<upper>{NUMBER})[ +\-]+months?\b", re.I)
 HEADINGS = re.compile(r"\b(?P<heading>minimum qualifications|required qualifications|requirements|must[- ]haves|essential qualifications|preferred qualifications|desired qualifications|nice to have|responsibilities|research interests)\s*[:\n]", re.I)
-HARD = re.compile(r"\b(?:require[sd]?|must|minimum|mandatory|at least|essential|need to|prerequisite)\b", re.I)
+HARD = re.compile(r"\b(?:require[sd]?|must|minimum|mandatory|at least|essential|need to|prerequisite|"
+                  r"hard (?:condition|requirement)|firm (?:condition|requirement)|restricted to|"
+                  r"exclusively for|only applicants?|(?:are|is) eligible|no more than)\b", re.I)
 SOFT = re.compile(r"\b(?:preferred|desired|desirable|bonus|nice to have|advantage|a plus|helpful|optional|beneficial)\b", re.I)
 DISCLAIMER = re.compile(r"\b(?:no experience required|not required|no degree required|degree is not required|(?:do|does|did) not require|or equivalent experience)\b", re.I)
-SEPARATORS = re.compile(r"\n|;|(?<=[.!?])\s+(?=[A-Z])")
+SEPARATORS = re.compile(r"\n|;|(?<=[.!?])\s+(?=[A-Z])|,\s+(?=(?i:(?:a |an )?(?:" + DEGREE + r"))\b)")
 EMPLOYMENT = r"full[- ]time|part[- ]time|internship|contract|apprenticeship|temporary"
 DOCUMENT = re.compile(r"\b(?:curriculum vitae|cover letter|academic transcript|transcripts?|writing sample|research statement|portfolio|r[eé]sum[eé]|cv|references)\b", re.I)
+COMPARISON = {
+    "exact": operator.eq, "not": operator.ne, "minimum": operator.ge, "maximum": operator.le,
+    "after": operator.gt, "before": operator.lt, "by": operator.le, "since": operator.ge,
+}
+SIMPLE_BOUND = re.compile(r"\b(?:" + "|".join((
+    "at most", "no more than", "up to", "a maximum of", "less than", "under", "more than",
+    "greater than", "over", "exactly", "exact", "equal to",
+)) + r")\b", re.I)
+CONDITIONAL = re.compile(r"\b(?:unless|except (?:for|if|when)|if and only if|only if|conditional on|provided that)\b", re.I)
 
 
 class Outcome(StrEnum):
@@ -59,7 +77,8 @@ class Criterion(Model):
     end: int
     confidence: float = 1
     uncertainty: str = ""
-    comparison: Literal["exact", "minimum", "after", "before", "by", "since", "range", "any"] = "exact"
+    comparison: Literal["exact", "not", "minimum", "maximum", "after", "before", "by", "since",
+                        "range", "exclusive-range", "any"] = "exact"
 
 
 class JobAnalysis(Model):
@@ -108,6 +127,30 @@ def _number(text: str) -> int:
     return int(text) if text.isdecimal() else NUMBERS[text.casefold()]
 
 
+def _bound(phrase: str) -> str:
+    marker = SIMPLE_BOUND.search(phrase)
+    if not marker:
+        return "minimum"
+    term = marker[0].casefold()
+    if term in {"at most", "no more than", "up to", "a maximum of"}:
+        return "maximum"
+    if term in {"less than", "under"}:
+        return "before"
+    if term in {"more than", "greater than", "over"}:
+        return "after"
+    return "exact"
+
+
+def _compare(actual, value, comparison):
+    if comparison == "any" and isinstance(value, tuple):
+        return actual in value
+    if comparison in {"range", "exclusive-range"} and isinstance(value, tuple) and len(value) == 2:
+        lower, upper = sorted(value)
+        return lower <= actual <= upper if comparison == "range" else lower < actual < upper
+    predicate = COMPARISON.get(comparison)
+    return predicate(actual, value) if predicate else None
+
+
 def _segments(text: str):
     context = "information"
     ends = [(match.start(), match.end(), match["heading"]) for match in HEADINGS.finditer(text)]
@@ -142,8 +185,14 @@ def extract(job: Job, provider: ClassifierProvider | None = None) -> JobAnalysis
             priority = "information"
         before = len(criteria)
 
+        condition = bool(CONDITIONAL.search(phrase))
+        cross_type_alternative = bool(re.search(r"\bor\b", phrase, re.I) and re.search(DEGREE, phrase, re.I)
+                                      and re.search(r"\b(?:experience|employment|professional)\b", phrase, re.I))
+
         def add(category: str, value: FactValue, force=None, uncertainty="", comparison="exact") -> None:
             level = force or priority
+            if level == "hard" and (condition or cross_type_alternative):
+                uncertainty = uncertainty or "A conditional requirement or exception needs owner review"
             key = (category, value, level, comparison)
             if key not in seen:
                 seen.add(key)
@@ -167,37 +216,56 @@ def extract(job: Job, provider: ClassifierProvider | None = None) -> JobAnalysis
             discipline = re.search(r"^of (.{1,80}) experience\b", tail)
             focused = re.search(r"years?\s+(?:of\s+)?(?:professional\s+)?experience\s+(?:with|in|using)\b", phrase, re.I) or (
                 discipline is not None and discipline[1] not in {"relevant", "professional", "industry", "work", "relevant professional"})
-            add("experience", _number(years["years"]), uncertainty="Experience in a particular discipline needs evidence" if focused else "", comparison="minimum")
-        if re.search(r"graduat|class of", phrase, re.I):
+            boundary = _bound(phrase[:years.end()])
+            range_end = re.search(r"(?:–|-|to)\s*(\d{1,2})", years[0])
+            values = (str(_number(years["years"])), range_end[1]) if range_end else _number(years["years"])
+            add("experience", values, uncertainty="Experience in a particular discipline needs evidence" if focused else "",
+                comparison="range" if range_end else boundary)
+        if re.search(r"\b(?:graduat\w*|class of|finished (?:their |your |a )?degree|completed (?:their |your |a )?degree)\b", phrase, re.I):
             dates = tuple(re.findall(r"\b(?:19|20)\d{2}\b", phrase))
             if dates:
                 constraint = re.search(r"\b(after|before|by|since)\s+(?:19|20)\d{2}\b", phrase, re.I)
                 ranged = bool(re.search(r"\b(?:between|through|to)\b|\d\s*[–-]\s*\d", phrase, re.I))
-                operator = constraint[1].casefold() if len(dates) == 1 and constraint else "range" if len(dates) == 2 and ranged else "any"
-                add("graduation_year", dates, uncertainty="Year boundary needs interpretation" if len(dates) > 2 else "", comparison=operator)
-        duration = re.search(r"\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[ -]+months?\b", phrase, re.I)
+                comparison = constraint[1].casefold() if len(dates) == 1 and constraint else "range" if len(dates) == 2 and ranged else "any"
+                if comparison == "range" and re.search(r"\bexclusive(?:ly)?\b", phrase, re.I):
+                    comparison = "exclusive-range"
+                if len(dates) == 1 and re.search(r"\b(?:excluding|except for|must not graduate in)\b", phrase, re.I):
+                    comparison = "not"
+                add("graduation_year", dates, uncertainty="Year boundary needs interpretation" if len(dates) > 2 else "", comparison=comparison)
+        duration = MONTHS.search(phrase)
         if duration and re.search(r"intern|contract|availability|available|commit", phrase, re.I):
-            timing = re.search(r"\b(?:exact(?:ly)?|fixed|calendar dates)\b", phrase, re.I)
-            add("duration_months", _number(duration[1]), comparison="minimum",
-                uncertainty="An exact duration or calendar commitment requires review" if timing else "")
+            exact = re.search(r"\b(?:exact(?:ly)?|fixed|calendar dates)\b", phrase, re.I)
+            lower, upper = duration["lower"], _number(duration["upper"])
+            operator_name = "exact" if exact else _bound(phrase)
+            if lower:
+                exclusive = re.search(r"\bexclusive(?:ly)?\b", phrase, re.I)
+                add("duration_months", (str(_number(lower)), str(upper)), comparison="exclusive-range" if exclusive else "range")
+            else:
+                add("duration_months", upper, comparison=operator_name)
+        start = re.search(r"\b(?:start|commence|begin)\s+(on|by|before|after|since)\s+(\d{4}-\d{2}-\d{2})\b", phrase, re.I)
+        if start and re.search(r"\b(?:available|availability|work|internship|contract|must|require[sd]?)\b", phrase, re.I):
+            add("start_date", start[2], comparison="exact" if start[1].casefold() == "on" else start[1].casefold())
         employment = re.search(r"\b(" + EMPLOYMENT + r")\b", phrase, re.I)
         if employment:
             term = re.sub(r"\s+", "-", employment[1].casefold())
-            add("employment_type", term, "information" if duration and term == "internship" or DOCUMENT.search(phrase) else None)
+            add("employment_type", term, "information" if duration or start or DOCUMENT.search(phrase) else None)
         location = re.search(r"\b(?:location\s*[:–-]|based in|onsite in|on-site in|work in|located in|reside in)\s+([A-Z][\w .'-]{1,45}?)(?=\s+\b(?:is|and|with|at least|required|preferred|must|only)\b|[,.(]|$)", phrase, re.I)
         if location and not re.search(r"(?:authorized to|right to)\s*$", phrase[:location.start()], re.I):
             ambiguous = re.search(r"\bor\b", location[1], re.I)
             add("location", location[1].strip().strip(".").casefold(), uncertainty="Candidate location alternatives need review" if ambiguous else "")
         mode = re.search(r"\b(remote|hybrid|on[- ]?site)\b", phrase, re.I)
         if mode:
+            negated = re.search(r"\b(?:not|no)\s+$", phrase[:mode.start()], re.I)
             add("work_mode", mode[1].casefold().replace("on-site", "onsite").replace("on site", "onsite"),
+                comparison="not" if negated else "exact",
                 uncertainty="Multiple work modes mentioned" if len(re.findall(r"\b(?:remote|hybrid|on[- ]?site)\b", phrase, re.I)) > 1 else "")
-        auth = re.search(r"\b(?:authorized to work|work authorization|right to work|no visa sponsorship|without sponsorship|sponsorship unavailable)\b", phrase, re.I)
+        auth = re.search(r"\b(?:authorized to work|work authorization|right to work|no visa sponsorship|without sponsorship|"
+                         r"sponsorship (?:is )?unavailable|must not require (?:visa )?sponsorship)\b", phrase, re.I)
         if auth:
             country = re.search(r"\b(?:in|for)\s+(?:the\s+)?(U\.?S\.?A?|United States|UK|United Kingdom|Canada|India|Germany|Australia)(?!\w)", phrase, re.I)
             normalized = country[1].casefold().replace(".", "") if country else ""
             normalized = {"us": "united states", "usa": "united states", "uk": "united kingdom"}.get(normalized, normalized)
-            no_sponsor = bool(re.search(r"\b(?:without sponsorship|no visa sponsorship|sponsorship unavailable)\b", phrase, re.I))
+            no_sponsor = bool(re.search(r"\b(?:without sponsorship|no visa sponsorship|sponsorship (?:is )?unavailable|must not require (?:visa )?sponsorship)\b", phrase, re.I))
             add("work_authorization", (normalized, "no-sponsorship" if no_sponsor else "authorized"),
                 uncertainty="Jurisdiction absent" if not normalized else "")
         if re.search(r"deadline|apply by|applications close", phrase, re.I):
@@ -214,7 +282,8 @@ def extract(job: Job, provider: ClassifierProvider | None = None) -> JobAnalysis
                 add("skill_any", skills, uncertainty=uncertain, comparison="any")
             else:
                 for skill in skills:
-                    add("skill", skill, uncertainty="An alternative qualification needs review" if re.search(r"\bor\b", phrase, re.I) else "")
+                    add("skill", skill, uncertainty="An alternative or negated qualification needs review"
+                        if re.search(r"\b(?:or|must not|excluding)\b", phrase, re.I) else "")
         if len(criteria) == before and priority == "hard" and 3 <= len(phrase.split()) <= 45:
             add("unclassified", phrase, uncertainty="Explicit constraint needs owner interpretation")
             label = phrase.rstrip(".!?").strip()
@@ -296,9 +365,9 @@ def _decision(item: Criterion, facts: dict[str, Fact], skills: dict[str, set[UUI
         fact = facts.get("education.graduation_year") or facts.get("education.graduation")
         if fact and re.fullmatch(r"\d{4}(?:-\d{2}-\d{2})?", str(fact.value)):
             year = str(fact.value)[:4]
-            matched = {"range": min(value) <= year <= max(value), "after": year > value[0], "before": year < value[0],
-                       "by": year <= value[0], "since": year >= value[0]}.get(item.comparison, year in value)
-            return result(Outcome.SATISFIED if matched else Outcome.NOT_SATISFIED, "Compared verified graduation year", (fact.id,), float(matched))
+            matched = _compare(year, value if len(value) != 1 or item.comparison == "any" else value[0], item.comparison)
+            if matched is not None:
+                return result(Outcome.SATISFIED if matched else Outcome.NOT_SATISFIED, "Compared verified graduation year", (fact.id,), float(matched))
     if name == "work_authorization" and isinstance(value, tuple) and len(value) == 2:
         key = "work_authorization." + value[0].replace(" ", "-")
         if value[1] == "no-sponsorship":
@@ -307,15 +376,26 @@ def _decision(item: Criterion, facts: dict[str, Fact], skills: dict[str, set[UUI
         if actual and type(actual.value) is bool:
             return result(Outcome.SATISFIED if actual.value else Outcome.NOT_SATISFIED, "Compared an explicit owner-verified authorization fact", (actual.id,), float(actual.value))
     key_by_category = {"experience": "experience.years", "duration_months": "availability.duration_months", "location": "availability.location",
-                       "work_mode": "availability.work_mode", "employment_type": "availability.employment_type"}
-    fact = facts.get(key_by_category.get(name, ""))
+                       "work_mode": "availability.work_mode", "employment_type": "availability.employment_type",
+                       "start_date": "availability.start_date"}
+    key = "availability.exact_duration_months" if name == "duration_months" and item.comparison != "minimum" else key_by_category.get(name, "")
+    fact = facts.get(key)
     if fact:
         satisfied: bool | None = None
-        if name in {"experience", "duration_months"} and type(fact.value) in {int, float} and type(value) in {int, float}:
-            satisfied = float(str(fact.value)) >= float(str(value))
+        if name in {"experience", "duration_months"} and type(fact.value) in {int, float}:
+            target = tuple(map(float, value)) if isinstance(value, tuple) else float(value) if type(value) in {int, float} else None
+            if target is not None:
+                satisfied = _compare(float(fact.value), target, item.comparison)
+        elif name == "start_date" and isinstance(value, str) and isinstance(fact.value, str):
+            try:
+                satisfied = _compare(date.fromisoformat(fact.value), date.fromisoformat(value), item.comparison)
+            except ValueError:
+                pass
         elif isinstance(value, str) and isinstance(fact.value, (str, tuple)):
             offered = (fact.value,) if isinstance(fact.value, str) else fact.value
             satisfied = value.casefold().replace("on-site", "onsite") in {part.casefold().replace("on-site", "onsite") for part in offered}
+            if item.comparison == "not":
+                satisfied = None if satisfied and len(set(offered)) > 1 else not satisfied
         if satisfied is not None:
             return result(Outcome.SATISFIED if satisfied else Outcome.NOT_SATISFIED, "Compared explicitly verified candidate evidence", (fact.id,), float(satisfied))
     if name == "document" and value in {"résumé", "resume", "cv", "curriculum vitae"} and profile.resumes:

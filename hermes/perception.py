@@ -12,7 +12,7 @@ from .models import Model
 
 MAX_CONTROLS = 100
 SAFE_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_.\[\]-]{0,95}\Z")
-REVIEW_WORDS = re.compile(r"\b(attest\w*|certif\w*|consent|perjury|demographic\w*|gender|race|ethnicity|disabilit\w*|veteran|password|passcode|captcha|mfa|social security|sponsorship|work authorization|salary|compensation)\b", re.I)
+REVIEW_WORDS = re.compile(r"\b(attest\w*|certif(?:y|ies|ied|ying)|certification of (?:truth|accuracy|compliance)|consent|perjury|demographic\w*|gender|race|ethnicity|disabilit\w*|veteran|password|passcode|captcha|mfa|social security|sponsorship|work authorization|salary|compensation)\b", re.I)
 
 
 class Option(Model):
