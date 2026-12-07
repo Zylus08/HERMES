@@ -170,58 +170,66 @@ class Sentinel:
                 db.execute(command)
         self.applicant, self.live = ApplicantLedger(store), LiveLedger(store)
 
-    def targets(self) -> list[Target]:
+    def targets(self, *, identity: str | None = None) -> list[Target]:
         from .opportunity_sources import Employer, source_matches
 
+        entries = (self.store.private_settings("m7:target:") if identity is None
+                   else (self.store.private_setting("m7:target:" + identity),))
+        records = {target.id: target for value in entries if value is not None and (target := Target.model_validate(value))}
+        if identity is not None and identity in records:
+            return [records[identity]]
         employers = [Employer.model_validate(value) for value in self.store.private_settings("m8:employer:")]
-        records = {target.id: target for value in self.store.private_settings("m7:target:") if (target := Target.model_validate(value))}
         with self.store.connect() as db:
             mail_applications = {}
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='mail_attempts'").fetchone():
-                mail_applications = {row["app"]: row["admitted"] for row in db.execute("""SELECT o.app,MAX(a.admitted) AS admitted
-                    FROM mail_attempts a JOIN mail_outbox o ON o.id=a.outbox WHERE o.kind='email-application' GROUP BY o.app""")}
+                mail_applications = {row["app"]: row["admitted"] for row in db.execute(
+                    """SELECT o.app,MAX(a.admitted) AS admitted FROM mail_attempts a
+                       JOIN mail_outbox o ON o.id=a.outbox WHERE o.kind='email-application'
+                       AND (? IS NULL OR o.app=?) GROUP BY o.app""", (identity, identity))}
         applicant = self.applicant
-        for row in applicant.rows():
-            identity = row["id"]
-            if identity in records:
+        for row in applicant.rows(app=identity):
+            app = row["id"]
+            if app in records:
                 continue
-            data = applicant.review(identity)["checklist"]
+            data = applicant.review(app)["checklist"]
             if not data.get("posting"):
                 continue
             job = Job.model_validate(data["posting"])
             matches = [employer for employer in employers if any(source_matches(source, job.url) for source in employer.sources if source.kind != "careers") or (
                 job.employer.casefold() == employer.name.casefold() and urlsplit(job.url).hostname in {urlsplit(employer.website).hostname, urlsplit(employer.careers).hostname})]
             domains = matches[0].recruiting_domains if len(matches) == 1 else ()
-            report = applicant.report(identity)
+            report = applicant.report(app)
             receipt = (report.get("evidence") or {}).get("reference")
             owner_ref = (report.get("owner_evidence") or {}).get("reference")
             identifiers = tuple(filter(None, [job.key.rsplit(":", 1)[-1] if ":" in job.key and not job.key.startswith("https:") else None, receipt, owner_ref]))
-            attempted = (report.get("attempt") or {}).get("admitted") or mail_applications.get(identity)
+            attempted = (report.get("attempt") or {}).get("admitted") or mail_applications.get(app)
             official = _execution(row["state"], row["level"])
-            if (owner_ref or identity in mail_applications) and official != Lifecycle.SUBMISSION_VERIFIED:
+            if (owner_ref or app in mail_applications) and official != Lifecycle.SUBMISSION_VERIFIED:
                 official = Lifecycle.SUBMITTED_UNVERIFIED
-            records[identity] = Target(id=identity, job=job, identifiers=identifiers, domains=domains,
-                                       submitted=datetime.fromisoformat(attempted) if attempted else None, state=official)
+            records[app] = Target(id=app, job=job, identifiers=identifiers, domains=domains,
+                                  submitted=datetime.fromisoformat(attempted) if attempted else None, state=official)
+        if identity is not None and identity in records:
+            return [records[identity]]
         live = self.live
-        for row in live.list():
-            identity = row["id"]
-            if identity in records or not row.get("manifest"):
+        for row in live.list(app=identity):
+            app = row["id"]
+            if app in records or not row.get("manifest"):
                 continue
-            manifest = live.review(identity)
-            report = live.report(identity)
+            manifest = live.review(app)
+            report = live.report(app)
             ref = (report.get("evidence") or {}).get("reference")
-            records[identity] = Target(id=identity, job=manifest.job, state=_execution(row["state"]),
-                                       identifiers=tuple(filter(None, (manifest.job.key.rsplit(":", 1)[-1], ref))))
+            records[app] = Target(id=app, job=manifest.job, state=_execution(row["state"]),
+                                  identifiers=tuple(filter(None, (manifest.job.key.rsplit(":", 1)[-1], ref))))
         return list(records.values())
 
     def target(self, identity: str) -> Target:
-        result = next((record for record in self.targets() if record.id == identity), None)
+        result = next((record for record in self.targets(identity=identity) if record.id == identity), None)
         if not result:
             raise Conflict("Application identity is unavailable for communication review")
         return result
 
     def register_target(self, target: Target) -> None:
-        existing = next((row for row in self.targets() if row.id == target.id), None)
+        existing = next((row for row in self.targets(identity=target.id) if row.id == target.id), None)
         if target.state == Lifecycle.SUBMISSION_VERIFIED and (not existing or existing.state != Lifecycle.SUBMISSION_VERIFIED):
             raise Conflict("Owner evidence cannot establish an independently verified submission")
         if existing and target.job.key != existing.job.key:

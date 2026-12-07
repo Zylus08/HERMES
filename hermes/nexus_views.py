@@ -102,7 +102,7 @@ class Views:
                 for group in screening.inbox(self.store) for item in group["items"] if item["status"] == "pending"]
         rows.extend({"type": "application", "id": row["id"], "title": row["role"], "reason": row["reason"], "state": row["state"]} for row in applications
                     if row["state"] in {State.HUMAN_INPUT_REQUIRED, State.AUTHENTICATION_REQUIRED, State.APPROVAL_REQUIRED,
-                                         State.SUBMISSION_AMBIGUOUS, State.BLOCKED, State.FAILED_RETRYABLE})
+                                         State.SUBMISSION_AMBIGUOUS, State.SUBMITTED_UNVERIFIED, State.BLOCKED, State.FAILED_RETRYABLE})
         rows.extend({"type": "opportunity", "id": row["proposal"]["id"], "title": row["proposal"]["role"] or "Source review",
                      "reason": " · ".join(row["proposal"]["review"])} for row in pending
                     if not row["reviewed"] and row["proposal"]["review"])

@@ -354,7 +354,8 @@ class Liaison:
             gmail.verify_identity()
             with self.store.connect(write=True) as db:
                 row, draft = self._row(db, identity, account)
-                if Store._stopped(db) or row["state"] == SendState.CANCELLED or digest != row["digest"] or draft.manifest.digest() != digest:
+                if (Store._stopped(db) or row["state"] not in {SendState.DRAFT_PREPARED, SendState.APPROVAL_REQUIRED, SendState.APPROVED}
+                        or digest != row["digest"] or draft.manifest.digest() != digest):
                     raise Conflict("Current exact draft review is required for Gmail draft creation")
                 self._eligible(draft)
                 raw, _ = _wire(draft)

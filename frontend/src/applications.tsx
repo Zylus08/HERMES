@@ -186,8 +186,8 @@ export function Interventions() {
             if (row.type === "screening") select(row);
             if (row.type === "application") go("applications", row.id);
             if (row.type === "opportunity") go("opportunities", row.id);
-            if (row.type === "deadline") go("deadlines");
-            if (row.type === "mail") go("communications");
+            if (row.type === "deadline") go("deadlines", row.id);
+            if (row.type === "mail") go("communications", "message-" + row.id);
             if (row.type === "mail-send") go("communications", row.id);
           }}>Review</button>{row.id && <button disabled={operation.busy} onClick={() => void operation.run("intervention-defer", { id: row.id })}>Defer 24h</button>}</div></li>)}</ul>
         : !resource.loading && <Empty>No unresolved interventions in this view.</Empty>}

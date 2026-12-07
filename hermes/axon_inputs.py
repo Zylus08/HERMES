@@ -5,7 +5,6 @@ import io
 import json
 import os
 import subprocess
-import tempfile
 from pathlib import Path
 
 from .candidate import MAX_DOCUMENT, extract_document
@@ -67,19 +66,18 @@ def _ocr(suffix: str, data: bytes, transcript: str) -> tuple[str, str, list[dict
                 return transcript, "owner-transcription", []
             if os.name != "nt":
                 return "", "manual-transcription-needed", []
-            with tempfile.TemporaryDirectory(prefix="hermes-ocr-") as directory:
-                path = Path(directory) / "image.png"
-                image.convert("RGB").save(path, format="PNG")
-                engine = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-                command = [str(engine), "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "RemoteSigned", "-File",
-                           str(Path(__file__).with_name("axon_winocr.ps1")), str(path)]
-                try:
-                    result = subprocess.run(command, capture_output=True, check=True, timeout=25,
-                                            creationflags=subprocess.CREATE_NO_WINDOW)
-                    parsed = json.loads(result.stdout.decode("utf-8-sig"))
-                    return parsed["text"], "windows-ocr", parsed.get("regions", [])
-                except (OSError, ValueError, KeyError, subprocess.SubprocessError):
-                    return "", "manual-transcription-needed", []
+            raster = io.BytesIO()
+            image.convert("RGB").save(raster, format="PNG")
+            engine = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+            command = [str(engine), "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "RemoteSigned", "-File",
+                       str(Path(__file__).with_name("axon_winocr.ps1"))]
+            try:
+                result = subprocess.run(command, input=raster.getvalue(), capture_output=True, check=True, timeout=25,
+                                        creationflags=subprocess.CREATE_NO_WINDOW)
+                parsed = json.loads(result.stdout.decode("utf-8-sig"))
+                return parsed["text"], "windows-ocr", parsed.get("regions", [])
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+                return "", "manual-transcription-needed", []
     except (OSError, Image.DecompressionBombError) as exc:
         raise ValueError("Screenshot could not be decoded") from exc
 

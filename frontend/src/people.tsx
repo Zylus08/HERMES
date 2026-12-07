@@ -83,10 +83,16 @@ export function Communications({ id }: { id?: string }) {
   const account = useResource("communications");
   const applications = useResource("applications");
   const operation = useOperation(account.refresh);
-  const [message, setMessage] = useState<RecordData | null>(null);
+  const [selection, setMessage] = useState<RecordData | null>(null);
   const filter = id?.startsWith("app-") ? id.slice(4) : undefined;
+  const messageId = id?.startsWith("message-") ? id.slice(8) : undefined;
   const data = account.data;
-  if (id && !filter) return <Draft id={id} />;
+  const message = selection || data?.messages.find((row: RecordData) => row.classification.message_id === messageId);
+  if (id && !filter && !messageId) return <Draft id={id} />;
+  function closeMessage() {
+    setMessage(null);
+    if (messageId) go("communications");
+  }
   function newContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = Object.fromEntries(new FormData(event.currentTarget));
@@ -104,7 +110,7 @@ export function Communications({ id }: { id?: string }) {
     const form = new FormData(event.currentTarget);
     const decision = form.get("decision");
     void operation.run("mail-associate", { id: message?.classification.message_id, decision,
-      application: decision === "confirm" ? form.get("application") : null }, () => setMessage(null));
+      application: decision === "confirm" ? form.get("application") : null }, closeMessage);
   }
   return <><Header title="Communications" text="Review recruitment mail and prepare exact recipient-scoped drafts.">
     <button disabled={operation.busy || !data?.status.connected || !data.status.capabilities.includes("read")} onClick={() => void operation.run("mail-sync")}>Sync Gmail</button>
@@ -148,7 +154,7 @@ export function Communications({ id }: { id?: string }) {
         <ul className="plain-list">{data?.contacts.map((row: RecordData) => <li key={row.id}><div><strong>{row.name}</strong><small>{row.employer} · {row.email}</small></div></li>)}</ul>
       </Panel>
     </div></div>
-    {message && <Dialog title="Review recruitment message" close={() => setMessage(null)}>
+    {message && <Dialog title="Review recruitment message" close={closeMessage}>
       <Definition rows={[["Subject", message.classification.subject], ["Category", pretty(message.classification.category)],
         ["Association", message.association?.reason], ["Evidence", message.classification.evidence]]} />
       <CodeDetails title="Classification and deadline evidence" data={message.classification} />
@@ -181,7 +187,8 @@ function Draft({ id }: { id: string }) {
       <pre className="message-body">{draft.body}</pre>
       <CodeDetails title="Draft provenance" data={draft.provenance} /><CodeDetails title="Recorded delivery evidence" data={draft.receipt} />
       <div className="actions">
-        {allowDraft && plan.account !== "offline" && <button disabled={operation.busy} onClick={() => setDialog("publish")}>Create Gmail draft</button>}
+        {allowDraft && plan.account !== "offline" && ["DRAFT_PREPARED", "APPROVAL_REQUIRED", "APPROVED"].includes(draft.state)
+          && <button disabled={operation.busy} onClick={() => setDialog("publish")}>Create Gmail draft</button>}
         {allowSend && plan.account !== "offline" && ["APPROVAL_REQUIRED", "APPROVED"].includes(draft.state) && <>
           <button disabled={operation.busy} onClick={() => setDialog("approve")}>Review send approval</button>
           {grant && <button className="danger" disabled={operation.busy} onClick={() => setDialog("send")}>Send reviewed email</button>}

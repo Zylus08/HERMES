@@ -64,11 +64,12 @@ export function Overview() {
   </>;
 }
 
-export function Deadlines() {
+export function Deadlines({ id }: { id?: string }) {
   const resource = useResource<RecordData[]>("deadlines");
   const [status, setStatus] = useState("");
   const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
   const [review, setReview] = useState<RecordData | null>(null);
+  const reviewedItem = review || resource.data?.find((row) => row.id === id && row.status === "review");
   const operation = useOperation(resource.refresh);
   const result = resource.data?.filter((row) => !status || row.status === status) || [];
   const [year, monthIndex] = month.split("-").map(Number);
@@ -81,8 +82,12 @@ export function Deadlines() {
   function confirmDate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    void operation.run("deadline-review", { id: review?.id, date_only: data.get("date") || null,
-      due: data.get("instant") || null, evidence: data.get("evidence") }, () => setReview(null));
+    void operation.run("deadline-review", { id: reviewedItem?.id, date_only: data.get("date") || null,
+      due: data.get("instant") || null, evidence: data.get("evidence") }, closeReview);
+  }
+  function closeReview() {
+    setReview(null);
+    if (id) go("deadlines");
   }
   return <><Header title="Deadlines" text="Review due dates, assessments, interviews, offers, and follow-up actions.">
     <a className="button primary" href="/api/calendar.ics" download>Export ICS</a></Header>
@@ -110,12 +115,12 @@ export function Deadlines() {
           {row.application && <button onClick={() => go("applications", row.application)}>Timeline</button>}</li>)}</ul>
           : <Empty>No deadlines match this view.</Empty>}
       </Panel></div>
-    {review && <Dialog title="Review deadline and time zone" close={() => setReview(null)}>
-      <p>{review.evidence}</p>
+    {reviewedItem && <Dialog title="Review deadline and time zone" close={closeReview}>
+      <p>{reviewedItem.evidence}</p>
       <form className="stack" onSubmit={confirmDate}>
-        <label>Calendar date<input type="date" name="date" defaultValue={review.date_only || ""} /></label>
+        <label>Calendar date<input type="date" name="date" defaultValue={reviewedItem.date_only || ""} /></label>
         <label>Exact time with offset <small>Use this field instead of calendar date when the source supplies a time zone.</small>
-          <input name="instant" placeholder="2028-05-02T16:30:00+05:30" defaultValue={review.due || ""} /></label>
+          <input name="instant" placeholder="2028-05-02T16:30:00+05:30" defaultValue={reviewedItem.due || ""} /></label>
         <label>Evidence for this date<input name="evidence" required maxLength={300} /></label>
         <button className="primary" disabled={operation.busy}>Save reviewed date</button>
       </form>

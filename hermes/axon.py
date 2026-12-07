@@ -18,7 +18,7 @@ from .adapters import ADAPTERS
 from .applicant_ledger import ApplicantLedger
 from .applicant_policy import BrowserBlocked, Level
 from .applicant_workflow import _artifact, capability
-from .axon_extract import ADDRESS, EMAIL_APPLY, Kind, Proposal, Route, extract_opportunities, social_kind
+from .axon_extract import Kind, Proposal, Route, application_recipients, extract_opportunities, social_kind
 from .job_intelligence import Outcome
 from .models import Availability, Job, Model, State, utcnow
 from .portal_catalog import recognize
@@ -462,10 +462,7 @@ class Axon:
         address = email_address(address).casefold()
         if address not in proposal.contacts:
             raise Conflict("Use an exact contact stated in the original evidence")
-        if route == Route.EMAIL and not any(
-            EMAIL_APPLY.search(line) and address in {match[0].casefold() for match in ADDRESS.finditer(line)}
-            for line in proposal.summary.splitlines()
-        ):
+        if route == Route.EMAIL and address not in application_recipients(proposal.summary):
             raise Conflict("The application instructions do not identify this exact recipient")
         category = {Route.EMAIL: "email-application", Route.OUTREACH: "recruiter", Route.REFERRAL: "referral"}[route]
         liaison = Liaison(self.store)

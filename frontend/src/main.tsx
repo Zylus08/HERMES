@@ -24,7 +24,7 @@ function Workspace({ page, id }: { page: Page; id?: string }) {
     case "communications": return <Communications id={id} />;
     case "discovery": return <Discovery />;
     case "candidate": return <Candidate />;
-    case "deadlines": return <Deadlines />;
+    case "deadlines": return <Deadlines id={id} />;
     case "analytics": return <Analytics />;
     case "settings": return <Settings />;
     case "health": return <Health />;

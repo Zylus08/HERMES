@@ -1,10 +1,7 @@
-param([Parameter(Mandatory = $true)][string] $ImagePath)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 
-$storage = [Windows.Storage.StorageFile,Windows.Storage,ContentType=WindowsRuntime]
-$streamType = [Windows.Storage.Streams.IRandomAccessStreamWithContentType,Windows.Storage.Streams,ContentType=WindowsRuntime]
 $decoderType = [Windows.Graphics.Imaging.BitmapDecoder,Windows.Graphics.Imaging,ContentType=WindowsRuntime]
 $bitmapType = [Windows.Graphics.Imaging.SoftwareBitmap,Windows.Graphics.Imaging,ContentType=WindowsRuntime]
 $resultType = [Windows.Media.Ocr.OcrResult,Windows.Foundation,ContentType=WindowsRuntime]
@@ -21,11 +18,31 @@ function Wait-WinRT($Operation, [Type] $ResultType) {
     $task.GetAwaiter().GetResult()
 }
 
-$file = Wait-WinRT ($storage::GetFileFromPathAsync($ImagePath)) $storage
-$stream = Wait-WinRT ($file.OpenReadAsync()) $streamType
-$decoder = Wait-WinRT ($decoderType::CreateAsync($stream)) $decoderType
-$bitmap = Wait-WinRT ($decoder.GetSoftwareBitmapAsync()) $bitmapType
-$result = Wait-WinRT ($engine.RecognizeAsync($bitmap)) $resultType
+$memory = [System.IO.MemoryStream]::new()
+$inputStream = [Console]::OpenStandardInput()
+try {
+    $buffer = [byte[]]::new(65536)
+    while (($read = $inputStream.Read($buffer, 0, $buffer.Length)) -gt 0) {
+        if ($memory.Length + $read -gt 50000000) { throw 'OCR raster exceeds the supported size' }
+        $memory.Write($buffer, 0, $read)
+    }
+    $memory.Position = 0
+    $stream = [System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($memory)
+    try {
+        $decoder = Wait-WinRT ($decoderType::CreateAsync($stream)) $decoderType
+        $bitmap = Wait-WinRT ($decoder.GetSoftwareBitmapAsync()) $bitmapType
+        try {
+            $result = Wait-WinRT ($engine.RecognizeAsync($bitmap)) $resultType
+        } finally {
+            $bitmap.Dispose()
+        }
+    } finally {
+        $stream.Dispose()
+    }
+} finally {
+    $inputStream.Dispose()
+    $memory.Dispose()
+}
 
 $lines = @($result.Lines | ForEach-Object { $_.Text })
 $regions = @($result.Lines | ForEach-Object {

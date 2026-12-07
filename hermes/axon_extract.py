@@ -211,6 +211,18 @@ def _directions(pattern, text):
             yield match
 
 
+def application_recipients(text: str) -> set[str]:
+    """Require an explicit application direction in the same clause as the address."""
+    recipients = set()
+    for clause in re.split(r"[;।\n]|(?<=[.!?])\s+", text):
+        if not next(_directions(EMAIL_APPLY, clause), None):
+            continue
+        addresses = {match[0].casefold() for match in ADDRESS.finditer(clause)}
+        if len(addresses) == 1:
+            recipients.update(addresses)
+    return recipients
+
+
 def _link_type(link, raw, before, text, standalone, supported, selected):
     path = urlsplit(link).path.casefold().rstrip("/")
     if social_kind(link):
