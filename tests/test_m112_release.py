@@ -434,9 +434,21 @@ def test_bundled_batch_skips_revoked_entry_and_retries_interrupted_discovery(led
             row = page.locator("li").filter(has_text=interrupted)
             expect(row.get_by_text("Interrupted", exact=True)).to_be_visible()
             assert not reads
-            row.get_by_role("button", name="Retry safe task").click()
-            expect(page.get_by_text("Completed.", exact=True)).to_be_visible()
-            assert reads and service.tasks.get(interrupted)["status"] == "interrupted"
+            with page.expect_response(lambda reply: reply.url.endswith("/api/action/task-retry")) as retried:
+                row.get_by_role("button", name="Retry safe task").click()
+            retry_id = retried.value.json()["result"]["id"]
+            result = page.evaluate("""async id => {
+                for (let index = 0; index < 100; index++) {
+                    const task = await (await fetch('/api/task/' + id)).json();
+                    if (!['queued', 'running'].includes(task.status)) return task;
+                    await new Promise(resolve => setTimeout(resolve, 50));
+                }
+                return null;
+            }""", retry_id)
+            assert result and result["status"] == "complete" and reads
+            expect(row.get_by_text("Interrupted", exact=True)).to_be_visible()
+            choose(page, "Refresh").click()
+            expect(page.locator("li").filter(has_text=retry_id).get_by_text("Complete", exact=True)).to_be_visible()
             for app in applications:
                 review_application(page, app)
                 choose(page, "Inspect application form").click()

@@ -1,0 +1,16 @@
+{
+  "wheel_bundle": {
+    "bytes": 303031
+  },
+  "packaged_python_distribution": "0.1.0",
+  "occupied_port_refuses_duplicate": true,
+  "additive_initialization_preserves_existing_candidate": true,
+  "sqlite_snapshot": {
+    "integrity": "ok",
+    "schema_version": 1
+  },
+  "unexpected_restart_preserves_staged_source": true,
+  "authenticated_wheel_shutdown": true,
+  "backup_restores_protected_profile_and_preferences": true,
+  "actual_windows_launcher": true
+}

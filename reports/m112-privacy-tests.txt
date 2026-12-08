@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- E:\HERMES\.hermes\m112-test314\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.170.33
+collecting ... collected 5 items
+
+tests/test_m111_privacy.py::test_fileless_ocr_worker_interrupted_before_end_of_input PASSED [ 20%]
+tests/test_m111_privacy.py::test_wal_snapshot_preserves_expired_approval_audit_and_ambiguous_admission PASSED [ 40%]
+tests/test_m111_privacy.py::test_reviewed_source_association_drift_prevents_admission PASSED [ 60%]
+tests/test_m11_defensive.py::test_nexus_candidate_upload_and_draft_attachment_stay_in_memory PASSED [ 80%]
+tests/test_m9.py::test_actual_windows_ocr_and_owner_transcription PASSED [100%]
+
+============================== warnings summary ===============================
+.hermes\m112-test314\Lib\site-packages\fastapi\testclient.py:1
+  E:\HERMES\.hermes\m112-test314\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 5 passed, 1 warning in 11.45s ========================

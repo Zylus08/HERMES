@@ -1,0 +1,38 @@
+{
+  "1600": {
+    "initial_usable_ms": 264.063,
+    "complete_overview_visible_ms": 4199.92,
+    "startup_requests": {
+      "/api/bootstrap": 1,
+      "/api/settings": 1,
+      "/api/overview": 1
+    },
+    "warm_pagination_dom_ready": {
+      "n": 10,
+      "median_ms": 193.3,
+      "p95_ms": 224.67,
+      "total_seconds": 1.925
+    },
+    "exact_total": 1600,
+    "batch_submit_without_approval_disabled": true,
+    "browser_version": "158.0.8127.108"
+  },
+  "5000": {
+    "initial_usable_ms": 283.679,
+    "complete_overview_visible_ms": 11978.931,
+    "startup_requests": {
+      "/api/bootstrap": 1,
+      "/api/settings": 1,
+      "/api/overview": 1
+    },
+    "warm_pagination_dom_ready": {
+      "n": 10,
+      "median_ms": 279.87,
+      "p95_ms": 314.38,
+      "total_seconds": 2.829
+    },
+    "exact_total": 5000,
+    "batch_submit_without_approval_disabled": true,
+    "browser_version": "158.0.8127.108"
+  }
+}

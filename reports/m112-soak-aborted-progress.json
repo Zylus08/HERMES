@@ -1,0 +1,44 @@
+[
+  {
+    "seconds": 0.093,
+    "cycles": 1,
+    "db_bytes": 344064,
+    "rss_bytes": 78422016,
+    "failures": 0
+  },
+  {
+    "seconds": 60.25,
+    "cycles": 31,
+    "db_bytes": 667648,
+    "rss_bytes": 79536128,
+    "failures": 0
+  },
+  {
+    "seconds": 120.328,
+    "cycles": 61,
+    "db_bytes": 1007616,
+    "rss_bytes": 80265216,
+    "failures": 0
+  },
+  {
+    "seconds": 180.406,
+    "cycles": 91,
+    "db_bytes": 1343488,
+    "rss_bytes": 81440768,
+    "failures": 0
+  },
+  {
+    "seconds": 240.468,
+    "cycles": 121,
+    "db_bytes": 0,
+    "rss_bytes": 82141184,
+    "failures": 82
+  },
+  {
+    "seconds": 300.593,
+    "cycles": 151,
+    "db_bytes": 0,
+    "rss_bytes": 82497536,
+    "failures": 176
+  }
+]

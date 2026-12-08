@@ -1,0 +1,130 @@
+{
+  "scope": "authenticated ASGI requests with fictional repeated input",
+  "scenario": "isolated",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": 16,
+    "ram": 16831729664
+  },
+  "runs": {
+    "1600": {
+      "scenario": "isolated",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 433.339,
+          "bytes": 18024,
+          "matching_rows": 1600
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 1315.512,
+          "bytes": 37949,
+          "matching_rows": 1600
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 61.17,
+          "p95_ms": 92.4,
+          "total_seconds": 6.443
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 184.29,
+          "p95_ms": 271.78,
+          "total_seconds": 19.352
+        }
+      },
+      "task_failures": [],
+      "background_operations": {},
+      "wall_seconds": 25.7956434000007,
+      "cpu_seconds": 21.40625,
+      "database_bytes": 17055744,
+      "profile": {},
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 104095744
+    },
+    "5000": {
+      "scenario": "isolated",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 3156.704,
+          "bytes": 18024,
+          "matching_rows": 5000
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 9387.093,
+          "bytes": 37949,
+          "matching_rows": 5000
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 384.49,
+          "p95_ms": 591.52,
+          "total_seconds": 39.664
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 1267.16,
+          "p95_ms": 1854.1,
+          "total_seconds": 131.627
+        }
+      },
+      "task_failures": [],
+      "background_operations": {},
+      "wall_seconds": 171.29123739999704,
+      "cpu_seconds": 137.65625,
+      "database_bytes": 52563968,
+      "profile": {},
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 139644928
+    }
+  },
+  "rss_after_last_run_bytes": 134991872
+}

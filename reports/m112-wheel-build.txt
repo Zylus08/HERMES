@@ -1,0 +1,229 @@
+* Getting build dependencies for wheel...
+running egg_info
+writing hermes_career.egg-info\PKG-INFO
+writing dependency_links to hermes_career.egg-info\dependency_links.txt
+writing entry points to hermes_career.egg-info\entry_points.txt
+writing requirements to hermes_career.egg-info\requires.txt
+writing top-level names to hermes_career.egg-info\top_level.txt
+reading manifest file 'hermes_career.egg-info\SOURCES.txt'
+writing manifest file 'hermes_career.egg-info\SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+copying hermes\adapters.py -> build\lib\hermes
+copying hermes\applicant_browser.py -> build\lib\hermes
+copying hermes\applicant_cli.py -> build\lib\hermes
+copying hermes\applicant_ledger.py -> build\lib\hermes
+copying hermes\applicant_network.py -> build\lib\hermes
+copying hermes\applicant_packet.py -> build\lib\hermes
+copying hermes\applicant_policy.py -> build\lib\hermes
+copying hermes\applicant_workflow.py -> build\lib\hermes
+copying hermes\axon.py -> build\lib\hermes
+copying hermes\axon_capture.py -> build\lib\hermes
+copying hermes\axon_cli.py -> build\lib\hermes
+copying hermes\axon_extract.py -> build\lib\hermes
+copying hermes\axon_inputs.py -> build\lib\hermes
+copying hermes\axon_social.py -> build\lib\hermes
+copying hermes\browser.py -> build\lib\hermes
+copying hermes\candidate.py -> build\lib\hermes
+copying hermes\career_cli.py -> build\lib\hermes
+copying hermes\career_documents.py -> build\lib\hermes
+copying hermes\classification.py -> build\lib\hermes
+copying hermes\cli.py -> build\lib\hermes
+copying hermes\communication_cli.py -> build\lib\hermes
+copying hermes\complex_forms.py -> build\lib\hermes
+copying hermes\discovery_cli.py -> build\lib\hermes
+copying hermes\engine.py -> build\lib\hermes
+copying hermes\fixtures_m4.py -> build\lib\hermes
+copying hermes\generic_operator.py -> build\lib\hermes
+copying hermes\gmail.py -> build\lib\hermes
+copying hermes\hunter.py -> build\lib\hermes
+copying hermes\ingestion.py -> build\lib\hermes
+copying hermes\job_intelligence.py -> build\lib\hermes
+copying hermes\knowledge.py -> build\lib\hermes
+copying hermes\liaison.py -> build\lib\hermes
+copying hermes\live.py -> build\lib\hermes
+copying hermes\live_contract.py -> build\lib\hermes
+copying hermes\live_ledger.py -> build\lib\hermes
+copying hermes\mail_intelligence.py -> build\lib\hermes
+copying hermes\mock_portal.py -> build\lib\hermes
+copying hermes\models.py -> build\lib\hermes
+copying hermes\nexus.py -> build\lib\hermes
+copying hermes\nexus_services.py -> build\lib\hermes
+copying hermes\nexus_tasks.py -> build\lib\hermes
+copying hermes\nexus_views.py -> build\lib\hermes
+copying hermes\onboarding.py -> build\lib\hermes
+copying hermes\operations.py -> build\lib\hermes
+copying hermes\opportunity_sources.py -> build\lib\hermes
+copying hermes\perception.py -> build\lib\hermes
+copying hermes\pilot.py -> build\lib\hermes
+copying hermes\portal_catalog.py -> build\lib\hermes
+copying hermes\privacy.py -> build\lib\hermes
+copying hermes\provider.py -> build\lib\hermes
+copying hermes\provider_setup.py -> build\lib\hermes
+copying hermes\resolver.py -> build\lib\hermes
+copying hermes\screening.py -> build\lib\hermes
+copying hermes\security.py -> build\lib\hermes
+copying hermes\sentinel.py -> build\lib\hermes
+copying hermes\store.py -> build\lib\hermes
+copying hermes\task_diagnostics.py -> build\lib\hermes
+copying hermes\__init__.py -> build\lib\hermes
+running egg_info
+writing hermes_career.egg-info\PKG-INFO
+writing dependency_links to hermes_career.egg-info\dependency_links.txt
+writing entry points to hermes_career.egg-info\entry_points.txt
+writing requirements to hermes_career.egg-info\requires.txt
+writing top-level names to hermes_career.egg-info\top_level.txt
+reading manifest file 'hermes_career.egg-info\SOURCES.txt'
+writing manifest file 'hermes_career.egg-info\SOURCES.txt'
+copying hermes\axon_winocr.ps1 -> build\lib\hermes
+copying hermes\nexus_ui\index.html -> build\lib\hermes\nexus_ui
+copying hermes\nexus_ui\assets\nexus.js -> build\lib\hermes\nexus_ui\assets
+copying hermes\nexus_ui\assets\nexus.css -> build\lib\hermes\nexus_ui\assets
+copying hermes\nexus_ui\index.html -> build\lib\hermes\nexus_ui
+copying hermes\nexus_ui\assets\nexus.css -> build\lib\hermes\nexus_ui\assets
+copying hermes\nexus_ui\assets\nexus.js -> build\lib\hermes\nexus_ui\assets
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\hermes
+copying build\lib\hermes\adapters.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\applicant_browser.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\applicant_cli.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\applicant_ledger.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\applicant_network.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\applicant_packet.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\applicant_policy.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\applicant_workflow.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\axon.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\axon_capture.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\axon_cli.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\axon_extract.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\axon_inputs.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\axon_social.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\axon_winocr.ps1 -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\browser.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\candidate.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\career_cli.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\career_documents.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\classification.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\cli.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\communication_cli.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\complex_forms.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\discovery_cli.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\engine.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\fixtures_m4.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\generic_operator.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\gmail.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\hunter.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\ingestion.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\job_intelligence.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\knowledge.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\liaison.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\live.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\live_contract.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\live_ledger.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\mail_intelligence.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\mock_portal.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\models.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\nexus.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\nexus_services.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\nexus_tasks.py -> build\bdist.win-amd64\wheel\.\hermes
+creating build\bdist.win-amd64\wheel\hermes\nexus_ui
+creating build\bdist.win-amd64\wheel\hermes\nexus_ui\assets
+copying build\lib\hermes\nexus_ui\assets\nexus.css -> build\bdist.win-amd64\wheel\.\hermes\nexus_ui\assets
+copying build\lib\hermes\nexus_ui\assets\nexus.js -> build\bdist.win-amd64\wheel\.\hermes\nexus_ui\assets
+copying build\lib\hermes\nexus_ui\index.html -> build\bdist.win-amd64\wheel\.\hermes\nexus_ui
+copying build\lib\hermes\nexus_views.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\onboarding.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\operations.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\opportunity_sources.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\perception.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\pilot.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\portal_catalog.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\privacy.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\provider.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\provider_setup.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\resolver.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\screening.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\security.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\sentinel.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\store.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\task_diagnostics.py -> build\bdist.win-amd64\wheel\.\hermes
+copying build\lib\hermes\__init__.py -> build\bdist.win-amd64\wheel\.\hermes
+running install_egg_info
+Copying hermes_career.egg-info to build\bdist.win-amd64\wheel\.\hermes_career-0.1.0-py3.12.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\hermes_career-0.1.0.dist-info\WHEEL
+creating 'E:\HERMES\.hermes\m112-wheel\.tmp-63wbwfff\hermes_career-0.1.0-py3-none-any.whl' and adding 'build\bdist.win-amd64\wheel' to it
+adding 'hermes/__init__.py'
+adding 'hermes/adapters.py'
+adding 'hermes/applicant_browser.py'
+adding 'hermes/applicant_cli.py'
+adding 'hermes/applicant_ledger.py'
+adding 'hermes/applicant_network.py'
+adding 'hermes/applicant_packet.py'
+adding 'hermes/applicant_policy.py'
+adding 'hermes/applicant_workflow.py'
+adding 'hermes/axon.py'
+adding 'hermes/axon_capture.py'
+adding 'hermes/axon_cli.py'
+adding 'hermes/axon_extract.py'
+adding 'hermes/axon_inputs.py'
+adding 'hermes/axon_social.py'
+adding 'hermes/axon_winocr.ps1'
+adding 'hermes/browser.py'
+adding 'hermes/candidate.py'
+adding 'hermes/career_cli.py'
+adding 'hermes/career_documents.py'
+adding 'hermes/classification.py'
+adding 'hermes/cli.py'
+adding 'hermes/communication_cli.py'
+adding 'hermes/complex_forms.py'
+adding 'hermes/discovery_cli.py'
+adding 'hermes/engine.py'
+adding 'hermes/fixtures_m4.py'
+adding 'hermes/generic_operator.py'
+adding 'hermes/gmail.py'
+adding 'hermes/hunter.py'
+adding 'hermes/ingestion.py'
+adding 'hermes/job_intelligence.py'
+adding 'hermes/knowledge.py'
+adding 'hermes/liaison.py'
+adding 'hermes/live.py'
+adding 'hermes/live_contract.py'
+adding 'hermes/live_ledger.py'
+adding 'hermes/mail_intelligence.py'
+adding 'hermes/mock_portal.py'
+adding 'hermes/models.py'
+adding 'hermes/nexus.py'
+adding 'hermes/nexus_services.py'
+adding 'hermes/nexus_tasks.py'
+adding 'hermes/nexus_views.py'
+adding 'hermes/onboarding.py'
+adding 'hermes/operations.py'
+adding 'hermes/opportunity_sources.py'
+adding 'hermes/perception.py'
+adding 'hermes/pilot.py'
+adding 'hermes/portal_catalog.py'
+adding 'hermes/privacy.py'
+adding 'hermes/provider.py'
+adding 'hermes/provider_setup.py'
+adding 'hermes/resolver.py'
+adding 'hermes/screening.py'
+adding 'hermes/security.py'
+adding 'hermes/sentinel.py'
+adding 'hermes/store.py'
+adding 'hermes/task_diagnostics.py'
+adding 'hermes/nexus_ui/index.html'
+adding 'hermes/nexus_ui/assets/nexus.css'
+adding 'hermes/nexus_ui/assets/nexus.js'
+adding 'hermes_career-0.1.0.dist-info/METADATA'
+adding 'hermes_career-0.1.0.dist-info/WHEEL'
+adding 'hermes_career-0.1.0.dist-info/entry_points.txt'
+adding 'hermes_career-0.1.0.dist-info/top_level.txt'
+adding 'hermes_career-0.1.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built hermes_career-0.1.0-py3-none-any.whl

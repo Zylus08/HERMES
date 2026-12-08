@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\HERMES
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Position: Electrical Engineer\nCompany: Winter Workshop\nOpening form\nApply: https://job-boards.greenhouse.io/fictional/jobs/401338-expected0] PASSED [ 20%]
+tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Saturn Controls \u2014 Safety Engineer @ https://job-boards.greenhouse.io/fictional/jobs/401338\nRiver Games \u2014 Graphics Engineer @ https://jobs.lever.co/fictional/da122fda-28ad-4ea1-bccb-00b6672ed387-expected1] PASSED [ 40%]
+tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Cloud Thread has three roles: Hardware Engineer (https://job-boards.greenhouse.io/fictional/jobs/401338) and Controls Engineer (https://jobs.lever.co/fictional/da122fda-28ad-4ea1-bccb-00b6672ed387).-expected2] PASSED [ 60%]
+tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Employer: Moon Instruments\nRole: Power Engineer\nReference only: https://jobs.lever.co/fictional/da122fda-28ad-4ea1-bccb-00b6672ed387. Apply via https://job-boards.greenhouse.io/fictional/jobs/401338.-expected3] PASSED [ 80%]
+tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Role: FPGA Engineer\nEmployer: Bridge House\nMore reading: https://example.com/about. Careers: https://example.com/careers-expected4] PASSED [100%]
+
+============================== 5 passed in 1.54s ==============================

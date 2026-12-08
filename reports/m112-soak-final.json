@@ -1,0 +1,297 @@
+{
+  "started_at": "2026-12-08T16:33:25.383645+00:00",
+  "configured_seconds": 1800,
+  "actual_seconds": 1800.6089999999986,
+  "cycles": 898,
+  "process_tree_peak_rss_bytes": 90763264,
+  "parent_cpu_seconds": 307.312,
+  "restart_seconds": [
+    0.125
+  ],
+  "failure_count": 0,
+  "failures": [],
+  "samples": [
+    {
+      "seconds": 0.094,
+      "cycles": 1,
+      "db_bytes": 344064,
+      "rss_bytes": 77942784,
+      "failures": 0
+    },
+    {
+      "seconds": 60.156,
+      "cycles": 31,
+      "db_bytes": 667648,
+      "rss_bytes": 79400960,
+      "failures": 0
+    },
+    {
+      "seconds": 120.219,
+      "cycles": 61,
+      "db_bytes": 1007616,
+      "rss_bytes": 80584704,
+      "failures": 0
+    },
+    {
+      "seconds": 180.234,
+      "cycles": 91,
+      "db_bytes": 1343488,
+      "rss_bytes": 81227776,
+      "failures": 0
+    },
+    {
+      "seconds": 240.266,
+      "cycles": 121,
+      "db_bytes": 1695744,
+      "rss_bytes": 81719296,
+      "failures": 0
+    },
+    {
+      "seconds": 300.281,
+      "cycles": 151,
+      "db_bytes": 2027520,
+      "rss_bytes": 81960960,
+      "failures": 0
+    },
+    {
+      "seconds": 360.344,
+      "cycles": 181,
+      "db_bytes": 2367488,
+      "rss_bytes": 80785408,
+      "failures": 0
+    },
+    {
+      "seconds": 420.438,
+      "cycles": 211,
+      "db_bytes": 2646016,
+      "rss_bytes": 83107840,
+      "failures": 0
+    },
+    {
+      "seconds": 480.516,
+      "cycles": 241,
+      "db_bytes": 2834432,
+      "rss_bytes": 81993728,
+      "failures": 0
+    },
+    {
+      "seconds": 540.609,
+      "cycles": 271,
+      "db_bytes": 3018752,
+      "rss_bytes": 81682432,
+      "failures": 0
+    },
+    {
+      "seconds": 600.734,
+      "cycles": 301,
+      "db_bytes": 3207168,
+      "rss_bytes": 82165760,
+      "failures": 0
+    },
+    {
+      "seconds": 660.797,
+      "cycles": 331,
+      "db_bytes": 3383296,
+      "rss_bytes": 82669568,
+      "failures": 0
+    },
+    {
+      "seconds": 720.859,
+      "cycles": 361,
+      "db_bytes": 3563520,
+      "rss_bytes": 83247104,
+      "failures": 0
+    },
+    {
+      "seconds": 780.922,
+      "cycles": 391,
+      "db_bytes": 3751936,
+      "rss_bytes": 85987328,
+      "failures": 0
+    },
+    {
+      "seconds": 841.063,
+      "cycles": 421,
+      "db_bytes": 3932160,
+      "rss_bytes": 86384640,
+      "failures": 0
+    },
+    {
+      "seconds": 901.328,
+      "cycles": 451,
+      "db_bytes": 4120576,
+      "rss_bytes": 85368832,
+      "failures": 0
+    },
+    {
+      "seconds": 961.625,
+      "cycles": 481,
+      "db_bytes": 4300800,
+      "rss_bytes": 88014848,
+      "failures": 0
+    },
+    {
+      "seconds": 1021.797,
+      "cycles": 511,
+      "db_bytes": 4472832,
+      "rss_bytes": 87187456,
+      "failures": 0
+    },
+    {
+      "seconds": 1081.891,
+      "cycles": 541,
+      "db_bytes": 4661248,
+      "rss_bytes": 85467136,
+      "failures": 0
+    },
+    {
+      "seconds": 1140.016,
+      "cycles": 570,
+      "db_bytes": 4841472,
+      "rss_bytes": 85491712,
+      "failures": 0
+    },
+    {
+      "seconds": 1200.141,
+      "cycles": 600,
+      "db_bytes": 5017600,
+      "rss_bytes": 87617536,
+      "failures": 0
+    },
+    {
+      "seconds": 1260.219,
+      "cycles": 630,
+      "db_bytes": 5197824,
+      "rss_bytes": 87855104,
+      "failures": 0
+    },
+    {
+      "seconds": 1320.391,
+      "cycles": 660,
+      "db_bytes": 5378048,
+      "rss_bytes": 88739840,
+      "failures": 0
+    },
+    {
+      "seconds": 1380.438,
+      "cycles": 690,
+      "db_bytes": 5558272,
+      "rss_bytes": 86261760,
+      "failures": 0
+    },
+    {
+      "seconds": 1441.109,
+      "cycles": 720,
+      "db_bytes": 5754880,
+      "rss_bytes": 87642112,
+      "failures": 0
+    },
+    {
+      "seconds": 1501.359,
+      "cycles": 750,
+      "db_bytes": 5967872,
+      "rss_bytes": 87613440,
+      "failures": 0
+    },
+    {
+      "seconds": 1561.703,
+      "cycles": 780,
+      "db_bytes": 6119424,
+      "rss_bytes": 85192704,
+      "failures": 0
+    },
+    {
+      "seconds": 1621.953,
+      "cycles": 810,
+      "db_bytes": 6311936,
+      "rss_bytes": 88166400,
+      "failures": 0
+    },
+    {
+      "seconds": 1680.203,
+      "cycles": 839,
+      "db_bytes": 6488064,
+      "rss_bytes": 85848064,
+      "failures": 0
+    },
+    {
+      "seconds": 1740.297,
+      "cycles": 869,
+      "db_bytes": 6676480,
+      "rss_bytes": 85577728,
+      "failures": 0
+    }
+  ],
+  "operations": {
+    "stage": {
+      "n": 898,
+      "median_ms": 125.0,
+      "p95_ms": 281.0,
+      "total_seconds": 131.331
+    },
+    "commit": {
+      "n": 225,
+      "median_ms": 171.0,
+      "p95_ms": 391.0,
+      "total_seconds": 46.843
+    },
+    "opportunities": {
+      "n": 898,
+      "median_ms": 47.0,
+      "p95_ms": 234.0,
+      "total_seconds": 71.815
+    },
+    "applications": {
+      "n": 898,
+      "median_ms": 16.0,
+      "p95_ms": 63.0,
+      "total_seconds": 22.842
+    },
+    "communications": {
+      "n": 57,
+      "median_ms": 16.0,
+      "p95_ms": 78.0,
+      "total_seconds": 1.607
+    },
+    "discovery": {
+      "n": 29,
+      "median_ms": 15.0,
+      "p95_ms": 16.0,
+      "total_seconds": 0.284
+    },
+    "overview": {
+      "n": 29,
+      "median_ms": 110.0,
+      "p95_ms": 391.0,
+      "total_seconds": 5.03
+    }
+  },
+  "operation_counts": {
+    "stage": 898,
+    "commit": 225,
+    "opportunities": 898,
+    "applications": 898,
+    "communications": 57,
+    "discovery": 29,
+    "overview": 29
+  },
+  "database_final_bytes": 6844416,
+  "integrity_check": "ok",
+  "sha256": {
+    "applicant_browser.py": "553770752f3d9773c765b833a8a45a134d4ede947f9666da255061668ede6521",
+    "applicant_ledger.py": "bbeb56eb1209162a694e9ea4c234aa28c3d5ec6a33f2a08a74598723286c751d",
+    "axon.py": "a36626ac75332a84bf47b26bbd91c4f2938f90915f6374f268a366094d1bde59",
+    "axon_extract.py": "12312497e49a899ba367b61755bf103f94a4d0a7319dd70537e2f061cff1fd18",
+    "axon_inputs.py": "c8e465db1c48ceca224ebb59706d6e2b99d17417dd9d49ce7284927e951b686e",
+    "gmail.py": "a40c31518a8105f711d06fd3098da34a349a2ff670833b6e506645944e56ac6c",
+    "job_intelligence.py": "0ccc00396548065c7a43dc4dbc84d0d3b51aa60bd8efa97bd92d649c24cd002b",
+    "nexus.py": "202ba9d661ac25552fcf9d962fb750df190c50c4e6b66add10ee92bb00d66b9f",
+    "nexus_services.py": "9562c150f021f52d2deb295f15cfbb588e9731ca0e9ed214e3dec79c0a3e3512",
+    "nexus_tasks.py": "3cdac3b9c01a72164fe77567fd529edaf2f163d352eea059b21a3653c1aeb0bf",
+    "nexus_views.py": "b5813d1bbe972df94243a43e40d4360cd81bd8ede6a2d1370bf808aeb1a9d088",
+    "store.py": "5929a3e83acfa337ea04d265e2b948663706381e9fe3b9564d1d0eb4084675d0",
+    "liaison.py": "fa018f1a93858b912b7067c0944568df0c1b197dca13f5d9d6b820953318bfb0",
+    "task_diagnostics.py": "b28f250ed217adc540df5bfe1a6a4ffcb53dded0912036554f5320d244824254"
+  },
+  "scope": "Production ASGI intake, opportunities, applications, cached communications, controlled discovery and planned restart; all fictional."
+}

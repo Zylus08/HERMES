@@ -1,0 +1,100 @@
+{
+  "extraction": {
+    "cases": 208,
+    "fields": {
+      "employers": {
+        "expected": 200,
+        "observed": 191,
+        "correct": 189,
+        "precision": 0.989529,
+        "recall": 0.945,
+        "unsupported_against_gold": 2
+      },
+      "roles": {
+        "expected": 200,
+        "observed": 196,
+        "correct": 193,
+        "precision": 0.984694,
+        "recall": 0.965,
+        "unsupported_against_gold": 3
+      },
+      "links": {
+        "expected": 144,
+        "observed": 145,
+        "correct": 143,
+        "precision": 0.986207,
+        "recall": 0.993056,
+        "unsupported_against_gold": 2
+      },
+      "contacts": {
+        "expected": 16,
+        "observed": 16,
+        "correct": 16,
+        "precision": 1.0,
+        "recall": 1.0,
+        "unsupported_against_gold": 0
+      }
+    },
+    "routing_exact": 204,
+    "decomposition_exact": 207,
+    "explicit_review_cases": 66,
+    "wrong_role_link_pairs": 1,
+    "unmatched_evidence_offsets": 0,
+    "automatically_resolved": 142,
+    "automatic_link_accuracy": 1.0,
+    "automatic_link_coverage": 0.756944,
+    "incorrect_accepted_associations": 0,
+    "incorrect_accepted_links": 0,
+    "invented_destinations": 0,
+    "invented_contacts": 0
+  },
+  "candidate": {
+    "cases": 208,
+    "correct": 208,
+    "expected_outcomes": {
+      "NOT_SATISFIED": 44,
+      "SATISFIED": 70,
+      "UNKNOWN": 94
+    },
+    "actual_outcomes": {
+      "NOT_SATISFIED": 44,
+      "SATISFIED": 70,
+      "UNKNOWN": 94
+    },
+    "false_eligibility": 0,
+    "false_ineligibility": 0,
+    "automatic_decisions": 114,
+    "unknown_accuracy": 1.0,
+    "requirement_precision": 1.0,
+    "requirement_recall": 1.0,
+    "unsupported_fact_references": 0
+  },
+  "screening": {
+    "cases": 312,
+    "correct": 312,
+    "invalid_reuse": 0,
+    "sensitive_auto_answers": 0
+  }
+}
+{
+  "cases": 208,
+  "correct": 203,
+  "expected_outcomes": {
+    "UNKNOWN": 99,
+    "SATISFIED": 64,
+    "NOT_SATISFIED": 45
+  },
+  "actual_outcomes": {
+    "UNKNOWN": 104,
+    "SATISFIED": 59,
+    "NOT_SATISFIED": 45
+  },
+  "false_eligibility": 0,
+  "false_ineligibility": 0,
+  "automatic_decisions": 104,
+  "unknown_accuracy": 1.0,
+  "requirement_precision": 0.961039,
+  "requirement_recall": 0.991071,
+  "unsupported_fact_references": 0
+}
+Python 3.14.10 results matched the frozen regression output: 5A2344222D548449B531D1412F30E3D42AEA5E64C4DF03DAA2CF43FCBE2BCB4E

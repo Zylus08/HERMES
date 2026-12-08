@@ -5237,6 +5237,307 @@
       "evidence_level": "source_and_documentation",
       "remaining_limitation": "RELEASE BLOCKED while mandatory workflow proof remains incomplete.",
       "external_prerequisite": null
+    },
+    {
+      "id": "M112-G01",
+      "original_milestone": "M11.2",
+      "original_requirement": "Historical evidence and original identities",
+      "status": "PASS",
+      "implementation": [
+        "reports"
+      ],
+      "evidence": [
+        "m112-regression-identities.json",
+        "m112-baseline-python.txt"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "source_and_documentation",
+      "remaining_limitation": null,
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G02",
+      "original_milestone": "M11.2",
+      "original_requirement": "Thirteen intervention lifecycles",
+      "status": "PASS",
+      "implementation": [
+        "frontend/src",
+        "hermes/nexus_services.py"
+      ],
+      "evidence": [
+        "m112-intervention-lifecycle.md",
+        "m112-focused-final.txt"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": "Owner-operated declarations and sign-in use handoff.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G03",
+      "original_milestone": "M11.2",
+      "original_requirement": "Critical production dashboard workflows",
+      "status": "PASS",
+      "implementation": [
+        "frontend/src",
+        "hermes/nexus.py"
+      ],
+      "evidence": [
+        "m112-dashboard-workflows.md",
+        "m112-focused-final.txt",
+        "m112-packaging314.json"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": null,
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G04",
+      "original_milestone": "M11.2",
+      "original_requirement": "Critical accessibility and authorization",
+      "status": "PASS",
+      "implementation": [
+        "frontend/src/ui.tsx"
+      ],
+      "evidence": [
+        "m112-accessibility.md",
+        "m112-focused-final.txt"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": "Targeted browser assertions. Dedicated screen-reader and full WCAG certification are unverified.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G05",
+      "original_milestone": "M11.2",
+      "original_requirement": "Frozen intelligence and automatic decision coverage",
+      "status": "PASS",
+      "implementation": [
+        "scripts/m112_intelligence.py"
+      ],
+      "evidence": [
+        "m112-intelligence.json"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "synthetic_unit_or_local",
+      "remaining_limitation": "Frozen fictional corpora.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G06",
+      "original_milestone": "M11.2",
+      "original_requirement": "Established performance and correct paging",
+      "status": "PASS",
+      "implementation": [
+        "hermes/nexus_views.py",
+        "hermes/axon.py"
+      ],
+      "evidence": [
+        "m112-performance-operations.md",
+        "m112-performance-isolated.json",
+        "m112-performance-background-tasks.json",
+        "m112-performance-discovery.json",
+        "m112-performance-browser-communication.json"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "synthetic_unit_or_local",
+      "remaining_limitation": "Cold first exact search is slower than warm pagination.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G07",
+      "original_milestone": "M11.2",
+      "original_requirement": "Proposed cold overview targets",
+      "status": "PARTIAL",
+      "implementation": [
+        "hermes/nexus_views.py"
+      ],
+      "evidence": [
+        "m112-browser-before.json",
+        "m112-browser-after-isolated.json",
+        "m112-performance-operations.md"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": "Complete 5,000-record overview exceeds proposed 10 seconds. Initial usable shell and established mandatory budgets passed.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G08",
+      "original_milestone": "M11.2",
+      "original_requirement": "Safe admission, stop, and no replay or fabricated receipt",
+      "status": "PASS",
+      "implementation": [
+        "hermes/applicant_ledger.py",
+        "hermes/liaison.py"
+      ],
+      "evidence": [
+        "m112-repeat-admission.txt",
+        "m112-focused-final.txt"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "independent_controlled_service",
+      "remaining_limitation": "Genuine external activity is separately gated.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G09",
+      "original_milestone": "M11.2",
+      "original_requirement": "Future timeout and mixed-workload restart",
+      "status": "PASS",
+      "implementation": [
+        "hermes/task_diagnostics.py"
+      ],
+      "evidence": [
+        "m112-focused-final.txt",
+        "m112-soak-final.json",
+        "m112-performance-operations.md"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "independent_controlled_service",
+      "remaining_limitation": "The original historical submit timeout cause remains undetermined.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G10",
+      "original_milestone": "M11.2",
+      "original_requirement": "Fileless OCR, privacy, and same-account backup",
+      "status": "PASS",
+      "implementation": [
+        "hermes/axon_winocr.ps1"
+      ],
+      "evidence": [
+        "m112-privacy-tests.txt",
+        "m112-privacy-security.md",
+        "m112-packaging314.json"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "actual_local_packaging",
+      "remaining_limitation": "Same-owner Windows DPAPI scope.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G11",
+      "original_milestone": "M11.2",
+      "original_requirement": "Final Windows wheel, clean launch and shutdown",
+      "status": "PASS",
+      "implementation": [
+        "scripts/m11_packaging.py",
+        "start-hermes.ps1"
+      ],
+      "evidence": [
+        "m112-windows-package.md",
+        "m112-packaging314.json"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "actual_local_packaging",
+      "remaining_limitation": "Security-serviced Windows/Python and Chrome Stable release profile.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G12",
+      "original_milestone": "M11.2",
+      "original_requirement": "Confirmed applicable critical and high findings",
+      "status": "PASS",
+      "implementation": [
+        "reports/m112-privacy-security.md"
+      ],
+      "evidence": [
+        "m112-privacy-security.md",
+        "m112-python314-audit.json",
+        "m112-npm-audit.json"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "advisory_registry_and_source",
+      "remaining_limitation": "Scope limited to reviewed versions, vendor sources and supported runtime paths.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G13",
+      "original_milestone": "M11.2",
+      "original_requirement": "Final integrated regression and production bundle",
+      "status": "PASS",
+      "implementation": [
+        "tests",
+        "frontend"
+      ],
+      "evidence": [
+        "m112-final-regression.txt",
+        "m112-final-frontend.txt",
+        "m112-final-build.txt",
+        "m112-regression-identities.json"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": null,
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G14",
+      "original_milestone": "M11.2",
+      "original_requirement": "External statuses and owner activation instructions",
+      "status": "PASS",
+      "implementation": [
+        "docs/m12-owner-activation.md",
+        "docs/m12-owner-quick-start.md"
+      ],
+      "evidence": [
+        "m11-external-dependencies.md",
+        "m112-aegis-final.md"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "source_and_documentation",
+      "remaining_limitation": "Genuine prerequisite gate dispositions unchanged.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M112-G15",
+      "original_milestone": "M11.2",
+      "original_requirement": "Final local release classification",
+      "status": "PASS",
+      "implementation": [
+        "reports/m112-aegis-final.md"
+      ],
+      "evidence": [
+        "m112-aegis-final.md",
+        "m112-performance-operations.md"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.2 local certification evidence date",
+      "verification_environment": "Windows single owner, fictional fixture records and independent local controlled services",
+      "evidence_level": "source_and_documentation",
+      "remaining_limitation": "LOCAL RELEASE CANDIDATE — CONDITIONAL",
+      "external_prerequisite": null
     }
   ],
   "m11_completion": {
@@ -5274,5 +5575,21 @@
       "NOT_TESTED": 1,
       "FAIL": 2
     }
+  },
+  "m112_completion": {
+    "classification": "LOCAL RELEASE CANDIDATE — CONDITIONAL",
+    "baseline_sha": "8bd07599daf78d3f085ced483e66309892575d12",
+    "implementation_sha": "aaf47c26d5abbf67471c2ae69b8714bb25888405",
+    "prior_gates_preserved": 223,
+    "historical_blocked_gates": 16,
+    "gate_counts": {
+      "PASS": 194,
+      "PARTIAL": 24,
+      "SUPERSEDED": 1,
+      "BLOCKED": 16,
+      "NOT_TESTED": 1,
+      "FAIL": 2
+    },
+    "scope": "Windows single-owner application release candidate with genuine integrations separately classified"
   }
 }

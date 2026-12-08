@@ -19,3 +19,5 @@ M11.1 Recovery used the same external boundaries. Its extraction and candidate r
 | Cross-account restore | NOT_TESTED | A portable owner migration plan and separate authorized Windows identity are needed. The current same-account restore passed. |
 
 Historical prerequisites and evidence remain attached to their original gates. [M4.6](m46-evaluation.md) · [M4.7](m47-evaluation.md) · [M5–M6](m56-evaluation.md) · [M7–M8](m78-evaluation.md) · [M9–M10](m910-evaluation.md)
+
+M11.2 used independent fictional ATS and Gmail services for admission, attempted delivery and reconciliation. Every genuine external activation prerequisite above retains its prior status. Existing read-only public evidence retains its original scope. The M12 checklist specifies the employer permission, OAuth consent, integration credentials and separate owner authorizations needed after local certification. [M11.2 decision](m112-aegis-final.md) · [M12 checklist](../docs/m12-owner-activation.md)

@@ -1,0 +1,134 @@
+{
+  "scope": "authenticated ASGI requests with fictional repeated input",
+  "scenario": "discovery",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": 16,
+    "ram": 16831729664
+  },
+  "runs": {
+    "1600": {
+      "scenario": "discovery",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 541.424,
+          "bytes": 18024,
+          "matching_rows": 1600
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 1914.445,
+          "bytes": 37949,
+          "matching_rows": 1600
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 77.47,
+          "p95_ms": 115.45,
+          "total_seconds": 8.271
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 217.5,
+          "p95_ms": 298.07,
+          "total_seconds": 22.931
+        }
+      },
+      "task_failures": [],
+      "background_operations": {
+        "controlled-discovery-refresh": 185
+      },
+      "wall_seconds": 31.202191100001073,
+      "cpu_seconds": 27.6875,
+      "database_bytes": 17055744,
+      "profile": {},
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 101359616
+    },
+    "5000": {
+      "scenario": "discovery",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 3032.277,
+          "bytes": 18024,
+          "matching_rows": 5000
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 9321.873,
+          "bytes": 37949,
+          "matching_rows": 5000
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 193.37,
+          "p95_ms": 234.98,
+          "total_seconds": 19.568
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 558.58,
+          "p95_ms": 676.0,
+          "total_seconds": 57.172
+        }
+      },
+      "task_failures": [],
+      "background_operations": {
+        "controlled-discovery-refresh": 457
+      },
+      "wall_seconds": 76.74054530000103,
+      "cpu_seconds": 70.609375,
+      "database_bytes": 52563968,
+      "profile": {},
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 136253440
+    }
+  },
+  "rss_after_last_run_bytes": 133496832
+}

@@ -1,0 +1,72 @@
+Trial 1
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- E:\HERMES\.hermes\m112-test314\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.170.33
+collecting ... collected 6 items
+
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 16%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [ 33%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[0] PASSED [ 50%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[1] PASSED [ 66%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[2] PASSED [ 83%]
+tests/test_m11_defensive.py::test_storage_failure_cannot_replay_a_claimed_external_task PASSED [100%]
+
+============================== warnings summary ===============================
+.hermes\m112-test314\Lib\site-packages\fastapi\testclient.py:1
+  E:\HERMES\.hermes\m112-test314\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 8.30s =========================
+Trial 2
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- E:\HERMES\.hermes\m112-test314\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.170.33
+collecting ... collected 6 items
+
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 16%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [ 33%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[0] PASSED [ 50%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[1] PASSED [ 66%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[2] PASSED [ 83%]
+tests/test_m11_defensive.py::test_storage_failure_cannot_replay_a_claimed_external_task PASSED [100%]
+
+============================== warnings summary ===============================
+.hermes\m112-test314\Lib\site-packages\fastapi\testclient.py:1
+  E:\HERMES\.hermes\m112-test314\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 6.61s =========================
+Trial 3
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- E:\HERMES\.hermes\m112-test314\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.170.33
+collecting ... collected 6 items
+
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 16%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [ 33%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[0] PASSED [ 50%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[1] PASSED [ 66%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[2] PASSED [ 83%]
+tests/test_m11_defensive.py::test_storage_failure_cannot_replay_a_claimed_external_task PASSED [100%]
+
+============================== warnings summary ===============================
+.hermes\m112-test314\Lib\site-packages\fastapi\testclient.py:1
+  E:\HERMES\.hermes\m112-test314\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 1 warning in 9.34s =========================

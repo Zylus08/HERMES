@@ -1,0 +1,136 @@
+{
+  "scope": "authenticated ASGI requests with fictional repeated input",
+  "scenario": "background-tasks",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": 16,
+    "ram": 16831729664
+  },
+  "runs": {
+    "1600": {
+      "scenario": "background-tasks",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 402.437,
+          "bytes": 18024,
+          "matching_rows": 1600
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 1351.794,
+          "bytes": 37949,
+          "matching_rows": 1600
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 89.9,
+          "p95_ms": 141.44,
+          "total_seconds": 9.359
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 233.12,
+          "p95_ms": 305.05,
+          "total_seconds": 23.924
+        }
+      },
+      "task_failures": [],
+      "background_operations": {
+        "stage": 101,
+        "commit": 26
+      },
+      "wall_seconds": 33.28345639999861,
+      "cpu_seconds": 33.4375,
+      "database_bytes": 18227200,
+      "profile": {},
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 107839488
+    },
+    "5000": {
+      "scenario": "background-tasks",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 2965.359,
+          "bytes": 18024,
+          "matching_rows": 5000
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 9994.701,
+          "bytes": 37949,
+          "matching_rows": 5000
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 217.71,
+          "p95_ms": 302.39,
+          "total_seconds": 22.374
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 599.42,
+          "p95_ms": 774.18,
+          "total_seconds": 60.844
+        }
+      },
+      "task_failures": [],
+      "background_operations": {
+        "stage": 229,
+        "commit": 58
+      },
+      "wall_seconds": 83.21763509999982,
+      "cpu_seconds": 98.875,
+      "database_bytes": 55091200,
+      "profile": {},
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 137441280
+    }
+  },
+  "rss_after_last_run_bytes": 133730304
+}

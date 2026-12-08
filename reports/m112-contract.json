@@ -1,0 +1,42 @@
+{
+  "mode": "implement",
+  "objective": "Certify the existing Windows local release against the independently achievable M11.2 gates.",
+  "baseline": {
+    "sha": "8bd07599daf78d3f085ced483e66309892575d12",
+    "working_tree": "clean",
+    "python": 218,
+    "frontend": 3
+  },
+  "policy": {
+    "planning": "deep",
+    "context_depth": "dependency",
+    "verification_depth": "impact",
+    "delegation": "none"
+  },
+  "risk": "high",
+  "budget": "deep",
+  "acceptance_criteria": [
+    "Preserve historical evidence and test identities.",
+    "Close each applicable intervention, production-browser and accessibility gate with traceable evidence.",
+    "Measure protected cold overview and search and preserve established interactive budgets.",
+    "Verify privacy, concurrency, diagnostics, frozen intelligence and clean Windows packaging.",
+    "Publish cumulative evidence, owner activation instructions and one release classification."
+  ],
+  "non_goals": [
+    "Genuine external writes or actual owner data",
+    "New integrations, intelligence architecture or infrastructure",
+    "Modified gold labels or longer test deadlines",
+    "Release tag or remote push"
+  ],
+  "allowed_write_scope": [
+    "hermes/",
+    "frontend/",
+    "tests/",
+    "scripts/",
+    "docs/",
+    "reports/",
+    ".hermes/"
+  ],
+  "verification": "Production bundle and authenticated API, fictional independent ATS/Gmail, Windows clean packaging, existing frozen corpora and regressions",
+  "schema_note": "The installed Gravitas package describes contract fields without shipping a schemas directory."
+}
