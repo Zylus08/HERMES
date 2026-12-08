@@ -97,7 +97,8 @@ def test_private_downloads_validation_and_stop_without_frontend(tmp_path):
         assert client.post("/api/action/application-submit", headers=headers, json={"id": str(uuid4()), "approved": True}).status_code == 422
         assert client.post("/api/action/stop", headers=headers, json={"enabled": True}).status_code == 200
         assert client.post("/api/action/mail-send", headers=headers, json={"id": str(uuid4()), "grant": str(uuid4())}).status_code == 409
-        assert client.post("/api/action/application-submit", headers=headers, json={"id": str(uuid4())}).status_code == 409
+        request = {"id": str(uuid4()), "digest": "a" * 64}
+        assert client.post("/api/action/application-submit", headers=headers, json=request).status_code == 409
         assert not service.tasks.history()
 
 

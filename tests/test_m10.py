@@ -152,17 +152,18 @@ def test_controlled_approval_browser_mail_and_recruitment(ledger):
             assert action(client, headers, "application-inspect", {"id": app})["status"] == "complete"
             view = client.get("/api/application/" + app).json()
             assert view["manifest"] and not view["authorization"]["submit"]
-            unapproved = action(client, headers, "application-submit", {"id": app})
-            assert unapproved["status"] == "failed" and portal.writes == []
             digest = view["application"]["digest"]
+            reviewed = {"id": app, "digest": digest}
+            unapproved = action(client, headers, "application-submit", reviewed)
+            assert unapproved["status"] == "failed" and portal.writes == []
             assert action(client, headers, "application-approve", {"id": app, "digest": "a" * 64, "operation": "submit"}).status_code == 409
             assert action(client, headers, "application-approve", {"id": app, "digest": digest, "operation": "submit"}).status_code == 200
             action(client, headers, "stop", {"enabled": True})
-            assert action(client, headers, "application-submit", {"id": app}).status_code == 409
+            assert action(client, headers, "application-submit", reviewed).status_code == 409
             action(client, headers, "stop", {"enabled": False})
-            done = action(client, headers, "application-submit", {"id": app})
+            done = action(client, headers, "application-submit", reviewed)
             assert done["status"] == "complete" and done["result"][0]["state"] == State.SUBMISSION_VERIFIED and len(portal.writes) == 1
-            repeat = action(client, headers, "application-submit", {"id": app})
+            repeat = action(client, headers, "application-submit", reviewed)
             assert repeat["status"] == "failed" and len(portal.writes) == 1
             event = action(client, headers, "application-event", {"id": app, "outcome": "INTERVIEW_REQUESTED", "evidence": "Fictional interview invitation"})
             assert event["result"]["current"] == "INTERVIEW_REQUESTED"
@@ -194,7 +195,7 @@ def test_controlled_approval_browser_mail_and_recruitment(ledger):
             changed_batch = action(client, headers, "applications-execute", {"operation": "submit", "entries": [{
                 "id": uncertain, "digest": uncertain_digest,
             }]})
-            assert "changed after the batch review" in changed_batch["result"][0]["reason"]
+            assert "changed after the review" in changed_batch["result"][0]["reason"]
             assert len(portal.writes) == 1
             assert action(client, headers, "application-approve", {"id": uncertain, "digest": current_digest, "operation": "submit"}).status_code == 200
             def interrupted(point):
@@ -202,11 +203,12 @@ def test_controlled_approval_browser_mail_and_recruitment(ledger):
                     raise RuntimeError("Controlled receipt interruption")
 
             service.operator.fault = interrupted
-            result = action(client, headers, "application-submit", {"id": uncertain})
+            reviewed = {"id": uncertain, "digest": current_digest}
+            result = action(client, headers, "application-submit", reviewed)
             assert result["status"] == "needs-reconciliation"
             reconciled = action(client, headers, "application-reconcile", {"id": uncertain})
             assert reconciled["result"]["state"] == State.SUBMISSION_AMBIGUOUS
-            action(client, headers, "application-submit", {"id": uncertain})
+            action(client, headers, "application-submit", reviewed)
             assert [path for path, _ in portal.writes] == ["/standard/send", "/ambiguous/send"]
 
 

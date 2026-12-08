@@ -10,7 +10,11 @@ import tempfile
 import time
 from contextlib import closing, contextmanager
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
+
+import psutil
+from playwright.sync_api import expect, sync_playwright
 
 from hermes.models import CandidateProfile, Fact
 from hermes.store import Store
@@ -53,6 +57,12 @@ def launch(command, directory, label):
                 raise RuntimeError(f"{label} did not print its one-use bootstrap link")
             body, headers = request("/api/bootstrap", headers={"Origin": SITE}, payload={"token": token})
             auth = {"Origin": SITE, "Cookie": headers["Set-Cookie"].split(";", 1)[0], "X-Hermes-CSRF": body["csrf"]}
+            try:
+                request("/api/bootstrap", headers={"Origin": SITE}, payload={"token": token})
+            except HTTPError as error:
+                assert error.code == 403
+            else:
+                raise AssertionError("The launcher token was accepted a second time")
             yield proc, auth
         finally:
             if proc.poll() is None:
@@ -95,6 +105,13 @@ def main():
         results = {}
         with launch(command, root, "fresh-wheel") as (process, auth):
             proc_boot = process.pid
+            root_process = psutil.Process(proc_boot)
+            listeners = [(child, socket.laddr.ip, socket.laddr.port)
+                         for child in [root_process, *root_process.children(recursive=True)]
+                         for socket in child.connections(kind="tcp") if socket.status == psutil.CONN_LISTEN]
+            assert [(address, port) for _, address, port in listeners] == [("127.0.0.1", 8765)], listeners
+            results["loopback_listener_verified"] = True
+            results["bootstrap_reuse_refused"] = True
             html, _ = request("/")
             bundle, _ = request("/assets/nexus.js")
             assert b"/assets/nexus.js" in html and len(bundle) > 20_000
@@ -116,7 +133,7 @@ def main():
                 assert snapshot.execute("PRAGMA quick_check").fetchone()[0] == "ok"
                 assert snapshot.execute("PRAGMA user_version").fetchone()[0] == 1
             results["sqlite_snapshot"] = {"integrity": "ok", "schema_version": 1}
-            process.terminate()
+            listeners[0][0].terminate()
             process.wait(timeout=8)
 
         with launch(command, root, "wheel-restart") as (process, auth):
@@ -136,12 +153,25 @@ def main():
 
         if os.name == "nt":
             launch_command = ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "RemoteSigned", "-File",
-                              str(ROOT / "start-hermes.ps1"), "-Database", str(root / "launcher.sqlite3"), "-NoOpen"]
+                              str(ROOT / "start-hermes.ps1"), "-Database", str(root / "launcher.sqlite3"), "-NoOpen", "-Python", python]
             with launch(launch_command, root, "windows-launcher") as (process, auth):
                 assert request("/healthz")[0]["status"] == "running"
-                assert request("/api/shutdown", headers=auth, payload={})[0]["stopping"]
+                with sync_playwright() as engine:
+                    browser = engine.chromium.launch(channel="chrome", headless=True, chromium_sandbox=True)
+                    context = browser.new_context()
+                    cookie_name, cookie_value = auth["Cookie"].split("=", 1)
+                    context.add_cookies([{"name": cookie_name, "value": cookie_value, "url": SITE + "/",
+                                          "httpOnly": True, "secure": True, "sameSite": "Strict"}])
+                    page = context.new_page()
+                    page.goto(SITE + "/#health")
+                    page.get_by_role("button", name="Shut down HERMES", exact=True).click()
+                    dialog = page.get_by_role("dialog", name="Shut down the local dashboard?")
+                    dialog.get_by_role("button", name="Confirm shutdown", exact=True).click()
+                    expect(page.get_by_text("HERMES is shutting down.", exact=False)).to_be_visible()
+                    browser.close()
                 assert process.wait(timeout=12) == 0
                 results["actual_windows_launcher"] = True
+                results["production_browser_shutdown"] = True
         args.output.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(results, indent=2))
 

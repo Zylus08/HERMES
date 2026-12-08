@@ -108,6 +108,7 @@ class Axon:
         self.store = store
         self.ledger = ApplicantLedger(store)
         self.search_projection = ReadProjection()
+        self.source_projection = ReadProjection()
         self.resolver = resolver
         self.lookup = lookup or (lambda platform, url: ADAPTERS[platform].lookup(url))
         with store.connect(write=True) as db:
@@ -194,7 +195,7 @@ class Axon:
         return self._detail(row)
 
     @staticmethod
-    def _search_card(plan, review, meta):
+    def _search_card(plan, review):
         proposal = _decode(plan)
         reviewed = _decode(review) if review else {}
         title = {**proposal, **reviewed}
@@ -204,12 +205,30 @@ class Axon:
             "employer": title["employer"], "role": title["role"], "route": title["route"],
             "employment": " ".join(e["value"] for e in proposal["evidence"] if e["field"] == "employment"),
             "location": " ".join(e["value"] for e in proposal["evidence"] if e["field"] == "location"),
-            "source": _decode(meta)["kind"], "availability": reviewed.get("availability"),
+            "availability": reviewed.get("availability"),
             "eligibility": fit.get("eligibility"), "compatibility": fit.get("compatibility"),
             "profile_revision": reviewed.get("profile_revision"), "fact_ids": tuple(fit.get("supporting_facts", ())),
+            "proposal_role": proposal["role"], "review_reasons": tuple(proposal["review"]),
+            "deadlines": tuple(proposal["deadlines"]),
             "deadline": min((entry["due"] or entry["date_only"] for entry in proposal["deadlines"]
                              if entry["due"] or entry["date_only"]), default=""),
         }
+
+    def _source_kind(self, row):
+        return self.source_projection.get(row["source"], (row["meta"],), lambda meta: _decode(meta)["kind"])
+
+    def summaries(self):
+        """Return current protected cards for ledger-wide counts and inboxes."""
+        with self.store.connect() as db:
+            rows = db.execute("""SELECT o.id,o.source,o.application,o.plan,o.review,s.meta
+                FROM axon_opportunities o JOIN axon_sources s ON s.id=o.source
+                ORDER BY s.created DESC,o.source_position""").fetchall()
+        return [
+            {**self.search_projection.get(row["id"], (row["plan"], row["review"]), self._search_card),
+             "id": row["id"], "application": row["application"], "source": row["source"],
+             "kind": self._source_kind(row), "reviewed": row["review"] is not None}
+            for row in rows
+        ]
 
     def list(self, *, route: Route | None = None, query: str = "", offset: int = 0, limit: int = 50,
              filters: dict | None = None, sort: str = "latest", awaiting: bool = False) -> dict:
@@ -229,12 +248,12 @@ class Axon:
                 AND (NOT ? OR o.review IS NULL) ORDER BY s.created DESC,o.source_position""", (route, route, awaiting))
             items = []
             for row in rows:
-                card = self.search_projection.get(row["id"], (row["plan"], row["review"], row["meta"]), self._search_card)
+                card = self.search_projection.get(row["id"], (row["plan"], row["review"]), self._search_card)
                 if needle and needle not in card["fingerprint"]:
                     continue
                 current = card["profile_revision"] == profile.revision and current_facts.issuperset(card["fact_ids"])
-                values = {key: card[key] for key in ("employer", "role", "employment", "location", "source", "deadline")}
-                values.update(availability=card["availability"] or row["state"] or card["route"],
+                values = {key: card[key] for key in ("employer", "role", "employment", "location", "deadline")}
+                values.update(source=self._source_kind(row), availability=card["availability"] or row["state"] or card["route"],
                               eligibility=card["eligibility"] if current else None, capability=row["level"],
                               imported=row["created"], review="reviewed" if row["review"] else "pending")
                 if any(value.casefold() not in str(values.get(field) or "").casefold()

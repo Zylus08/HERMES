@@ -15,6 +15,7 @@ from .candidate import MAX_DOCUMENT, extract_document, read_bounded, staged_clai
 from .ingestion import normalize
 from .models import CandidateProfile, Job, Match, Mode, Prepared, REVIEW_ONLY, Resume, Role, ScreeningAnswer, StandingGrant, State, utcnow
 from .security import MOCK_HOST, seal, sha256, unseal
+from .task_diagnostics import trace_database
 
 
 SCHEMA = """
@@ -123,18 +124,19 @@ class Store:
 
     @contextmanager
     def connect(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
-        db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
-        db.row_factory = sqlite3.Row
-        try:
-            db.execute("PRAGMA foreign_keys=ON")
-            db.execute("PRAGMA synchronous=FULL")
-            if write:
-                db.execute("BEGIN IMMEDIATE")
-            yield db
-            if write:
-                db.commit()
-        finally:
-            db.close()
+        with trace_database(write):
+            db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
+            db.row_factory = sqlite3.Row
+            try:
+                db.execute("PRAGMA foreign_keys=ON")
+                db.execute("PRAGMA synchronous=FULL")
+                if write:
+                    db.execute("BEGIN IMMEDIATE")
+                yield db
+                if write:
+                    db.commit()
+            finally:
+                db.close()
 
     @contextmanager
     def worker(self, *, scope: str = "") -> Iterator[None]:

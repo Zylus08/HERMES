@@ -84,6 +84,10 @@ class Connection(Model):
     def account(self) -> str:
         return sha256(self.subject.encode())
 
+    @property
+    def review_scope(self) -> str:
+        return sha256(f"{self.account}:{self.generation}".encode())
+
 
 def configured(store: Store) -> Connection | None:
     data = store.private_setting(OAUTH_KEY)

@@ -22,6 +22,7 @@ from .hunter import Hunter, Preferences
 from .liaison import Contact, Liaison
 from .models import Job, Model, Role, utcnow
 from .nexus_tasks import RejectedAction, TaskQueue
+from .task_diagnostics import mark
 from .nexus_views import Views
 from .opportunity_sources import Employer
 from .provider import ProviderConfig
@@ -129,6 +130,7 @@ class ScreeningReview(One):
 class AssociationReview(One):
     decision: Literal["confirm", "reject", "unrelated"]
     application: str | None = Field(default=None, max_length=150)
+    scope: str = Field(pattern=r"^[0-9a-f]{64}$")
 
 
 class ContactDraft(Model):
@@ -177,7 +179,7 @@ ACTIONS = {
     "intake-stage": SourceInput, "intake-commit": TypeAdapter(list[Review]), "x-post": XPost,
     "axon-outreach": SourceOutreach, "opportunity-assistance": One,
     "applications-prepare": Entries, "applications-execute": ReviewedBatch,
-    "application-inspect": One, "application-fill": One, "application-submit": One,
+    "application-inspect": One, "application-fill": ExactDraft, "application-submit": ExactDraft,
     "application-manual": TextReview, "application-reconcile": One, "application-event": EventReview,
     "candidate-stage": Upload, "candidate-resume": ResumeRegistration, "candidate-facts": FactReview,
     "discovery-register": Employer, "discovery-company": Company, "discovery-alternatives": One, "discovery-prepare": One,
@@ -260,7 +262,7 @@ class NexusServices:
             raise RejectedAction("This application requires an available, current browser permission")
         self.applicant.permission(identity).check(operation)
         if expected_digest is not None and expected_digest != row["digest"]:
-            raise RejectedAction("This application changed after the batch review")
+            raise RejectedAction("This application changed after the review")
         if operation != "inspect" and not self.applicant.authorization(identity)[operation]:
             raise RejectedAction("Review and authorize this exact browser action")
         return self._operator().work(app=identity, stage=operation, expected_digest=expected_digest)
@@ -329,7 +331,10 @@ class NexusServices:
             case "mail-cancel":
                 self.liaison.cancel(request.id, self.draft_account(request.id))
             case "mail-associate":
-                self.sentinel.review(self.mail_account(), request.id, request.decision, request.application)
+                mailbox = gmail.configured(self.store)
+                if not mailbox or mailbox.review_scope != request.scope:
+                    raise Conflict("The reviewed Gmail connection changed. Open the message again.")
+                self.sentinel.review(mailbox.account, request.id, request.decision, request.application)
             case "discovery-watch":
                 return self.hunter.watch(request.id, request.minutes, request.roles)
             case "discovery-unwatch":
@@ -394,8 +399,10 @@ class NexusServices:
                     progress(30 + index * 60 // len(request.ids), f"Preparing application {index + 1} of {len(request.ids)}")
                     results.extend(analyze_batch(self.applicant, [self.applicant.get(identity)], prepare=True))
                 return results
-            case "application-inspect" | "application-fill" | "application-submit":
-                return self._browser_action(request.id, action.removeprefix("application-"))
+            case "application-inspect":
+                return self._browser_action(request.id, "inspect")
+            case "application-fill" | "application-submit":
+                return self._browser_action(request.id, action.removeprefix("application-"), request.digest)
             case "applications-execute":
                 if len({entry.id for entry in request.entries}) != len(request.entries):
                     raise RejectedAction("Review each application only once")
@@ -414,9 +421,13 @@ class NexusServices:
                 self.applicant.manual(request.id, request.evidence, request.reference)
                 return self.applicant.report(request.id)
             case "application-reconcile":
+                mark(operation="application-reconciliation")
                 with self.store.worker():
                     self.applicant.recover()
-                return self.applicant.report(request.id)
+                report = self.applicant.report(request.id)
+                if report.get("attempt"):
+                    mark(admission="ats-request-admitted", confirmation=report["state"])
+                return report
             case "application-event":
                 self.sentinel.owner_event(request.id, request.outcome, request.evidence)
                 return self.sentinel.lifecycle(request.id)

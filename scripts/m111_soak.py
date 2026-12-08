@@ -8,6 +8,7 @@ import tempfile
 import time
 from collections import Counter, defaultdict
 from contextlib import closing
+from datetime import UTC, datetime
 from pathlib import Path
 
 import psutil
@@ -19,6 +20,13 @@ from m111_profile import setup_auxiliary
 
 
 def run(database, seconds, destination):
+    scope = ["applicant_browser.py", "applicant_ledger.py", "axon.py", "axon_extract.py", "axon_inputs.py",
+             "gmail.py", "job_intelligence.py", "nexus.py", "nexus_services.py", "nexus_tasks.py",
+             "nexus_views.py", "store.py", "liaison.py"]
+    if (ROOT / "hermes" / "task_diagnostics.py").is_file():
+        scope.append("task_diagnostics.py")
+    hashes = {file: hashlib.sha256((ROOT / "hermes" / file).read_bytes()).hexdigest() for file in scope}
+    began = datetime.now(UTC)
     service = make_service(database)
     deadlines = time.monotonic()
     end = deadlines + seconds
@@ -38,6 +46,8 @@ def run(database, seconds, destination):
                 if phase:
                     restart_times.append(round(time.monotonic() - beginning, 3))
                 while time.monotonic() < cutoff:
+                    if not database.is_file():
+                        raise RuntimeError("The explicitly selected fictional soak database disappeared")
                     start = time.monotonic()
                     work = [
                         ("stage", lambda: action(client, headers, "intake-stage", source(cycle).model_dump(mode="json"))),
@@ -73,14 +83,15 @@ def run(database, seconds, destination):
                     time.sleep(max(0, 2 - (time.monotonic() - start)))
     with closing(sqlite3.connect(database)) as db:
         integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
-    scope = ["axon.py","axon_extract.py","axon_inputs.py","job_intelligence.py","nexus.py","nexus_tasks.py","nexus_views.py","store.py","liaison.py"]
+    assert all(hashlib.sha256((ROOT / "hermes" / file).read_bytes()).hexdigest() == value for file, value in hashes.items()), (
+        "Production sources changed during the soak")
     return {
-        "configured_seconds": seconds, "actual_seconds": time.monotonic() - deadlines, "cycles": cycle,
+        "started_at": began.isoformat(), "configured_seconds": seconds, "actual_seconds": time.monotonic() - deadlines, "cycles": cycle,
         "process_tree_peak_rss_bytes": resources.peak_rss, "parent_cpu_seconds": resources.cpu_seconds,
         "restart_seconds": restart_times, "failure_count": len(failures), "failures": failures, "samples": samples,
         "operations": {label: measurements(values) for label, values in operations.items()}, "operation_counts": dict(counts),
         "database_final_bytes": bytes_on_disk(database), "integrity_check": integrity,
-        "sha256": {file: hashlib.sha256((ROOT/"hermes"/file).read_bytes()).hexdigest() for file in scope},
+        "sha256": hashes,
         "scope": "Production ASGI intake, opportunities, applications, cached communications, controlled discovery and planned restart; all fictional.",
     }
 
@@ -89,10 +100,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--seconds", type=int, default=1800)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--scratch", type=Path, help="Existing directory for the disposable database")
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("Choose a positive runtime")
-    with tempfile.TemporaryDirectory(prefix="m111-controlled-") as directory:
+    with tempfile.TemporaryDirectory(prefix="m111-controlled-", dir=args.scratch) as directory:
         result = run(Path(directory) / "soak.sqlite3", args.seconds, args.output)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(result["actual_seconds"], "seconds", result["cycles"], "cycles", result["failure_count"], "failures")

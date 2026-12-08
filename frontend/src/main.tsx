@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { unlock, useResource } from "./api";
+import { SESSION_ENDED, unlock, useResource } from "./api";
 import { Applications, Interventions } from "./applications";
 import { Intake, Opportunities } from "./opportunities";
 import { Candidate, Communications } from "./people";
@@ -36,12 +36,13 @@ function Frame() {
   const [menu, setMenu] = useState(false);
   const { page, id } = locationState;
   const health = useResource("settings");
+  const initialNavigation = useRef(true);
   useEffect(() => {
     const update = () => { setMenu(false); setLocationState(locationPage()); };
     const keys = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setSearch((previous) => !previous);
+        if (!document.querySelector("dialog[open]")) setSearch(true);
       }
       if (event.key === "Escape") setMenu(false);
     };
@@ -53,7 +54,8 @@ function Frame() {
     document.title = routes[page][0] + " · HERMES";
     if (page !== "overview") document.getElementById("workspace-content")?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-    health.refresh();
+    if (initialNavigation.current) initialNavigation.current = false;
+    else health.refresh();
   }, [page, id, health.refresh]);
   return <div className="app-shell">
     <a className="skip" href="#workspace-content" onClick={(event) => { event.preventDefault(); document.getElementById("workspace-content")?.focus(); }}>Skip to workspace</a>
@@ -83,7 +85,15 @@ function Frame() {
 function App() {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => { void unlock().then(() => setReady(true)).catch((failure) => setError(failure.message)); }, []);
+  useEffect(() => {
+    const expire = () => {
+      setReady(false);
+      setError("Your local session ended.");
+    };
+    window.addEventListener(SESSION_ENDED, expire);
+    void unlock().then(() => setReady(true)).catch((failure) => setError(failure.message));
+    return () => window.removeEventListener(SESSION_ENDED, expire);
+  }, []);
   return ready ? <Frame /> : <div className="locked"><div className="identity"><span className="wordmark-icon" aria-hidden="true"><i /><i /><i /></span><strong>HERMES</strong></div>
     <h1>{error ? "Open your local workspace" : "Opening Mission Control"}</h1>
     <p role={error ? "alert" : "status"}>{error || "Checking your local HERMES session…"}</p>{error && <p>Run <code>.\start-hermes.ps1</code> from the HERMES folder. The launcher opens a one-use session in your browser.</p>}</div>;

@@ -27,6 +27,7 @@ from .resolver import sanitize
 from .security import RemoteUnavailable, seal, sha256, unseal
 from .sentinel import Event, Lifecycle, Sentinel
 from .store import Conflict, Store
+from .task_diagnostics import mark
 
 
 SCHEMA = (
@@ -399,6 +400,7 @@ class Liaison:
         with self.store.connect(write=True) as db:
             db.execute("UPDATE mail_outbox SET state=?,receipt=COALESCE(?,receipt) WHERE id=? AND state IN (?,?,?)",
                        (state, seal(json.dumps(receipt).encode()) if receipt else None, identity, SendState.SEND_ADMITTED, SendState.SEND_AMBIGUOUS, SendState.SENT_UNVERIFIED))
+        mark(confirmation=state.value)
 
     def send(self, gmail: Gmail, identity: str, grant: str, *, fault=None) -> dict:
         gmail.require("send")
@@ -408,6 +410,7 @@ class Liaison:
             if fault:
                 fault("before-admission")
             draft, raw = self._admit(gmail, identity, grant)
+            mark(admission="mail-request-admitted")
             if fault:
                 fault("after-admission")
             try:
@@ -446,12 +449,14 @@ class Liaison:
                                  new=old if old in FINAL_FOLLOWUP else new, confidence=1, reviewed=True), "sent:" + manifest.id)
 
     def reconcile(self, gmail: Gmail, identity: str) -> dict:
+        mark(operation="mail-reconciliation")
         gmail.require("read")
         with self.store.worker():
             self.recover()
             account = gmail.connection.account
             with self.store.connect() as db:
                 row, draft = self._row(db, identity, account)
+            mark(confirmation=row["state"])
             if row["state"] not in {SendState.SEND_AMBIGUOUS, SendState.SENT_UNVERIFIED}:
                 return self.review(identity, account)
             raw, message_id = _wire(draft)

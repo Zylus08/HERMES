@@ -12,6 +12,7 @@ from .privacy import redact
 from .resolver import sanitize
 from .security import seal, sha256, unseal
 from .store import Store
+from .task_diagnostics import mark
 
 
 SESSION_PREFIX = "m47-session:"
@@ -296,7 +297,8 @@ class ApplicantLedger:
             db.execute("INSERT INTO browser_attempts VALUES(?,?,?,?,?,NULL)",
                        (identity, app, permission.key, manifest.destination, utcnow().isoformat()))
             self._move(db, app, State.SUBMISSION_IN_PROGRESS, "browser-native-packet-admitted-once")
-            return identity
+        mark(admission="ats-request-admitted")
+        return identity
 
     def finish(self, app: str, attempt: str, evidence: dict | None, *, ambiguous: bool) -> None:
         with self.store.connect(write=True) as db:
@@ -309,6 +311,7 @@ class ApplicantLedger:
                 db.execute("UPDATE browser_attempts SET evidence=? WHERE id=?", (seal(json.dumps(evidence).encode()), attempt))
             state = State.SUBMISSION_VERIFIED if verified else State.SUBMISSION_AMBIGUOUS if ambiguous else State.SUBMITTED_UNVERIFIED
             self._move(db, app, state, "browser-job-bound-tenant-reference" if verified else "missing-independent-browser-confirmation")
+        mark(confirmation=state.value)
 
     def recover(self) -> None:
         with self.store.connect(write=True) as db:

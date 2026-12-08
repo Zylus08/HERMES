@@ -75,12 +75,18 @@ function ApplicationDetail({ id }: { id: string }) {
   if (!data) return <Notice error={resource.error} loading={resource.loading} />;
   const row = data.application;
   const plan = data.checklist;
+  const fit = data.fit_current ? plan.intelligence : null;
   const manifest = data.manifest;
   const rights = data.authorization;
   const checkpoint = data.report.checkpoint;
   const submitted = ["SUBMISSION_IN_PROGRESS", "SUBMISSION_VERIFIED", "SUBMISSION_AMBIGUOUS", "SUBMITTED_UNVERIFIED", "CANCELLED", "CLOSED", "INELIGIBLE"].includes(row.state);
   const activePermission = Boolean(row.permission) && !submitted && row.reason !== "owner-paused";
-  const run = (action: string, payload: unknown = { id }) => void operation.run(action, payload, () => setApproval(null));
+  const run = (action: string, payload: unknown = { id }) => {
+    setApproval(null);
+    void operation.run(action, payload).then((complete) => {
+      if (!complete && ["application-approve", "application-fill", "application-submit"].includes(action)) resource.refresh();
+    });
+  };
   function record(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(event.currentTarget));
@@ -102,12 +108,13 @@ function ApplicationDetail({ id }: { id: string }) {
         <Definition rows={[["Recruitment", <Status value={data.recruitment.current} />], ["Capability", row.level],
           ["Authorization", rights.submit ? "Submission authorized" : rights.fill ? "Fill authorized" : "No active approval"],
           ["Destination", manifest?.destination || plan.handoff_url], ["Candidate revision", plan.profile_revision],
-          ["Résumé", plan.resume?.label], ["Eligibility", plan.intelligence?.eligibility ? pretty(plan.intelligence.eligibility) : "Review required"],
-          ["Compatibility", plan.intelligence?.compatibility ?? "Missing evidence"]]} />
+          ["Résumé", plan.resume?.label], ["Eligibility", fit?.eligibility ? pretty(fit.eligibility) : "Review required"],
+          ["Compatibility", fit?.compatibility ?? "Missing evidence"]]} />
+        {!data.fit_current && <p className="notice" role="status">Candidate evidence changed or expired. Prepare the application again for a current assessment.</p>}
         <CodeDetails title="Required answers and evidence" data={manifest?.fields || plan.reviewed_job_answers} />
         <CodeDetails title="Unresolved requirements" data={plan.unresolved?.join("\n")} />
         <CodeDetails title="Supporting documents and drafts" data={plan.supporting_drafts} />
-        <CodeDetails title="Candidate fit and criteria" data={plan.intelligence} />
+        <CodeDetails title="Candidate fit and criteria" data={fit} />
         {plan.resume && <a className="button" href={"/api/application/" + id + "/resume"} download>Export approved résumé</a>}
       </Panel>
       <Panel title="Recruitment timeline">
@@ -129,7 +136,7 @@ function ApplicationDetail({ id }: { id: string }) {
           {activePermission && <button disabled={operation.busy} onClick={() => run("application-inspect")}>Inspect application form</button>}
           {activePermission && manifest && ["L2", "L3"].includes(row.level) && <button disabled={operation.busy} onClick={() => setApproval("fill")}>Review fill approval</button>}
           {activePermission && manifest && row.level === "L3" && !manifest.unresolved?.length && <button disabled={operation.busy} onClick={() => setApproval("submit")}>Review submission approval</button>}
-          {rights.fill && <button disabled={operation.busy} onClick={() => run("application-fill")}>Run authorized fill</button>}
+          {rights.fill && <button disabled={operation.busy} onClick={() => run("application-fill", { id, digest })}>Run authorized fill</button>}
           {rights.submit && <button className="danger" disabled={operation.busy} onClick={() => setApproval("execute")}>Submit externally</button>}
           {(rights.fill || rights.submit) && <button disabled={operation.busy} onClick={() => run("application-revoke")}>Revoke approval</button>}
           {!submitted && <button disabled={operation.busy} onClick={() => run(row.reason === "owner-paused" ? "application-resume" : "application-pause")}>{row.reason === "owner-paused" ? "Resume" : "Pause"}</button>}
@@ -156,7 +163,7 @@ function ApplicationDetail({ id }: { id: string }) {
       {approval === "fill" && <p>Fill approval covers the reviewed fields in the isolated browser session. The submission action requires separate approval.</p>}
       <div className="actions"><button onClick={() => setApproval(null)}>Back</button>
         <button className={approval === "execute" || approval === "cancel" ? "danger" : "primary"} disabled={operation.busy}
-          onClick={() => approval === "cancel" ? run("application-cancel") : approval === "execute" ? run("application-submit")
+          onClick={() => approval === "cancel" ? run("application-cancel") : approval === "execute" ? run("application-submit", { id, digest })
             : run("application-approve", { id, digest, operation: approval })}>
           {approval === "execute" ? "Confirm external application submission" : approval === "cancel" ? "Confirm cancellation" : "Approve exact " + approval}</button></div>
     </Dialog>}

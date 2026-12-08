@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type FormEvent } from "react";
 import { get, operate, type RecordData } from "./api";
 import { pretty, safeLink } from "./presentation";
 
@@ -66,12 +66,19 @@ export function PageLinks({ total, offset, size, change }: { total: number; offs
 
 export function Dialog({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
-    dialog.current?.showModal();
-    dialog.current?.querySelector<HTMLElement>("[data-dialog-initial-focus]")?.focus();
+    const modal = dialog.current;
+    const invoker = document.activeElement;
+    modal?.showModal();
+    modal?.querySelector<HTMLElement>("[data-dialog-initial-focus]")?.focus();
+    return () => {
+      modal?.close();
+      if (invoker instanceof HTMLElement && invoker.isConnected) invoker.focus();
+    };
   }, []);
-  return <dialog ref={dialog} aria-labelledby="dialog-title" onCancel={(event) => { event.preventDefault(); close(); }}>
-    <div className="dialog-head"><h2 id="dialog-title">{title}</h2><button onClick={close} aria-label="Close dialog">×</button></div>
+  return <dialog ref={dialog} aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); close(); }}>
+    <div className="dialog-head"><h2 id={titleId}>{title}</h2><button onClick={close} aria-label="Close dialog">×</button></div>
     {children}
   </dialog>;
 }
@@ -102,13 +109,14 @@ export function useOperation(refresh?: () => void) {
     } finally { guard.current = false; setBusy(false); }
   };
   const feedback = <>{error && <Notice error={error} />}{busy && <div className="notice task-progress" role="status">
-    <span>{status?.operation || "Checking request…"}</span>{status && <progress max={100} value={status.progress} />}</div>}
+    <span>{status?.operation || "Checking request…"}</span>{status && <progress aria-label="Local task progress" max={100} value={status.progress} />}</div>}
     {!busy && !error && message && <p className="notice success" role="status">{message}</p>}</>;
   return { run, busy, feedback };
 }
 
 export function JsonForm({ label, button, placeholder, submit, initial = "" }: { label: string; button: string; placeholder?: string; initial?: string; submit: (body: any) => void }) {
   const [error, setError] = useState("");
+  const errorId = useId();
   function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
@@ -117,8 +125,9 @@ export function JsonForm({ label, button, placeholder, submit, initial = "" }: {
       submit(body);
     } catch { setError("Enter valid JSON with the fields shown."); }
   }
-  return <form className="stack" onSubmit={send}><label>{label}<textarea name="json" rows={4} defaultValue={initial} placeholder={placeholder} required /></label>
-    <Notice error={error} /><button type="submit">{button}</button></form>;
+  return <form className="stack" onSubmit={send}><label>{label}<textarea name="json" rows={4} defaultValue={initial}
+    placeholder={placeholder} required aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} /></label>
+    {error && <p className="notice error" role="alert" id={errorId}>{error}</p>}<button type="submit">{button}</button></form>;
 }
 
 export function CommandPalette({ close }: { close: () => void }) {

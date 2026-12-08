@@ -3,6 +3,7 @@
 import json
 import re
 from collections.abc import Callable
+from contextvars import copy_context
 from time import monotonic
 from typing import cast
 from urllib.parse import urljoin, urlsplit
@@ -24,6 +25,7 @@ from .privacy import redact
 from .resolver import official, sanitize
 from .security import sha256
 from .screening import observe
+from .task_diagnostics import mark
 
 
 NEXT = re.compile(r"^(Apply|Start application|Continue|Continue to application|Continue to review|Next|Review application)$", re.I)
@@ -167,9 +169,11 @@ class NativeOperator:
         bridge = None
 
         def checkpoint(name: str, next_action: str, requires: str) -> None:
+            mark(browser=name if name in {"manifest-review", "review", "submit", "confirmation"} else "form-section")
             self.ledger.checkpoint(app, name, next_action, requires=requires)
 
         try:
+            mark(browser="opening-reviewed-form", admission="not-observed", confirmation="not-observed")
             permission = self.ledger.permission(app)
             permission.check({"inspect": "inspect", "fill": "fill", "submit": "submit"}[stage])
             bridge = BrowserBridge(permission, self.transport, self.ledger.store.stopped)
@@ -182,7 +186,8 @@ class NativeOperator:
                 context.route_web_socket("**/*", lambda socket: socket.close())
                 page = context.new_page()
                 bridge.page = page
-                context.route("**/*", bridge.route)
+                operation_context = copy_context()
+                context.route("**/*", lambda route: operation_context.copy().run(bridge.route, route))
                 form = _applicant_form(page, permission, bridge, self.owner, checkpoint)
                 if "session" in permission.operations:
                     self._save_session(app, permission, page, bridge)

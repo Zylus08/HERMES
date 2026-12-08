@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 // The Python schemas own validation and authorization. Views read JSON from those schemas.
 export type RecordData = Record<string, any>;
 let csrf = "";
+export const SESSION_ENDED = "hermes-session-ended";
 
 async function request<T>(path: string, payload?: unknown): Promise<T> {
   const response = await fetch("/api/" + path, payload === undefined ? {
@@ -13,6 +14,10 @@ async function request<T>(path: string, payload?: unknown): Promise<T> {
     body: JSON.stringify(payload),
   });
   if (!response.ok) {
+    if (response.status === 401 && csrf) {
+      csrf = "";
+      window.dispatchEvent(new Event(SESSION_ENDED));
+    }
     const detail = await response.json().catch(() => ({}));
     const invalid = Array.isArray(detail.fields) ? " (" + detail.fields.join(", ") + ")" : "";
     throw new Error((typeof detail.detail === "string" ? detail.detail : "HERMES is unavailable") + invalid);

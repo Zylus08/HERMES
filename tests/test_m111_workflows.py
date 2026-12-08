@@ -220,7 +220,19 @@ def test_application_draft_rejects_informational_address_in_same_source_line(own
         expect(page.get_by_role("heading", name="Exact message review")).to_be_visible()
         expect(page.get_by_text("applications@fictional-lab.example", exact=True).first).to_be_visible()
         expect(page.get_by_role("button", name="Send reviewed email")).to_have_count(0)
-        assert len(service.views.communications()["drafts"]) == 1
+        [draft] = service.views.communications()["drafts"]
+        identity = draft["id"]
+        browser.close()
+    restored = NexusServices(Store(store.path))
+    with server(restored) as (site, token), sync_playwright() as engine:
+        browser = engine.chromium.launch(channel="chrome", headless=True, chromium_sandbox=True)
+        page = browser.new_page()
+        page.goto(site + "/#open=" + token)
+        expect(page.get_by_role("heading", name="Mission Control", exact=True)).to_be_visible()
+        page.evaluate("(identity) => { location.hash = 'communications/' + identity; }", identity)
+        expect(page.get_by_text("applications@fictional-lab.example", exact=True).first).to_be_visible()
+        expect(page.get_by_role("button", name="Send reviewed email")).to_have_count(0)
+        assert restored.views.communications()["drafts"][0]["account"] == "offline"
         browser.close()
 
 
@@ -259,9 +271,17 @@ def test_screening_resolutions_persist_and_changed_context_returns_for_review(ow
         fresh = Store(store.path)
         assert fresh.profile().answers and fresh.profile().screening_denials
         observe(fresh, "screen-fixture", job, ordinary.model_copy(update={"context": "Different professional requirement"}))
+        changed_protected = sensitive.model_copy(update={"context": "Different owner declaration jurisdiction"})
+        observe(fresh, "screen-fixture", job, changed_protected)
         with server(NexusServices(fresh)) as (site, token):
             page.goto(site + "/#open=" + token)
             inbox(page)
             expect(page.locator("li").filter(has_text=ordinary.label).get_by_text("Different professional requirement")).to_be_visible()
-            expect(page.locator("li").filter(has_text=sensitive.label)).to_have_count(0)
+            protected_row = page.locator("li").filter(has_text=sensitive.label)
+            expect(protected_row).to_have_count(1)
+            expect(protected_row.get_by_text(changed_protected.context, exact=True)).to_be_visible()
+            protected_row.get_by_role("button", name="Review", exact=True).click()
+            expect(dialog.get_by_label("Reviewed answer")).to_have_count(0)
+            expect(dialog.get_by_label("Decision").locator("option")).to_have_count(1)
+            expect(dialog.get_by_label("Decision")).to_have_value("never")
         browser.close()

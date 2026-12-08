@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import logging
 import sqlite3
+from collections import OrderedDict
 from collections.abc import Callable
-from threading import Event, Thread
+from datetime import datetime
+from threading import Event, Lock, Thread
+from time import monotonic
 from uuid import uuid4
 
 from fastapi.encoders import jsonable_encoder
@@ -14,6 +17,7 @@ from .axon import _decode, _encode
 from .models import utcnow
 from .privacy import redact
 from .store import Conflict, Store
+from .task_diagnostics import OperationTrace, current, mark
 
 LOG = logging.getLogger("hermes.nexus")
 # Only these operations can be re-run explicitly after an interruption.
@@ -36,6 +40,8 @@ class TaskQueue:
         self.store, self.handler = store, handler
         self.wake, self.stop = Event(), Event()
         self.thread: Thread | None = None
+        self.traces: OrderedDict[str, OperationTrace] = OrderedDict()
+        self.trace_lock = Lock()
         with self.store.connect(write=True) as db:
             db.execute("""CREATE TABLE IF NOT EXISTS nexus_tasks (
               id TEXT PRIMARY KEY, action TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL,
@@ -69,7 +75,11 @@ class TaskQueue:
             row = db.execute("SELECT * FROM nexus_tasks WHERE id=?", (identity,)).fetchone()
         if not row:
             raise Conflict("Local task does not exist")
-        return self._public(row, details=True)
+        result = self._public(row, details=True)
+        with self.trace_lock:
+            trace = self.traces.get(identity)
+        result["diagnostics"] = trace.snapshot() if trace is not None else None
+        return result
 
     def history(self):
         with self.store.connect() as db:
@@ -120,14 +130,29 @@ class TaskQueue:
         return row
 
     def _work(self, row):
+        trace = OperationTrace(datetime.fromisoformat(row["created"]))
+        with self.trace_lock:
+            self.traces[row["id"]] = trace
+            if len(self.traces) > 100:
+                self.traces.popitem(last=False)
+        token = current.set(trace)
+        try:
+            self._execute(row)
+        finally:
+            trace.update(finished=monotonic())
+            current.reset(token)
+
+    def _execute(self, row):
         identity, action = row["id"], row["action"]
         error = None
         output = None
         status = "complete"
         try:
+            mark(operation="validating-scope")
             self._checkpoint(identity, 10, "Validating scope")
             if action in EXTERNAL and self.store.stopped():
                 raise Conflict("Emergency stop is active")
+            mark(operation=action)
             result = self.handler(action, _decode(row["payload"]), lambda percent, label: self._checkpoint(identity, percent, label))
             output = _encode(jsonable_encoder(result))
         except Cancelled:
@@ -142,6 +167,7 @@ class TaskQueue:
             status = "needs-reconciliation" if action in EXTERNAL else "failed"
             error = "Unexpected local task error"
 
+        mark(operation="recording-result")
         for tries in range(3):
             try:
                 self._record_result(identity, action, status, output, error)

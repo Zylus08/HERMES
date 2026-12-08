@@ -154,6 +154,7 @@ function OpportunityDetail({ id }: { id: string }) {
   const plan = row.proposal;
   const reviewed = row.reviewed;
   const pack = row.application_detail;
+  const fit = row.fit_current === false ? null : pack?.intelligence || reviewed?.fit;
   const source = row.source_record;
   const route = reviewed?.route || plan.route;
   async function draft(email: string | null) {
@@ -177,7 +178,7 @@ function OpportunityDetail({ id }: { id: string }) {
       </Panel>
       <Panel title="Job requirements">
         <CodeDetails title="Job description" data={pack?.posting?.description || plan.summary} />
-        <CodeDetails title="Candidate matching evidence and requirements" data={pack?.intelligence || reviewed?.fit} />
+        <CodeDetails title="Candidate matching evidence and requirements" data={fit} />
         <CodeDetails title="Deadlines extracted from source" data={plan.deadlines} />
         {pack?.description_origin === "verified-public-listing" && <button disabled={operation.busy}
           onClick={() => void operation.run("opportunity-assistance", { id }, setAssisted)}>Recheck using the saved provider</button>}
@@ -185,8 +186,8 @@ function OpportunityDetail({ id }: { id: string }) {
       </Panel></div>
       <div className="stack"><Panel title="Application route">
         <Definition rows={[["Route", <Status value={route} />], ["Review", reviewed ? pretty(reviewed.result) : "Pending"],
-          ["Eligibility", pack?.intelligence?.eligibility ? pretty(pack.intelligence.eligibility) : "Unknown"],
-          ["Compatibility", pack?.intelligence?.compatibility ?? "Missing evidence"], ["Recommended résumé", pack?.resume?.label || "Review candidate documents"]]} />
+          ["Eligibility", fit?.eligibility ? pretty(fit.eligibility) : "Unknown"],
+          ["Compatibility", fit?.compatibility ?? "Missing evidence"], ["Recommended résumé", pack?.resume?.label || "Review candidate documents"]]} />
         <External url={reviewed?.handoff || reviewed?.link} />
         <CodeDetails title="Instructions and unresolved items" data={plan.review.join("\n")} />
         {!reviewed && <button onClick={() => go("intake")}>Review in Universal Intake</button>}

@@ -1,12 +1,17 @@
 param(
     [string] $Database,
-    [switch] $NoOpen
+    [switch] $NoOpen,
+    [string] $Python
 )
 
 $ErrorActionPreference = 'Stop'
-$python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
-if (-not (Test-Path -LiteralPath $python)) {
-    $python = (Get-Command python -ErrorAction SilentlyContinue).Source
+if ($Python) {
+    $Python = (Get-Item -LiteralPath $Python -ErrorAction Stop).FullName
+} else {
+    $Python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
+    if (-not (Test-Path -LiteralPath $Python)) {
+        $Python = (Get-Command python -ErrorAction SilentlyContinue).Source
+    }
 }
 if (-not $python) {
     throw 'Install Python 3.12 and the HERMES project dependencies. See docs/NEXUS.md.'

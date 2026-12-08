@@ -87,7 +87,8 @@ export function Communications({ id }: { id?: string }) {
   const filter = id?.startsWith("app-") ? id.slice(4) : undefined;
   const messageId = id?.startsWith("message-") ? id.slice(8) : undefined;
   const data = account.data;
-  const message = selection || data?.messages.find((row: RecordData) => row.classification.message_id === messageId);
+  const linkedMessage = messageId && data?.messages.find((row: RecordData) => row.classification.message_id === messageId);
+  const message = selection || (linkedMessage && { ...linkedMessage, scope: data?.association_scope });
   if (id && !filter && !messageId) return <Draft id={id} />;
   function closeMessage() {
     setMessage(null);
@@ -109,14 +110,14 @@ export function Communications({ id }: { id?: string }) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const decision = form.get("decision");
-    void operation.run("mail-associate", { id: message?.classification.message_id, decision,
+    void operation.run("mail-associate", { id: message?.classification.message_id, scope: message?.scope, decision,
       application: decision === "confirm" ? form.get("application") : null }, closeMessage);
   }
   return <><Header title="Communications" text="Review recruitment mail and prepare exact recipient-scoped drafts.">
     <button disabled={operation.busy || !data?.status.connected || !data.status.capabilities.includes("read")} onClick={() => void operation.run("mail-sync")}>Sync Gmail</button>
     <button onClick={() => go("settings")}>Gmail settings</button>
   </Header>
-    {operation.feedback}<Notice error={account.error} loading={account.loading} />
+    {!message && operation.feedback}<Notice error={account.error} loading={account.loading} />
     <div className="split"><div className="stack">
       <Panel title="Recruitment inbox" action={<Status value={data?.status.connected ? "Connected" : "Disconnected"} />}>
         {filter && <button className="text-button" onClick={() => go("communications")}>Clear application filter</button>}
@@ -124,7 +125,7 @@ export function Communications({ id }: { id?: string }) {
           {data.messages.filter((row: RecordData) => !filter || row.association?.app === filter).map((row: RecordData) =>
             <li key={row.classification.message_id}><div><strong>{row.classification.subject || "Recruitment message"}</strong>
               <small>{clock(row.classification.received)} · {pretty(row.classification.category)}</small></div>
-              <button onClick={() => setMessage(row)}>Review message</button></li>)}</ul>
+              <button onClick={() => setMessage({ ...row, scope: data.association_scope })}>Review message</button></li>)}</ul>
           : <Empty>{data?.status.connected ? "No messages match this view." : "Connect Gmail to sync and classify your recruitment mail."}</Empty>}
       </Panel>
       <Panel title="Drafts and send history">
@@ -155,6 +156,7 @@ export function Communications({ id }: { id?: string }) {
       </Panel>
     </div></div>
     {message && <Dialog title="Review recruitment message" close={closeMessage}>
+      {operation.feedback}
       <Definition rows={[["Subject", message.classification.subject], ["Category", pretty(message.classification.category)],
         ["Association", message.association?.reason], ["Evidence", message.classification.evidence]]} />
       <CodeDetails title="Classification and deadline evidence" data={message.classification} />

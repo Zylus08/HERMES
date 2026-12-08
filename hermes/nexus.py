@@ -201,6 +201,7 @@ def create_app(store: Store, token: str, *, services: NexusServices | None = Non
         identity = row["application"]
         if identity and (row["reviewed"] or {}).get("application_ledger") == "applicant_jobs":
             row["application_detail"] = services.applicant.review(identity)["checklist"]
+            row["fit_current"] = views.fit_current(row["application_detail"])
         return {**row, "source_record": source}
 
     @app.get("/api/source/{identity}/original")
@@ -223,7 +224,8 @@ def create_app(store: Store, token: str, *, services: NexusServices | None = Non
         key = str(identity)
         result = services.applicant.review(key)
         result.update({"report": services.applicant.report(key), "recruitment": services.sentinel.lifecycle(key),
-                       "authorization": services.applicant.authorization(key)})
+                       "authorization": services.applicant.authorization(key),
+                       "fit_current": views.fit_current(result["checklist"])})
         return result
 
     @app.get("/api/application/{identity}/resume")
