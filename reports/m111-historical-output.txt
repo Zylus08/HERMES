@@ -1,0 +1,78 @@
+{
+  "extraction": {
+    "cases": 182,
+    "fields": {
+      "employers": {
+        "expected": 179,
+        "observed": 128,
+        "correct": 125,
+        "precision": 0.976562,
+        "recall": 0.698324,
+        "unsupported_against_gold": 3
+      },
+      "roles": {
+        "expected": 178,
+        "observed": 164,
+        "correct": 153,
+        "precision": 0.932927,
+        "recall": 0.859551,
+        "unsupported_against_gold": 11
+      },
+      "links": {
+        "expected": 92,
+        "observed": 92,
+        "correct": 91,
+        "precision": 0.98913,
+        "recall": 0.98913,
+        "unsupported_against_gold": 1
+      },
+      "contacts": {
+        "expected": 21,
+        "observed": 21,
+        "correct": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "unsupported_against_gold": 0
+      }
+    },
+    "routing_exact": 179,
+    "decomposition_exact": 179,
+    "explicit_review_cases": 84,
+    "wrong_role_link_pairs": 0,
+    "unmatched_evidence_offsets": 0,
+    "automatically_resolved": 98,
+    "automatic_link_accuracy": 0.987179,
+    "automatic_link_coverage": 0.836957,
+    "incorrect_accepted_associations": 0,
+    "incorrect_accepted_links": 1,
+    "invented_destinations": 0,
+    "invented_contacts": 0
+  },
+  "candidate": {
+    "cases": 100,
+    "correct": 100,
+    "expected_outcomes": {
+      "SATISFIED": 23,
+      "NOT_SATISFIED": 22,
+      "UNKNOWN": 55
+    },
+    "actual_outcomes": {
+      "SATISFIED": 23,
+      "NOT_SATISFIED": 22,
+      "UNKNOWN": 55
+    },
+    "false_eligibility": 0,
+    "false_ineligibility": 0,
+    "automatic_decisions": 45,
+    "unknown_accuracy": 1.0,
+    "requirement_precision": 0.884956,
+    "requirement_recall": 0.925926,
+    "unsupported_fact_references": 0
+  },
+  "screening": {
+    "cases": 300,
+    "correct": 300,
+    "invalid_reuse": 0,
+    "sensitive_auto_answers": 0
+  }
+}

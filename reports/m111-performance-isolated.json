@@ -1,0 +1,1962 @@
+{
+  "scope": "authenticated ASGI requests with fictional repeated input",
+  "scenario": "isolated",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": 16,
+    "ram": 16831729664
+  },
+  "runs": {
+    "100": {
+      "scenario": "isolated",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 52.972,
+          "bytes": 18023,
+          "matching_rows": 100
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 145.953,
+          "bytes": 37948,
+          "matching_rows": 100
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 27.28,
+          "p95_ms": 60.9,
+          "total_seconds": 2.872
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 85.67,
+          "p95_ms": 129.3,
+          "total_seconds": 7.921
+        }
+      },
+      "task_failures": [],
+      "background_operations": {},
+      "wall_seconds": 10.792953500000294,
+      "cpu_seconds": 7.34375,
+      "database_bytes": 1388544,
+      "profile": {
+        "/api/applications": {
+          "wall_ms": 35.153,
+          "endpoint_profiled_ms": 24.242,
+          "connections": 2,
+          "statements": {
+            "PRAGMA": 4,
+            "SELECT": 2
+          },
+          "returned_rows": 30,
+          "matching_rows": 100,
+          "wire_bytes": 18023,
+          "functions": [
+            [
+              "nexus.py",
+              214,
+              "applications",
+              1,
+              0.077,
+              24.058
+            ],
+            [
+              "nexus_views.py",
+              38,
+              "applications",
+              1,
+              1.26,
+              23.83
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              4,
+              0.064,
+              12.35
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              6,
+              8.74,
+              8.983
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.045,
+              7.34
+            ],
+            [
+              "store.py",
+              92,
+              "get",
+              100,
+              1.03,
+              2.979
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              200,
+              0.16,
+              1.679
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              101,
+              0.258,
+              1.559
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              2,
+              0.789,
+              0.941
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.021,
+              0.152
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.019,
+              0.065
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.012,
+              0.054
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.032,
+              0.048
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        },
+        "/api/opportunities": {
+          "wall_ms": 98.981,
+          "endpoint_profiled_ms": 83.132,
+          "connections": 2,
+          "statements": {
+            "PRAGMA": 4,
+            "SELECT": 2
+          },
+          "returned_rows": 25,
+          "matching_rows": 100,
+          "wire_bytes": 37948,
+          "functions": [
+            [
+              "nexus.py",
+              185,
+              "opportunities",
+              1,
+              0.225,
+              82.971
+            ],
+            [
+              "axon.py",
+              214,
+              "list",
+              1,
+              4.147,
+              82.597
+            ],
+            [
+              "axon.py",
+              184,
+              "_detail",
+              25,
+              0.352,
+              51.079
+            ],
+            [
+              "axon.py",
+              102,
+              "_decode",
+              50,
+              0.376,
+              50.727
+            ],
+            [
+              "security.py",
+              107,
+              "unseal",
+              50,
+              0.418,
+              45.232
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              6,
+              14.715,
+              14.92
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              4,
+              0.044,
+              12.474
+            ],
+            [
+              "store.py",
+              92,
+              "get",
+              100,
+              1.28,
+              7.737
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.055,
+              7.106
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              400,
+              0.382,
+              6.186
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              301,
+              1.018,
+              5.842
+            ],
+            [
+              "__init__.py",
+              299,
+              "loads",
+              50,
+              0.572,
+              5.119
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              2,
+              0.662,
+              0.792
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.017,
+              0.142
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.019,
+              0.062
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.011,
+              0.052
+            ],
+            [
+              "axon.py",
+              240,
+              "<genexpr>",
+              100,
+              0.046,
+              0.046
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.031,
+              0.044
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        }
+      },
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 86380544
+    },
+    "500": {
+      "scenario": "isolated",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 581.185,
+          "bytes": 18023,
+          "matching_rows": 500
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 1857.521,
+          "bytes": 37948,
+          "matching_rows": 500
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 57.46,
+          "p95_ms": 87.04,
+          "total_seconds": 6.087
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 153.3,
+          "p95_ms": 176.47,
+          "total_seconds": 15.182
+        }
+      },
+      "task_failures": [],
+      "background_operations": {},
+      "wall_seconds": 21.269493100000545,
+      "cpu_seconds": 16.65625,
+      "database_bytes": 5558272,
+      "profile": {
+        "/api/applications": {
+          "wall_ms": 61.872,
+          "endpoint_profiled_ms": 50.539,
+          "connections": 2,
+          "statements": {
+            "PRAGMA": 4,
+            "SELECT": 2
+          },
+          "returned_rows": 30,
+          "matching_rows": 500,
+          "wire_bytes": 18023,
+          "functions": [
+            [
+              "nexus.py",
+              214,
+              "applications",
+              1,
+              0.309,
+              50.369
+            ],
+            [
+              "nexus_views.py",
+              38,
+              "applications",
+              1,
+              3.627,
+              49.849
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              4,
+              0.069,
+              13.24
+            ],
+            [
+              "store.py",
+              92,
+              "get",
+              500,
+              3.848,
+              12.56
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              6,
+              9.021,
+              9.232
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              1000,
+              0.718,
+              7.472
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              501,
+              1.117,
+              6.832
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.047,
+              5.575
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              2,
+              0.798,
+              0.969
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.023,
+              0.211
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.025,
+              0.11
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.013,
+              0.066
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.035,
+              0.052
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        },
+        "/api/opportunities": {
+          "wall_ms": 188.445,
+          "endpoint_profiled_ms": 159.637,
+          "connections": 2,
+          "statements": {
+            "PRAGMA": 4,
+            "SELECT": 2
+          },
+          "returned_rows": 25,
+          "matching_rows": 500,
+          "wire_bytes": 37948,
+          "functions": [
+            [
+              "nexus.py",
+              185,
+              "opportunities",
+              1,
+              0.857,
+              69.52
+            ],
+            [
+              "axon.py",
+              214,
+              "list",
+              1,
+              4.582,
+              68.635
+            ],
+            [
+              "axon.py",
+              184,
+              "_detail",
+              25,
+              0.378,
+              55.963
+            ],
+            [
+              "axon.py",
+              102,
+              "_decode",
+              50,
+              0.41,
+              55.586
+            ],
+            [
+              "security.py",
+              107,
+              "unseal",
+              50,
+              0.427,
+              49.159
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              6,
+              32.72,
+              32.924
+            ],
+            [
+              "store.py",
+              92,
+              "get",
+              500,
+              5.653,
+              28.877
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              2000,
+              2.718,
+              21.762
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              1501,
+              3.572,
+              19.084
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              4,
+              0.049,
+              11.666
+            ],
+            [
+              "__init__.py",
+              299,
+              "loads",
+              50,
+              0.616,
+              6.017
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.046,
+              5.781
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              2,
+              0.728,
+              0.877
+            ],
+            [
+              "axon.py",
+              240,
+              "<genexpr>",
+              500,
+              0.227,
+              0.227
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.017,
+              0.184
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.012,
+              0.089
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.021,
+              0.067
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.03,
+              0.043
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        }
+      },
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 93798400
+    },
+    "1000": {
+      "scenario": "isolated",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 1165.051,
+          "bytes": 18024,
+          "matching_rows": 1000
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 3675.842,
+          "bytes": 37949,
+          "matching_rows": 1000
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 87.72,
+          "p95_ms": 127.28,
+          "total_seconds": 9.28
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 277.8,
+          "p95_ms": 331.41,
+          "total_seconds": 27.612
+        }
+      },
+      "task_failures": [],
+      "background_operations": {},
+      "wall_seconds": 36.89191040000151,
+      "cpu_seconds": 32.5625,
+      "database_bytes": 10784768,
+      "profile": {
+        "/api/applications": {
+          "wall_ms": 102.402,
+          "endpoint_profiled_ms": 91.029,
+          "connections": 2,
+          "statements": {
+            "PRAGMA": 4,
+            "SELECT": 2
+          },
+          "returned_rows": 30,
+          "matching_rows": 1000,
+          "wire_bytes": 18024,
+          "functions": [
+            [
+              "nexus.py",
+              214,
+              "applications",
+              1,
+              0.892,
+              90.843
+            ],
+            [
+              "nexus_views.py",
+              38,
+              "applications",
+              1,
+              8.61,
+              89.766
+            ],
+            [
+              "store.py",
+              92,
+              "get",
+              1000,
+              8.532,
+              28.264
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              2000,
+              1.64,
+              16.785
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              1001,
+              2.602,
+              15.192
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              4,
+              0.076,
+              13.364
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              6,
+              9.054,
+              9.31
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.05,
+              6.653
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              2,
+              0.913,
+              1.11
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.024,
+              0.186
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.025,
+              0.079
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.013,
+              0.069
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.035,
+              0.055
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        },
+        "/api/opportunities": {
+          "wall_ms": 348.129,
+          "endpoint_profiled_ms": 330.068,
+          "connections": 2,
+          "statements": {
+            "PRAGMA": 4,
+            "SELECT": 2
+          },
+          "returned_rows": 25,
+          "matching_rows": 1000,
+          "wire_bytes": 37949,
+          "functions": [
+            [
+              "nexus.py",
+              185,
+              "opportunities",
+              1,
+              2.289,
+              203.983
+            ],
+            [
+              "axon.py",
+              214,
+              "list",
+              1,
+              73.079,
+              201.501
+            ],
+            [
+              "axon.py",
+              184,
+              "_detail",
+              25,
+              0.447,
+              62.652
+            ],
+            [
+              "axon.py",
+              102,
+              "_decode",
+              50,
+              0.522,
+              62.205
+            ],
+            [
+              "security.py",
+              107,
+              "unseal",
+              50,
+              0.533,
+              55.477
+            ],
+            [
+              "store.py",
+              92,
+              "get",
+              1000,
+              13.053,
+              55.443
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              6,
+              7.901,
+              40.956
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              4000,
+              5.86,
+              38.784
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              3001,
+              7.067,
+              32.971
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              4,
+              0.056,
+              12.317
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.089,
+              7.001
+            ],
+            [
+              "__init__.py",
+              299,
+              "loads",
+              50,
+              0.673,
+              6.205
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              2,
+              0.718,
+              0.947
+            ],
+            [
+              "axon.py",
+              240,
+              "<genexpr>",
+              1000,
+              0.597,
+              0.597
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.021,
+              0.179
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.024,
+              0.079
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.012,
+              0.067
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.036,
+              0.052
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        }
+      },
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 100786176
+    },
+    "1600": {
+      "scenario": "isolated",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 2122.669,
+          "bytes": 18024,
+          "matching_rows": 1600
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 6433.92,
+          "bytes": 37949,
+          "matching_rows": 1600
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 140.31,
+          "p95_ms": 159.01,
+          "total_seconds": 13.646
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 388.43,
+          "p95_ms": 427.55,
+          "total_seconds": 38.783
+        }
+      },
+      "task_failures": [],
+      "background_operations": {},
+      "wall_seconds": 52.42964299999585,
+      "cpu_seconds": 47.796875,
+      "database_bytes": 17055744,
+      "profile": {
+        "/api/applications": {
+          "wall_ms": 78.248,
+          "endpoint_profiled_ms": 70.241,
+          "connections": 2,
+          "statements": {
+            "PRAGMA": 4,
+            "SELECT": 2
+          },
+          "returned_rows": 30,
+          "matching_rows": 1600,
+          "wire_bytes": 18024,
+          "functions": [
+            [
+              "nexus.py",
+              214,
+              "applications",
+              1,
+              0.797,
+              70.08
+            ],
+            [
+              "nexus_views.py",
+              38,
+              "applications",
+              1,
+              6.943,
+              69.178
+            ],
+            [
+              "store.py",
+              92,
+              "get",
+              1600,
+              7.026,
+              23.341
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              3200,
+              1.421,
+              13.928
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              1601,
+              1.887,
+              12.537
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              4,
+              0.057,
+              7.492
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              6,
+              5.115,
+              5.267
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.034,
+              3.554
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              2,
+              0.66,
+              0.772
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.015,
+              0.106
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.014,
+              0.047
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.008,
+              0.037
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.021,
+              0.034
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.0,
+              0.0
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        },
+        "/api/opportunities": {
+          "wall_ms": 448.108,
+          "endpoint_profiled_ms": 418.111,
+          "connections": 3,
+          "statements": {
+            "PRAGMA": 6,
+            "SELECT": 3,
+            "BEGIN": 1,
+            "COMMIT": 1
+          },
+          "returned_rows": 25,
+          "matching_rows": 1600,
+          "wire_bytes": 37949,
+          "functions": [
+            [
+              "nexus.py",
+              185,
+              "opportunities",
+              2,
+              95.835,
+              256.088
+            ],
+            [
+              "axon.py",
+              214,
+              "list",
+              1,
+              91.875,
+              249.95
+            ],
+            [
+              "store.py",
+              92,
+              "get",
+              1600,
+              18.03,
+              86.424
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              6400,
+              7.79,
+              63.568
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              4801,
+              12.01,
+              55.821
+            ],
+            [
+              "axon.py",
+              184,
+              "_detail",
+              25,
+              0.404,
+              55.565
+            ],
+            [
+              "axon.py",
+              102,
+              "_decode",
+              50,
+              0.464,
+              55.16
+            ],
+            [
+              "security.py",
+              107,
+              "unseal",
+              50,
+              0.495,
+              48.876
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              6,
+              0.091,
+              19.464
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              10,
+              17.092,
+              14.559
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.047,
+              8.807
+            ],
+            [
+              "__init__.py",
+              299,
+              "loads",
+              50,
+              0.613,
+              5.82
+            ],
+            [
+              "nexus_tasks.py",
+              114,
+              "_claim",
+              1,
+              0.03,
+              4.199
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              3,
+              1.357,
+              1.598
+            ],
+            [
+              "axon.py",
+              240,
+              "<genexpr>",
+              1600,
+              0.71,
+              0.71
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.017,
+              0.147
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.019,
+              0.068
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.011,
+              0.051
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.031,
+              0.044
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        }
+      },
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 106659840
+    },
+    "5000": {
+      "scenario": "isolated",
+      "cold": {
+        "/api/applications": {
+          "elapsed_ms": 5935.628,
+          "bytes": 18024,
+          "matching_rows": 5000
+        },
+        "/api/opportunities": {
+          "elapsed_ms": 18798.666,
+          "bytes": 37949,
+          "matching_rows": 5000
+        }
+      },
+      "warmup_requests_per_endpoint": 3,
+      "latency": {
+        "/api/applications": {
+          "n": 100,
+          "median_ms": 376.63,
+          "p95_ms": 487.43,
+          "total_seconds": 39.122
+        },
+        "/api/opportunities": {
+          "n": 100,
+          "median_ms": 1068.53,
+          "p95_ms": 1650.75,
+          "total_seconds": 113.179
+        }
+      },
+      "task_failures": [],
+      "background_operations": {},
+      "wall_seconds": 152.30138599999918,
+      "cpu_seconds": 141.828125,
+      "database_bytes": 52563968,
+      "profile": {
+        "/api/applications": {
+          "wall_ms": 534.243,
+          "endpoint_profiled_ms": 530.345,
+          "connections": 3,
+          "statements": {
+            "PRAGMA": 6,
+            "SELECT": 3,
+            "BEGIN": 1,
+            "COMMIT": 1
+          },
+          "returned_rows": 30,
+          "matching_rows": 5000,
+          "wire_bytes": 18024,
+          "functions": [
+            [
+              "nexus.py",
+              214,
+              "applications",
+              2,
+              145.098,
+              364.125
+            ],
+            [
+              "store.py",
+              92,
+              "get",
+              5000,
+              71.059,
+              298.548
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              10000,
+              8.181,
+              134.205
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              5001,
+              16.174,
+              125.913
+            ],
+            [
+              "nexus_views.py",
+              38,
+              "applications",
+              1,
+              13.126,
+              70.94
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              6,
+              0.097,
+              24.799
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              10,
+              14.093,
+              14.554
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.054,
+              12.255
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              3,
+              4.208,
+              4.484
+            ],
+            [
+              "nexus_tasks.py",
+              114,
+              "_claim",
+              1,
+              0.228,
+              1.843
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.021,
+              0.17
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.022,
+              0.073
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.013,
+              0.064
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.037,
+              0.055
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        },
+        "/api/opportunities": {
+          "wall_ms": 1230.566,
+          "endpoint_profiled_ms": 1057.958,
+          "connections": 4,
+          "statements": {
+            "PRAGMA": 8,
+            "SELECT": 4,
+            "BEGIN": 2,
+            "COMMIT": 2
+          },
+          "returned_rows": 25,
+          "matching_rows": 5000,
+          "wire_bytes": 37949,
+          "functions": [
+            [
+              "store.py",
+              92,
+              "get",
+              5000,
+              60.097,
+              256.362
+            ],
+            [
+              "store.py",
+              93,
+              "<genexpr>",
+              20000,
+              24.629,
+              179.355
+            ],
+            [
+              "security.py",
+              113,
+              "sha256",
+              15001,
+              36.863,
+              154.773
+            ],
+            [
+              "nexus.py",
+              185,
+              "opportunities",
+              1,
+              9.187,
+              148.953
+            ],
+            [
+              "axon.py",
+              214,
+              "list",
+              1,
+              44.693,
+              139.745
+            ],
+            [
+              "axon.py",
+              184,
+              "_detail",
+              25,
+              0.418,
+              54.633
+            ],
+            [
+              "axon.py",
+              102,
+              "_decode",
+              50,
+              0.409,
+              54.215
+            ],
+            [
+              "security.py",
+              107,
+              "unseal",
+              50,
+              0.493,
+              48.102
+            ],
+            [
+              "~",
+              0,
+              "<method 'execute' of 'sqlite3.Connection' objects>",
+              14,
+              13.325,
+              43.742
+            ],
+            [
+              "store.py",
+              124,
+              "connect",
+              8,
+              0.139,
+              21.471
+            ],
+            [
+              "nexus_tasks.py",
+              114,
+              "_claim",
+              2,
+              0.053,
+              9.526
+            ],
+            [
+              "store.py",
+              330,
+              "profile",
+              1,
+              0.056,
+              6.604
+            ],
+            [
+              "__init__.py",
+              299,
+              "loads",
+              50,
+              0.78,
+              5.704
+            ],
+            [
+              "axon.py",
+              240,
+              "<genexpr>",
+              5000,
+              2.492,
+              2.492
+            ],
+            [
+              "~",
+              0,
+              "<built-in method _sqlite3.connect>",
+              4,
+              1.646,
+              2.182
+            ],
+            [
+              "nexus.py",
+              123,
+              "session",
+              1,
+              0.015,
+              0.188
+            ],
+            [
+              "nexus.py",
+              116,
+              "same_origin",
+              1,
+              0.013,
+              0.087
+            ],
+            [
+              "nexus.py",
+              61,
+              "get",
+              1,
+              0.02,
+              0.074
+            ],
+            [
+              "models.py",
+              143,
+              "check_references",
+              1,
+              0.037,
+              0.055
+            ],
+            [
+              "models.py",
+              153,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ],
+            [
+              "models.py",
+              148,
+              "<genexpr>",
+              1,
+              0.001,
+              0.001
+            ]
+          ],
+          "function_columns": [
+            "file",
+            "line",
+            "operation",
+            "calls",
+            "exclusive_ms",
+            "inclusive_ms"
+          ]
+        }
+      },
+      "query_plans": {
+        "applications": [
+          "SCAN applicant_jobs"
+        ],
+        "job_lookup": [
+          "SEARCH applicant_jobs USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?)"
+        ],
+        "latest_events": [
+          "SCAN applicant_events USING COVERING INDEX applicant_events_latest"
+        ],
+        "list_projection": [
+          "SEARCH j USING INDEX applicant_jobs_state (state=?)",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH applicant_events USING COVERING INDEX applicant_events_latest (app=?)"
+        ],
+        "opportunity_search": [
+          "SCAN o",
+          "SEARCH s USING INDEX sqlite_autoindex_axon_sources_1 (id=?)",
+          "SEARCH j USING INDEX sqlite_autoindex_applicant_jobs_1 (id=?) LEFT-JOIN",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "process_tree_peak_rss_bytes": 131223552
+    }
+  },
+  "rss_after_last_run_bytes": 128741376
+}

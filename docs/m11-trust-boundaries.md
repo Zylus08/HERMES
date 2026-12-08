@@ -2,6 +2,8 @@
 
 HERMES is a single-owner Windows application. The PowerShell launcher starts FastAPI on literal IPv4 loopback. FastAPI serves the bundled React application and task API. Chrome/Edge can run the unpacked MV3 capture extension separately from the guarded Chromium browser operator. All audit traffic that exercised writes went to independently implemented fictional services.
 
+M11.1 Recovery replaced the OCR scratch path described in the historical assessment with a pipe to a Windows in-memory random-access stream. AXON now seals the reviewed source association into the application checklist and validates its digest before guarded browser actions. [Recovery assessment](../reports/m111-aegis-recovery.md)
+
 ```mermaid
 flowchart LR
   User[Windows owner] --> Launcher[PowerShell launcher]

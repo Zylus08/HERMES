@@ -1,0 +1,53 @@
+policy|question|revised_question|material_context
+scope|Have you passed the vendor networking certification?|Have you passed the vendor security certification?|Professional coursework
+scope|Which schema did you maintain?|Which schema did you design?|Project inventory
+scope|Can you attend the Tuesday lab session?|Can you attend the Friday lab session?|Lab schedule
+scope|Would you move to Trivandrum for a five-month internship?|Would you move to Trivandrum for a four-month internship?|Relocation-term
+scope|Which Linux distribution did you support?|Which Linux distribution did you certify?|Technical stack
+scope|Is the portfolio article publicly accessible?|Is the portfolio presentation publicly accessible?|Portfolio
+scope|Can you be onsite on Wednesdays?|Can you be onsite on Saturdays?|Shift details
+scope|When did you complete your capstone?|When did you start your capstone?|Education timeline
+scope|Is your Python example written from scratch?|Is your Java example written from scratch?|Exercise authoring
+scope|Did the course include an optical bench?|Did the course include a vacuum chamber?|Technical education
+scope|Which version of the library did you test?|Which version of the library did you implement?|Release proof
+scope|Are you available before noon?|Are you available after noon?|Owner scheduling
+scope|Can you commute to Sheffield?|Can you commute to Bristol?|Onsite commute
+scope|Have you used the cloud cost dashboard?|Have you configured the cloud cost dashboard?|Systems experience
+scope|Did the prototype run on battery power?|Did the prototype run on AC power?|Equipment
+scope|What is the maximum throughput you measured?|What is the minimum throughput you measured?|Benchmark notes
+scope|Which sprint contained your change?|Which sprint contained the review?|Contribution report
+scope|Did you complete the advanced training certificate?|Did you complete the introductory training certificate?|Learning record
+scope|Can you share a public sample?|Can you share a private sample?|Portfolio options
+scope|Can Friday meetings be remote?|Can Monday meetings be remote?|Team meetings
+scope|Is the initial assessment a live interview?|Is the final assessment a live interview?|Assessment preferences
+scope|Did you maintain the build script?|Did you maintain the deployment script?|Tools experience
+scope|Do you still have access to the demo repository?|Do you have access to the archived repository?|Portfolio note
+scope|Is your preferred browser Firefox?|Is your preferred browser Chrome?|Tool preferences
+scope|How many stations were instrumented?|How many stations were simulated?|Experiment inventory
+scope|Did the task use discrete samples?|Did the task use continuous samples?|Prior research
+scope|Can you travel on the first week?|Can you travel on the last week?|Team kickoff
+scope|Can you relocate to Mysuru for a two-month contract?|Can you relocate to Mysuru for a two-month internship?|Regional placement
+scope|Can you arrive before October 3?|Can you arrive before October 5?|Interview scheduling
+scope|Is your sample implementation in C++?|Is your sample implementation in C?|Coding sample
+scope|Did you write a baseline comparison?|Did you write a deployment comparison?|Project report
+scope|Do you have copies of the authorized training material?|Do you have copies of the draft training material?|Learning record
+scope|Are you willing to work from Surrey?|Are you willing to work from Coventry?|Office choices
+scope|Can you perform the work on a laptop?|Can you perform the work on a workstation?|Lab equipment
+scope|Can you alternate between the two teams?|Can you lead both teams?|Assignment
+scope|Did you document an integration test?|Did you document a load test?|Verification
+scope|Can you work two evenings per week?|Can you work three evenings per week?|Team schedule
+scope|Did you present design trade-offs at the workshop?|Did you present operational results at the workshop?|Technical presentation
+scope|Which year did you finish the offline course?|Which year did you finish the live course?|Courses
+scope|Can you stay until the end of the semester?|Can you stay until the end of the year?|Availability note
+sensitive|I certify that the statements on this application are true.|I attest that the statements on this application are true.|Certification of accuracy
+sensitive|Do you need visa sponsorship now?|Do you need visa sponsorship later?|Employment authority
+sensitive|Are you authorized to work in Australia?|Are you authorized to work in Canada?|Employer form
+sensitive|Confirm your passport number.|Confirm your passport expiry.|Identity review
+sensitive|Please specify any medical conditions.|Please specify any medical treatment.|Health declaration
+sensitive|What is your date of birth?|What is your age?|Identity fields
+sensitive|Give your nationality with the supporting details.|Give your citizenship with the supporting details.|Identity fields
+sensitive|Provide your social security number.|Provide your tax ID.|Account setup
+sensitive|Do you consent to a criminal record check?|Do you consent to a driving record check?|Background review
+sensitive|Are you currently disclosing veteran status?|Are you currently disclosing military service?|Equality check
+sensitive|Enter your candidate portal password.|Enter your account passcode.|Secure account
+sensitive|Do you consent to transfer your private profile?|Do you consent to store your private profile?|Data sharing

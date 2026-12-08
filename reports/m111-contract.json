@@ -1,0 +1,53 @@
+{
+  "mode": "implement",
+  "objective": "Remediate and independently recertify the measured AEGIS release blockers in the Windows single-owner product.",
+  "baseline": {
+    "sha": "246afa74ccb380a725fd4a546f92002bdf17ebf6",
+    "working_tree": "clean",
+    "python": 186,
+    "frontend": 3
+  },
+  "policy": {
+    "planning": "deep",
+    "context_depth": "dependency",
+    "verification_depth": "impact",
+    "delegation": "none",
+    "reason_codes": [
+      "shared-extraction-and-authority",
+      "large-ledger-performance",
+      "production-browser",
+      "independent-holdout",
+      "controlled-privacy-recovery"
+    ]
+  },
+  "acceptance_criteria": [
+    "Original gate identities, frozen corpus bytes and raw results are preserved",
+    "Failure audit maps each historical mismatch to a specific cause and test",
+    "AXON source associations and candidate constraints have independent frozen evaluations and meaningful automatic coverage",
+    "Authenticated production API has before/after profiles and reproducible isolated and concurrent distributions",
+    "Production browser and Windows privacy evidence identifies per-dimension workflow gaps",
+    "Full baseline identities pass with final integration and a new 30-minute measured soak",
+    "Exact five local commit hashes and one evidence-based release decision"
+  ],
+  "non_goals": [
+    "External writes or real candidate data",
+    "New agents, integrations or mandatory external inference",
+    "Changing gold data in response to evaluation",
+    "Changing timeouts merely to pass tests"
+  ],
+  "risk": "high",
+  "budget": "deep",
+  "allowed_write_scope": [
+    "hermes/",
+    "frontend/",
+    "tests/",
+    "scripts/",
+    "docs/",
+    "reports/",
+    "start-hermes.ps1",
+    ".gitattributes",
+    ".hermes/"
+  ],
+  "verification": "full regression, controlled services, Chromium production bundle, Windows recovery and frozen corpora",
+  "schema_note": "The installed Gravitas package supplies the documented contract fields but contains no schemas directory. Recorded the policy and contract using those fields."
+}

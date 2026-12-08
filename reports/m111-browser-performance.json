@@ -1,0 +1,52 @@
+{
+  "1600": {
+    "cold_overview_visible_ms": 7898.444,
+    "initial_application_page_ms": 180.174,
+    "warm_pagination_dom_ready": {
+      "n": 10,
+      "median_ms": 207.78,
+      "p95_ms": 268.58,
+      "total_seconds": 1.925
+    },
+    "warm_list_resource_duration_ms": [
+      82.5,
+      90.59999999962747,
+      96.09999999962747,
+      107.80000000074506,
+      123.70000000111759,
+      null,
+      76,
+      103,
+      118.30000000074506,
+      74.40000000037253
+    ],
+    "batch_review_dom_ready_ms": 221.941,
+    "uncaught_page_errors": [],
+    "batch_submit_without_approval_disabled": true
+  },
+  "5000": {
+    "cold_overview_visible_ms": 26362.282,
+    "initial_application_page_ms": 304.157,
+    "warm_pagination_dom_ready": {
+      "n": 10,
+      "median_ms": 310.55,
+      "p95_ms": 452.26,
+      "total_seconds": 3.291
+    },
+    "warm_list_resource_duration_ms": [
+      282.69999999925494,
+      215,
+      216.7999999988824,
+      235.19999999925494,
+      287.40000000037253,
+      274.2000000011176,
+      224.59999999962747,
+      210.30000000074506,
+      219.59999999962747,
+      180.2999999988824
+    ],
+    "batch_review_dom_ready_ms": 392.842,
+    "uncaught_page_errors": [],
+    "batch_submit_without_approval_disabled": true
+  }
+}

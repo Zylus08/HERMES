@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "date": "2026-12-07",
   "m4_completion": {
     "offline": "VERIFIED OFFLINE",
@@ -4465,9 +4465,25 @@
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Windows 11, Python 3.12, fictional fixtures or disposable database",
       "evidence_level": "synthetic_unit_or_local",
-      "status": "FAIL",
-      "remaining_limitation": "182 frozen independently authored cases. Missed all four specified precision, recall or routing targets.",
-      "external_prerequisite": null
+      "status": "PASS",
+      "remaining_limitation": "One proposal association escalated. No wrong automatic associations. Single annotator.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "FAIL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "182 frozen independently authored cases. Missed all four specified precision, recall or routing targets.",
+        "evidence": [
+          "m11-corpus-freeze.json",
+          "m11-evaluation-metrics.json",
+          "m11-novel-raw.json"
+        ]
+      },
+      "m111_recertification": "M111-G03",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-challenge-metrics.json",
+        "m111-challenge-raw.json"
+      ]
     },
     {
       "id": "M11-G14",
@@ -4486,9 +4502,25 @@
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Windows 11, Python 3.12, fictional fixtures or disposable database",
       "evidence_level": "synthetic_unit_or_local",
-      "status": "FAIL",
-      "remaining_limitation": "First frozen run: 84/100 hard eligibility decisions, three false eligibility outcomes and zero unsupported fact references. Local parsing regression corrected separately.",
-      "external_prerequisite": null
+      "status": "PASS",
+      "remaining_limitation": "Original first-attempt failures retained. Confirmation corpus still conservative on several eligible cases.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "FAIL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "First frozen run: 84/100 hard eligibility decisions, three false eligibility outcomes and zero unsupported fact references. Local parsing regression corrected separately.",
+        "evidence": [
+          "m11-candidate-raw.json",
+          "m11-screening-raw.json",
+          "m11-evaluation-metrics.json"
+        ]
+      },
+      "m111_recertification": "M111-G05",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-challenge-metrics.json",
+        "m111-candidate-confirmation-metrics.json"
+      ]
     },
     {
       "id": "M11-G15",
@@ -4503,13 +4535,28 @@
         "m11-workflow-matrices.md",
         "../tests/test_m11_browser.py"
       ],
-      "last_verified_date": "2026-12-07",
+      "last_verified_date": "2026-12-08",
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Production bundle or unpacked MV3 in Chromium on Windows",
       "evidence_level": "actual_browser_with_controlled_service",
       "status": "PARTIAL",
-      "remaining_limitation": "All 13 requested categories mapped. Category-by-category production screen resolution, restart and staleness remain incomplete.",
-      "external_prerequisite": null
+      "remaining_limitation": "Incomplete lifecycle dimensions remain for several categories.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PARTIAL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "All 13 requested categories mapped. Category-by-category production screen resolution, restart and staleness remain incomplete.",
+        "evidence": [
+          "m11-workflow-matrices.md",
+          "../tests/test_m11_browser.py"
+        ]
+      },
+      "m111_recertification": "M111-G08",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-workflow-matrices.md",
+        "m111-final-regression.txt"
+      ]
     },
     {
       "id": "M11-G16",
@@ -4524,13 +4571,29 @@
         "m11-browser/",
         "m11-final-regression.txt"
       ],
-      "last_verified_date": "2026-12-07",
+      "last_verified_date": "2026-12-08",
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Production bundle or unpacked MV3 in Chromium on Windows",
       "evidence_level": "actual_browser_with_controlled_service",
       "status": "PARTIAL",
-      "remaining_limitation": "Representative production workflows and navigation. Full lifecycle and failure-state coverage remains incomplete.",
-      "external_prerequisite": null
+      "remaining_limitation": "Representative actual production browser flows and manual handoffs captured.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PARTIAL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "Representative production workflows and navigation. Full lifecycle and failure-state coverage remains incomplete.",
+        "evidence": [
+          "m11-workflow-matrices.md",
+          "m11-browser/",
+          "m11-final-regression.txt"
+        ]
+      },
+      "m111_recertification": "M111-G09",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-workflow-matrices.md",
+        "m111-browser/"
+      ]
     },
     {
       "id": "M11-G17",
@@ -4543,13 +4606,28 @@
         "m11-workflow-matrices.md",
         "m11-browser/nexus-aegis-mobile-health.png"
       ],
-      "last_verified_date": "2026-12-07",
+      "last_verified_date": "2026-12-08",
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Production bundle or unpacked MV3 in Chromium on Windows",
       "evidence_level": "actual_browser_with_controlled_service",
       "status": "PARTIAL",
-      "remaining_limitation": "1440 and 390 px, modal keyboard/focus and one computed foreground/background contrast check. Full assistive-technology and contrast audit outstanding.",
-      "external_prerequisite": null
+      "remaining_limitation": "Representative actual production browser flows and manual handoffs captured.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PARTIAL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "1440 and 390 px, modal keyboard/focus and one computed foreground/background contrast check. Full assistive-technology and contrast audit outstanding.",
+        "evidence": [
+          "m11-workflow-matrices.md",
+          "m11-browser/nexus-aegis-mobile-health.png"
+        ]
+      },
+      "m111_recertification": "M111-G09",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-workflow-matrices.md",
+        "m111-browser/"
+      ]
     },
     {
       "id": "M11-G18",
@@ -4566,13 +4644,31 @@
         "m11-integrated-contention.txt",
         "m11-repeat-and-component-tests.txt"
       ],
-      "last_verified_date": "2026-12-07",
+      "last_verified_date": "2026-12-08",
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Chromium and independently implemented fictional local ATS",
       "evidence_level": "actual_browser_with_controlled_service",
       "status": "PARTIAL",
-      "remaining_limitation": "Controlled write-count and lock contention assertions pass. Full concurrent intake, discovery, candidate editing and approval races remain incomplete.",
-      "external_prerequisite": null
+      "remaining_limitation": "Separate polling timeouts observed. Historical exact resource contribution was not captured.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PARTIAL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "Controlled write-count and lock contention assertions pass. Full concurrent intake, discovery, candidate editing and approval races remain incomplete.",
+        "evidence": [
+          "../tests/test_m11_defensive.py",
+          "../tests/test_m11_browser.py",
+          "m11-integrated-contention.txt",
+          "m11-repeat-and-component-tests.txt"
+        ]
+      },
+      "m111_recertification": "M111-G07",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-contention.md",
+        "m111-repeat-admission-after-scope.txt",
+        "m111-final-regression.txt"
+      ]
     },
     {
       "id": "M11-G19",
@@ -4587,13 +4683,30 @@
         "m11-final-regression.txt",
         "m11-repeat-and-component-tests.txt"
       ],
-      "last_verified_date": "2026-12-07",
+      "last_verified_date": "2026-12-08",
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Fictional local service or controlled transport on Windows",
       "evidence_level": "independent_controlled_service",
       "status": "PARTIAL",
-      "remaining_limitation": "Forced process restart, SQLite busy/full, and lost response cases covered. Full network, interrupted pagination and provider rate limit fault matrix remains open.",
-      "external_prerequisite": null
+      "remaining_limitation": "No new application scratch file. Prior remnants, paging and cross-account DPAPI are outside proof.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PARTIAL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "Forced process restart, SQLite busy/full, and lost response cases covered. Full network, interrupted pagination and provider rate limit fault matrix remains open.",
+        "evidence": [
+          "m11-packaging.json",
+          "../tests/test_m11_defensive.py",
+          "m11-final-regression.txt",
+          "m11-repeat-and-component-tests.txt"
+        ]
+      },
+      "m111_recertification": "M111-G10",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-final-regression.txt",
+        "../tests/test_m111_privacy.py"
+      ]
     },
     {
       "id": "M11-G20",
@@ -4612,8 +4725,25 @@
       "verification_environment": "Windows 11, Python 3.12, fictional fixtures or disposable database",
       "evidence_level": "synthetic_unit_or_local",
       "status": "PARTIAL",
-      "remaining_limitation": "100/500/1,000 inputs and large ledgers. Browser, discovery and OCR lengths are not isolated in the same workload; dashboard applications list shows material latency.",
-      "external_prerequisite": null
+      "remaining_limitation": "Warm paginated API scope. Cold search and unpaginated Mission Control remain slow. Native lock attribution is partial.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PARTIAL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "100/500/1,000 inputs and large ledgers. Browser, discovery and OCR lengths are not isolated in the same workload; dashboard applications list shows material latency.",
+        "evidence": [
+          "m11-benchmark.json",
+          "m11-soak.json",
+          "m11-repeat-and-component-tests.txt"
+        ]
+      },
+      "m111_recertification": "M111-G06",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-performance-isolated.json",
+        "m111-performance-comparison.json",
+        "m111-browser-performance.json"
+      ]
     },
     {
       "id": "M11-G21",
@@ -4631,8 +4761,22 @@
       "verification_environment": "Windows 11, Python 3.12, fictional fixtures or disposable database",
       "evidence_level": "synthetic_unit_or_local",
       "status": "PASS",
-      "remaining_limitation": "1802.125-second mixed local soak. No real network, browser submit or Gmail delivery in this resource envelope.",
-      "external_prerequisite": null
+      "remaining_limitation": "Production API plus fictional discovery, protected task queue and planned local restart.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PASS",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "1802.125-second mixed local soak. No real network, browser submit or Gmail delivery in this resource envelope.",
+        "evidence": [
+          "m11-soak.json",
+          "m11-initial-soak-samples.json"
+        ]
+      },
+      "m111_recertification": "M111-G11",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-soak.json"
+      ]
     },
     {
       "id": "M11-G22",
@@ -4668,13 +4812,28 @@
         "m11-secret-scan.json",
         "../tests/test_m11_defensive.py"
       ],
-      "last_verified_date": "2026-12-07",
+      "last_verified_date": "2026-12-08",
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Workspace and committed historical evidence",
       "evidence_level": "source_and_documentation",
       "status": "PARTIAL",
-      "remaining_limitation": "Known token patterns, fixture canaries and controlled protected storage checked. No generic credential or forensic claim.",
-      "external_prerequisite": null
+      "remaining_limitation": "No new application scratch file. Prior remnants, paging and cross-account DPAPI are outside proof.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PARTIAL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "Known token patterns, fixture canaries and controlled protected storage checked. No generic credential or forensic claim.",
+        "evidence": [
+          "m11-secret-scan.json",
+          "../tests/test_m11_defensive.py"
+        ]
+      },
+      "m111_recertification": "M111-G10",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-final-regression.txt",
+        "../tests/test_m111_privacy.py"
+      ]
     },
     {
       "id": "M11-G24",
@@ -4709,13 +4868,28 @@
         "m11-packaging.json",
         "../tests/test_m11_defensive.py"
       ],
-      "last_verified_date": "2026-12-07",
+      "last_verified_date": "2026-12-08",
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Clean disposable Windows venv, wheel and loopback launcher",
       "evidence_level": "actual_local_packaging",
       "status": "PASS",
-      "remaining_limitation": "Coherent SQLite snapshot and protected restoration verified under same Windows identity.",
-      "external_prerequisite": null
+      "remaining_limitation": "No new application scratch file. Prior remnants, paging and cross-account DPAPI are outside proof.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PASS",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "Coherent SQLite snapshot and protected restoration verified under same Windows identity.",
+        "evidence": [
+          "m11-packaging.json",
+          "../tests/test_m11_defensive.py"
+        ]
+      },
+      "m111_recertification": "M111-G10",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-final-regression.txt",
+        "../tests/test_m111_privacy.py"
+      ]
     },
     {
       "id": "M11-G26",
@@ -4754,13 +4928,32 @@
         "m11-final-build.txt",
         "m11-regression-identities.json"
       ],
-      "last_verified_date": "2026-12-07",
+      "last_verified_date": "2026-12-08",
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Production bundle or unpacked MV3 in Chromium on Windows",
       "evidence_level": "actual_browser_with_controlled_service",
       "status": "PASS",
-      "remaining_limitation": "All 186 cases passed in the isolated run. All 160 baseline IDs passed. An overlapping run missed one submit polling deadline, and shell-restricted socket initialization stalled before testing.",
-      "external_prerequisite": null
+      "remaining_limitation": "Baseline identities preserved. Results limited to Windows and controlled fixtures.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "PASS",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "All 186 cases passed in the isolated run. All 160 baseline IDs passed. An overlapping run missed one submit polling deadline, and shell-restricted socket initialization stalled before testing.",
+        "evidence": [
+          "m11-final-regression.txt",
+          "m11-integrated-contention.txt",
+          "m11-final-frontend.txt",
+          "m11-final-build.txt",
+          "m11-regression-identities.json"
+        ]
+      },
+      "m111_recertification": "M111-G12",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-final-regression.txt",
+        "m111-final-frontend.txt",
+        "m111-final-build.txt"
+      ]
     },
     {
       "id": "M11-G28",
@@ -4773,12 +4966,276 @@
         "m11-evaluation-metrics.json",
         "m11-workflow-matrices.md"
       ],
-      "last_verified_date": "2026-12-07",
+      "last_verified_date": "2026-12-08",
       "date_basis": "M11 audit evidence date.",
       "verification_environment": "Workspace and committed historical evidence",
       "evidence_level": "source_and_documentation",
       "status": "FAIL",
-      "remaining_limitation": "RELEASE BLOCKED. Mandatory evaluation and workflow targets remain open.",
+      "remaining_limitation": "RELEASE BLOCKED while mandatory workflow proof remains incomplete.",
+      "external_prerequisite": null,
+      "m11_historical": {
+        "status": "FAIL",
+        "last_verified_date": "2026-12-07",
+        "remaining_limitation": "RELEASE BLOCKED. Mandatory evaluation and workflow targets remain open.",
+        "evidence": [
+          "m11-evaluation-metrics.json",
+          "m11-workflow-matrices.md"
+        ]
+      },
+      "m111_recertification": "M111-G13",
+      "current_evidence": [
+        "m111-aegis-recovery.md",
+        "m111-aegis-recovery.md",
+        "m111-workflow-matrices.md"
+      ]
+    },
+    {
+      "id": "M111-G01",
+      "original_milestone": "M11.1",
+      "original_requirement": "Baseline and preserved identities",
+      "status": "PASS",
+      "implementation": [
+        "tests"
+      ],
+      "evidence": [
+        "m111-baseline-python.txt",
+        "m111-regression-identities.json"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": "Windows bundled Chromium baseline.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G02",
+      "original_milestone": "M11.1",
+      "original_requirement": "AXON source association binding and historical repair",
+      "status": "PASS",
+      "implementation": [
+        "hermes/axon.py"
+      ],
+      "evidence": [
+        "m111-historical-failures.json",
+        "../tests/test_m111_axon.py"
+      ],
+      "last_verified_date": "2026-12-07",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "synthetic_unit_or_local",
+      "remaining_limitation": "Known original false role/link associations corrected on inspected data.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G03",
+      "original_milestone": "M11.1",
+      "original_requirement": "Frozen independent AXON recertification",
+      "status": "PASS",
+      "implementation": [
+        "hermes/axon_extract.py"
+      ],
+      "evidence": [
+        "m111-challenge-metrics.json",
+        "m111-challenge-raw.json"
+      ],
+      "last_verified_date": "2026-12-07",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "synthetic_unit_or_local",
+      "remaining_limitation": "One proposal association escalated. No wrong automatic associations. Single annotator.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G04",
+      "original_milestone": "M11.1",
+      "original_requirement": "Typed eligibility and historical screening recovery",
+      "status": "PASS",
+      "implementation": [
+        "hermes/job_intelligence.py"
+      ],
+      "evidence": [
+        "m111-historical-metrics.json",
+        "../tests/test_m111_reasoning.py"
+      ],
+      "last_verified_date": "2026-12-07",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "synthetic_unit_or_local",
+      "remaining_limitation": "Inspected test data and separate development regressions.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G05",
+      "original_milestone": "M11.1",
+      "original_requirement": "Independent candidate confirmation and screening safety",
+      "status": "PASS",
+      "implementation": [
+        "hermes/job_intelligence.py"
+      ],
+      "evidence": [
+        "m111-challenge-metrics.json",
+        "m111-candidate-confirmation-metrics.json"
+      ],
+      "last_verified_date": "2026-12-07",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "synthetic_unit_or_local",
+      "remaining_limitation": "Original first-attempt failures retained. Confirmation corpus still conservative on several eligible cases.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G06",
+      "original_milestone": "M11.1",
+      "original_requirement": "Authenticated dashboard API latency targets",
+      "status": "PASS",
+      "implementation": [
+        "hermes/nexus_views.py"
+      ],
+      "evidence": [
+        "m111-performance-isolated.json",
+        "m111-performance-comparison.json",
+        "m111-browser-performance.json"
+      ],
+      "last_verified_date": "2026-12-07",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "synthetic_unit_or_local",
+      "remaining_limitation": "Warm paginated API scope. Cold search and unpaginated Mission Control remain slow. Native lock attribution is partial.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G07",
+      "original_milestone": "M11.1",
+      "original_requirement": "Contention and exact-write recovery",
+      "status": "PARTIAL",
+      "implementation": [
+        "hermes/nexus_tasks.py"
+      ],
+      "evidence": [
+        "m111-contention.md",
+        "m111-repeat-admission-after-scope.txt",
+        "m111-final-regression.txt"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": "Separate polling timeouts observed. Historical exact resource contribution was not captured.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G08",
+      "original_milestone": "M11.1",
+      "original_requirement": "Complete intervention lifecycle",
+      "status": "PARTIAL",
+      "implementation": [
+        "hermes/nexus_views.py"
+      ],
+      "evidence": [
+        "m111-workflow-matrices.md",
+        "m111-final-regression.txt"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": "Incomplete lifecycle dimensions remain for several categories.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G09",
+      "original_milestone": "M11.1",
+      "original_requirement": "Complete production dashboard workflow and accessibility",
+      "status": "PARTIAL",
+      "implementation": [
+        "frontend/src"
+      ],
+      "evidence": [
+        "m111-workflow-matrices.md",
+        "m111-browser/"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": "Representative actual production browser flows and manual handoffs captured.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G10",
+      "original_milestone": "M11.1",
+      "original_requirement": "Fileless OCR and same-owner WAL restoration",
+      "status": "PASS",
+      "implementation": [
+        "hermes/axon_winocr.ps1"
+      ],
+      "evidence": [
+        "m111-final-regression.txt",
+        "../tests/test_m111_privacy.py"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "synthetic_unit_or_local",
+      "remaining_limitation": "No new application scratch file. Prior remnants, paging and cross-account DPAPI are outside proof.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G11",
+      "original_milestone": "M11.1",
+      "original_requirement": "Extended mixed-workload soak",
+      "status": "PASS",
+      "implementation": [
+        "scripts/m111_soak.py"
+      ],
+      "evidence": [
+        "m111-soak.json"
+      ],
+      "last_verified_date": "2026-12-07",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "synthetic_unit_or_local",
+      "remaining_limitation": "Production API plus fictional discovery, protected task queue and planned local restart.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G12",
+      "original_milestone": "M11.1",
+      "original_requirement": "Final integrated regression",
+      "status": "PASS",
+      "implementation": [
+        "tests"
+      ],
+      "evidence": [
+        "m111-final-regression.txt",
+        "m111-final-frontend.txt",
+        "m111-final-build.txt"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "actual_browser_with_controlled_service",
+      "remaining_limitation": "Baseline identities preserved. Results limited to Windows and controlled fixtures.",
+      "external_prerequisite": null
+    },
+    {
+      "id": "M111-G13",
+      "original_milestone": "M11.1",
+      "original_requirement": "Release decision",
+      "status": "FAIL",
+      "implementation": [
+        "reports/m111-aegis-recovery.md"
+      ],
+      "evidence": [
+        "m111-aegis-recovery.md",
+        "m111-workflow-matrices.md"
+      ],
+      "last_verified_date": "2026-12-08",
+      "date_basis": "M11.1 recovery evidence date.",
+      "verification_environment": "Windows, local production implementation, fictional input or controlled Chromium service",
+      "evidence_level": "source_and_documentation",
+      "remaining_limitation": "RELEASE BLOCKED while mandatory workflow proof remains incomplete.",
       "external_prerequisite": null
     }
   ],
@@ -4805,5 +5262,17 @@
     "advisory_registry_and_source": "Software-component advisory scan and source under stated versions.",
     "actual_local_packaging": "Real Windows runtime under a disposable local profile.",
     "unverified_at_requested_level": "Successful requested-level observation unavailable."
+  },
+  "m111_completion": {
+    "classification": "RELEASE BLOCKED",
+    "base_gates": 210,
+    "gate_counts": {
+      "PASS": 180,
+      "PARTIAL": 23,
+      "SUPERSEDED": 1,
+      "BLOCKED": 16,
+      "NOT_TESTED": 1,
+      "FAIL": 2
+    }
   }
 }

@@ -2,6 +2,8 @@
 
 M11 used fictional candidates and controlled ATS and Gmail services. Prior public board evidence retains its original read-only scope. See the gate identities in the [cumulative acceptance matrix](acceptance.json).
 
+M11.1 Recovery used the same external boundaries. Its extraction and candidate recertification, Windows performance runs and browser reconciliation used fictional records. The genuine integration statuses and required owner permissions below still apply. [Recovery assessment](m111-aegis-recovery.md)
+
 | Capability | Status and evidence level | Required external and owner evidence |
 |---|---|---|
 | Public opportunity discovery | Historical genuine public read on four reviewed boards. Current regressions use controlled sources. | Reconfirm the exact employer board, published interface and source policy before enrolling a new watch. [M7–M8 evidence](m78-evaluation.md) |

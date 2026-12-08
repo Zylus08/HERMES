@@ -1,0 +1,4409 @@
+[
+  {
+    "id": 1,
+    "category": "composite-tools",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "composite-tools",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"C++\"]}",
+      "description": "C++ and Kotlin are both mandatory for this role."
+    }
+  },
+  {
+    "id": 2,
+    "category": "composite-tools",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "composite-tools",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Kotlin\"]}",
+      "description": "We require both C++ and Kotlin."
+    }
+  },
+  {
+    "id": 3,
+    "category": "composite-tools",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "composite-tools",
+      "decision": "SATISFIED",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"C++\",\"Kotlin\"]}",
+      "description": "Candidates must be proficient in Kotlin and C++."
+    }
+  },
+  {
+    "id": 4,
+    "category": "composite-tools",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "composite-tools",
+      "decision": "SATISFIED",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Kotlin\",\"C++\",\"Go\"]}",
+      "description": "C++ and Kotlin are both mandatory for this role."
+    }
+  },
+  {
+    "id": 5,
+    "category": "composite-tools",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "composite-tools",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Java\",\"C#\"]}",
+      "description": "We require both C++ and Kotlin."
+    }
+  },
+  {
+    "id": 6,
+    "category": "composite-tools",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "composite-tools",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{}",
+      "description": "Candidates must be proficient in Kotlin and C++."
+    }
+  },
+  {
+    "id": 7,
+    "category": "composite-tools",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "composite-tools",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Kotlin\",\"C#\"]}",
+      "description": "C++ and Kotlin are both mandatory for this role."
+    }
+  },
+  {
+    "id": 8,
+    "category": "composite-tools",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "composite-tools",
+      "decision": "SATISFIED",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"CPP\",\"Kotlin\"]}",
+      "description": "We require both C++ and Kotlin."
+    }
+  },
+  {
+    "id": 9,
+    "category": "alternate-tools",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "alternate-tools",
+      "decision": "SATISFIED",
+      "hard": "skill_any",
+      "facts": "{\"skills\":[\"PostgreSQL\"]}",
+      "description": "A candidate must have PostgreSQL or Rust proficiency."
+    }
+  },
+  {
+    "id": 10,
+    "category": "alternate-tools",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "alternate-tools",
+      "decision": "SATISFIED",
+      "hard": "skill_any",
+      "facts": "{\"skills\":[\"Rust\"]}",
+      "description": "PostgreSQL or Rust is required."
+    }
+  },
+  {
+    "id": 11,
+    "category": "alternate-tools",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "alternate-tools",
+      "decision": "UNKNOWN",
+      "hard": "skill_any",
+      "facts": "{\"skills\":[\"mysql\"]}",
+      "description": "We require PostgreSQL or Rust."
+    }
+  },
+  {
+    "id": 12,
+    "category": "alternate-tools",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "alternate-tools",
+      "decision": "UNKNOWN",
+      "hard": "skill_any",
+      "facts": "{\"skills\":[\"sql\"]}",
+      "description": "A candidate must have PostgreSQL or Rust proficiency."
+    }
+  },
+  {
+    "id": 13,
+    "category": "alternate-tools",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "alternate-tools",
+      "decision": "SATISFIED",
+      "hard": "skill_any",
+      "facts": "{\"skills\":[\"Python\",\"rust\"]}",
+      "description": "PostgreSQL or Rust is required."
+    }
+  },
+  {
+    "id": 14,
+    "category": "alternate-tools",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "alternate-tools",
+      "decision": "UNKNOWN",
+      "hard": "skill_any",
+      "facts": "{}",
+      "description": "We require PostgreSQL or Rust."
+    }
+  },
+  {
+    "id": 15,
+    "category": "alternate-tools",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "alternate-tools",
+      "decision": "SATISFIED",
+      "hard": "skill_any",
+      "facts": "{\"skills\":[\"Rust\",\"PostgreSQL\"]}",
+      "description": "A candidate must have PostgreSQL or Rust proficiency."
+    }
+  },
+  {
+    "id": 16,
+    "category": "alternate-tools",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill_any"
+    ],
+    "observed_hard": [
+      "skill_any"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "alternate-tools",
+      "decision": "UNKNOWN",
+      "hard": "skill_any",
+      "facts": "{\"skills\":[\"C++\"]}",
+      "description": "PostgreSQL or Rust is required."
+    }
+  },
+  {
+    "id": 17,
+    "category": "different-stack",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "different-stack",
+      "decision": "SATISFIED",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Terraform\"]}",
+      "description": "Proficiency in Terraform is mandatory."
+    }
+  },
+  {
+    "id": 18,
+    "category": "different-stack",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "different-stack",
+      "decision": "SATISFIED",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"terraform\"]}",
+      "description": "We require Terraform experience."
+    }
+  },
+  {
+    "id": 19,
+    "category": "different-stack",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "different-stack",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Kubernetes\"]}",
+      "description": "Applicants must know Terraform."
+    }
+  },
+  {
+    "id": 20,
+    "category": "different-stack",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "different-stack",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Python\"]}",
+      "description": "Proficiency in Terraform is mandatory."
+    }
+  },
+  {
+    "id": 21,
+    "category": "different-stack",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "different-stack",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{}",
+      "description": "We require Terraform experience."
+    }
+  },
+  {
+    "id": 22,
+    "category": "different-stack",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "different-stack",
+      "decision": "SATISFIED",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"AWS\",\"Terraform\"]}",
+      "description": "Applicants must know Terraform."
+    }
+  },
+  {
+    "id": 23,
+    "category": "different-stack",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "different-stack",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Ansible\"]}",
+      "description": "Proficiency in Terraform is mandatory."
+    }
+  },
+  {
+    "id": 24,
+    "category": "different-stack",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "different-stack",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Terragrunt\"]}",
+      "description": "We require Terraform experience."
+    }
+  },
+  {
+    "id": 25,
+    "category": "graduation-inclusive",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-inclusive",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2033\"}",
+      "description": "Graduation by 2033 is mandatory."
+    }
+  },
+  {
+    "id": 26,
+    "category": "graduation-inclusive",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-inclusive",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2032\"}",
+      "description": "Candidates are eligible if graduating by 2033."
+    }
+  },
+  {
+    "id": 27,
+    "category": "graduation-inclusive",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-inclusive",
+      "decision": "NOT_SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2034\"}",
+      "description": "The hiring program requires graduation by 2033."
+    }
+  },
+  {
+    "id": 28,
+    "category": "graduation-inclusive",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-inclusive",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2033-12-31\"}",
+      "description": "Graduation by 2033 is mandatory."
+    }
+  },
+  {
+    "id": 29,
+    "category": "graduation-inclusive",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-inclusive",
+      "decision": "NOT_SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2035\"}",
+      "description": "Candidates are eligible if graduating by 2033."
+    }
+  },
+  {
+    "id": 30,
+    "category": "graduation-inclusive",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-inclusive",
+      "decision": "UNKNOWN",
+      "hard": "graduation_year",
+      "facts": "{}",
+      "description": "The hiring program requires graduation by 2033."
+    }
+  },
+  {
+    "id": 31,
+    "category": "graduation-inclusive",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-inclusive",
+      "decision": "UNKNOWN",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"pending\"}",
+      "description": "Graduation by 2033 is mandatory."
+    }
+  },
+  {
+    "id": 32,
+    "category": "graduation-inclusive",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-inclusive",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2031\"}",
+      "description": "Candidates are eligible if graduating by 2033."
+    }
+  },
+  {
+    "id": 33,
+    "category": "graduation-bounded",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-bounded",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2029\"}",
+      "description": "The role requires graduation between 2029 and 2033."
+    }
+  },
+  {
+    "id": 34,
+    "category": "graduation-bounded",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-bounded",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2033\"}",
+      "description": "Candidates must graduate from 2029 through 2033."
+    }
+  },
+  {
+    "id": 35,
+    "category": "graduation-bounded",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-bounded",
+      "decision": "NOT_SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2028\"}",
+      "description": "A graduation year between 2029 and 2033 is mandatory."
+    }
+  },
+  {
+    "id": 36,
+    "category": "graduation-bounded",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-bounded",
+      "decision": "NOT_SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2034\"}",
+      "description": "The role requires graduation between 2029 and 2033."
+    }
+  },
+  {
+    "id": 37,
+    "category": "graduation-bounded",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-bounded",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2031\"}",
+      "description": "Candidates must graduate from 2029 through 2033."
+    }
+  },
+  {
+    "id": 38,
+    "category": "graduation-bounded",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-bounded",
+      "decision": "UNKNOWN",
+      "hard": "graduation_year",
+      "facts": "{}",
+      "description": "A graduation year between 2029 and 2033 is mandatory."
+    }
+  },
+  {
+    "id": 39,
+    "category": "graduation-bounded",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-bounded",
+      "decision": "UNKNOWN",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"soon\"}",
+      "description": "The role requires graduation between 2029 and 2033."
+    }
+  },
+  {
+    "id": 40,
+    "category": "graduation-bounded",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-bounded",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation_year\":\"2033-06-01\"}",
+      "description": "Candidates must graduate from 2029 through 2033."
+    }
+  },
+  {
+    "id": 41,
+    "category": "graduation-date-proof",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-date-proof",
+      "decision": "NOT_SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation\":\"2031-11-30\"}",
+      "description": "This track is restricted to students graduating after 2031."
+    }
+  },
+  {
+    "id": 42,
+    "category": "graduation-date-proof",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-date-proof",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation\":\"2032-01-01\"}",
+      "description": "Only applicants graduating after 2031 can start."
+    }
+  },
+  {
+    "id": 43,
+    "category": "graduation-date-proof",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year",
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-date-proof",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation\":\"2034-05-21\"}",
+      "description": "Class membership after graduation must be verified; applicants must graduate after 2031."
+    }
+  },
+  {
+    "id": 44,
+    "category": "graduation-date-proof",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-date-proof",
+      "decision": "UNKNOWN",
+      "hard": "graduation_year",
+      "facts": "{}",
+      "description": "This track is restricted to students graduating after 2031."
+    }
+  },
+  {
+    "id": 45,
+    "category": "graduation-date-proof",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-date-proof",
+      "decision": "NOT_SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation\":\"2031\"}",
+      "description": "Only applicants graduating after 2031 can start."
+    }
+  },
+  {
+    "id": 46,
+    "category": "graduation-date-proof",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year",
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-date-proof",
+      "decision": "SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation\":\"2036\"}",
+      "description": "Class membership after graduation must be verified; applicants must graduate after 2031."
+    }
+  },
+  {
+    "id": 47,
+    "category": "graduation-date-proof",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-date-proof",
+      "decision": "UNKNOWN",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation\":\"before summer\"}",
+      "description": "This track is restricted to students graduating after 2031."
+    }
+  },
+  {
+    "id": 48,
+    "category": "graduation-date-proof",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "graduation_year"
+    ],
+    "observed_hard": [
+      "graduation_year"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "graduation-date-proof",
+      "decision": "NOT_SATISFIED",
+      "hard": "graduation_year",
+      "facts": "{\"education.graduation\":\"2031-01-01\"}",
+      "description": "Only applicants graduating after 2031 can start."
+    }
+  },
+  {
+    "id": 49,
+    "category": "availability-extended",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "availability-extended",
+      "decision": "SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.duration_months\":11}",
+      "description": "The internship requires a commitment of at least eleven months."
+    }
+  },
+  {
+    "id": 50,
+    "category": "availability-extended",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "availability-extended",
+      "decision": "SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.duration_months\":12}",
+      "description": "Candidates must be available for eleven months of internship."
+    }
+  },
+  {
+    "id": 51,
+    "category": "availability-extended",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "availability-extended",
+      "decision": "NOT_SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.duration_months\":10}",
+      "description": "An eleven-month internship commitment is mandatory."
+    }
+  },
+  {
+    "id": 52,
+    "category": "availability-extended",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "availability-extended",
+      "decision": "NOT_SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.duration_months\":0}",
+      "description": "The internship requires a commitment of at least eleven months."
+    }
+  },
+  {
+    "id": 53,
+    "category": "availability-extended",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "availability-extended",
+      "decision": "UNKNOWN",
+      "hard": "duration_months",
+      "facts": "{}",
+      "description": "Candidates must be available for eleven months of internship."
+    }
+  },
+  {
+    "id": 54,
+    "category": "availability-extended",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "availability-extended",
+      "decision": "UNKNOWN",
+      "hard": "duration_months",
+      "facts": "{\"availability.duration_months\":\"long\"}",
+      "description": "An eleven-month internship commitment is mandatory."
+    }
+  },
+  {
+    "id": 55,
+    "category": "availability-extended",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "availability-extended",
+      "decision": "NOT_SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.duration_months\":9.5}",
+      "description": "The internship requires a commitment of at least eleven months."
+    }
+  },
+  {
+    "id": 56,
+    "category": "availability-extended",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "availability-extended",
+      "decision": "SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.duration_months\":13}",
+      "description": "Candidates must be available for eleven months of internship."
+    }
+  },
+  {
+    "id": 57,
+    "category": "duration-calendar",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-calendar",
+      "decision": "SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":7}",
+      "description": "An exact seven-month contract commitment is mandatory."
+    }
+  },
+  {
+    "id": 58,
+    "category": "duration-calendar",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-calendar",
+      "decision": "NOT_SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":6}",
+      "description": "The role requires an internship of exactly seven months."
+    }
+  },
+  {
+    "id": 59,
+    "category": "duration-calendar",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-calendar",
+      "decision": "NOT_SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":8}",
+      "description": "The fixed seven-month contract is a mandatory availability requirement."
+    }
+  },
+  {
+    "id": 60,
+    "category": "duration-calendar",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-calendar",
+      "decision": "UNKNOWN",
+      "hard": "duration_months",
+      "facts": "{\"availability.duration_months\":7}",
+      "description": "An exact seven-month contract commitment is mandatory."
+    }
+  },
+  {
+    "id": 61,
+    "category": "duration-calendar",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-calendar",
+      "decision": "UNKNOWN",
+      "hard": "duration_months",
+      "facts": "{\"availability.duration_months\":9}",
+      "description": "The role requires an internship of exactly seven months."
+    }
+  },
+  {
+    "id": 62,
+    "category": "duration-calendar",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-calendar",
+      "decision": "UNKNOWN",
+      "hard": "duration_months",
+      "facts": "{}",
+      "description": "The fixed seven-month contract is a mandatory availability requirement."
+    }
+  },
+  {
+    "id": 63,
+    "category": "duration-calendar",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-calendar",
+      "decision": "SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":7,\"availability.duration_months\":10}",
+      "description": "An exact seven-month contract commitment is mandatory."
+    }
+  },
+  {
+    "id": 64,
+    "category": "duration-calendar",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-calendar",
+      "decision": "UNKNOWN",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":\"seven\"}",
+      "description": "The role requires an internship of exactly seven months."
+    }
+  },
+  {
+    "id": 65,
+    "category": "duration-range",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-range",
+      "decision": "SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":3}",
+      "description": "The role requires between three and five months of contract availability."
+    }
+  },
+  {
+    "id": 66,
+    "category": "duration-range",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-range",
+      "decision": "SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":5}",
+      "description": "Candidates must commit to three to five months of this internship."
+    }
+  },
+  {
+    "id": 67,
+    "category": "duration-range",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-range",
+      "decision": "NOT_SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":2}",
+      "description": "Available for three–five months of this contract is mandatory."
+    }
+  },
+  {
+    "id": 68,
+    "category": "duration-range",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-range",
+      "decision": "NOT_SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":6}",
+      "description": "The role requires between three and five months of contract availability."
+    }
+  },
+  {
+    "id": 69,
+    "category": "duration-range",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-range",
+      "decision": "SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":4.5}",
+      "description": "Candidates must commit to three to five months of this internship."
+    }
+  },
+  {
+    "id": 70,
+    "category": "duration-range",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-range",
+      "decision": "UNKNOWN",
+      "hard": "duration_months",
+      "facts": "{}",
+      "description": "Available for three–five months of this contract is mandatory."
+    }
+  },
+  {
+    "id": 71,
+    "category": "duration-range",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-range",
+      "decision": "NOT_SATISFIED",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":0}",
+      "description": "The role requires between three and five months of contract availability."
+    }
+  },
+  {
+    "id": 72,
+    "category": "duration-range",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "duration_months"
+    ],
+    "observed_hard": [
+      "duration_months"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "duration-range",
+      "decision": "UNKNOWN",
+      "hard": "duration_months",
+      "facts": "{\"availability.exact_duration_months\":\"spring\"}",
+      "description": "Candidates must commit to three to five months of this internship."
+    }
+  },
+  {
+    "id": 73,
+    "category": "experience-upper",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-upper",
+      "decision": "SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":5}",
+      "description": "A maximum of five years of professional experience is mandatory."
+    }
+  },
+  {
+    "id": 74,
+    "category": "experience-upper",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-upper",
+      "decision": "SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":4}",
+      "description": "Applicants must have at most five years of work experience."
+    }
+  },
+  {
+    "id": 75,
+    "category": "experience-upper",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-upper",
+      "decision": "NOT_SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":6}",
+      "description": "We require no more than five years of experience."
+    }
+  },
+  {
+    "id": 76,
+    "category": "experience-upper",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-upper",
+      "decision": "SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":0}",
+      "description": "A maximum of five years of professional experience is mandatory."
+    }
+  },
+  {
+    "id": 77,
+    "category": "experience-upper",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-upper",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{}",
+      "description": "Applicants must have at most five years of work experience."
+    }
+  },
+  {
+    "id": 78,
+    "category": "experience-upper",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-upper",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{\"experience.years\":\"long\"}",
+      "description": "We require no more than five years of experience."
+    }
+  },
+  {
+    "id": 79,
+    "category": "experience-upper",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-upper",
+      "decision": "NOT_SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":5.5}",
+      "description": "A maximum of five years of professional experience is mandatory."
+    }
+  },
+  {
+    "id": 80,
+    "category": "experience-upper",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-upper",
+      "decision": "SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":1}",
+      "description": "Applicants must have at most five years of work experience."
+    }
+  },
+  {
+    "id": 81,
+    "category": "experience-strict",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-strict",
+      "decision": "NOT_SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":3}",
+      "description": "Must have more than three years of professional experience."
+    }
+  },
+  {
+    "id": 82,
+    "category": "experience-strict",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-strict",
+      "decision": "SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":4}",
+      "description": "Applicants need to have greater than three years of industry experience."
+    }
+  },
+  {
+    "id": 83,
+    "category": "experience-strict",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-strict",
+      "decision": "NOT_SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":0}",
+      "description": "Experience of more than three years is required."
+    }
+  },
+  {
+    "id": 84,
+    "category": "experience-strict",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-strict",
+      "decision": "NOT_SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":2.95}",
+      "description": "Must have more than three years of professional experience."
+    }
+  },
+  {
+    "id": 85,
+    "category": "experience-strict",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-strict",
+      "decision": "SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":8}",
+      "description": "Applicants need to have greater than three years of industry experience."
+    }
+  },
+  {
+    "id": 86,
+    "category": "experience-strict",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-strict",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{}",
+      "description": "Experience of more than three years is required."
+    }
+  },
+  {
+    "id": 87,
+    "category": "experience-strict",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-strict",
+      "decision": "SATISFIED",
+      "hard": "experience",
+      "facts": "{\"experience.years\":3.1}",
+      "description": "Must have more than three years of professional experience."
+    }
+  },
+  {
+    "id": 88,
+    "category": "experience-strict",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-strict",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{\"experience.years\":\"four\"}",
+      "description": "Applicants need to have greater than three years of industry experience."
+    }
+  },
+  {
+    "id": 89,
+    "category": "experience-field",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-field",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{\"experience.years\":8}",
+      "description": "Two years of professional experience in photonics are mandatory."
+    }
+  },
+  {
+    "id": 90,
+    "category": "experience-field",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-field",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{\"project.0.summary\":\"Photonics report\"}",
+      "description": "We require three years of experience with ice-core instruments."
+    }
+  },
+  {
+    "id": 91,
+    "category": "experience-field",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-field",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{\"education.degree\":\"PhD\"}",
+      "description": "Must have four years of quality assurance experience."
+    }
+  },
+  {
+    "id": 92,
+    "category": "experience-field",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-field",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{\"employment.start\":\"2019-01-01\"}",
+      "description": "Two years of professional experience in photonics are mandatory."
+    }
+  },
+  {
+    "id": 93,
+    "category": "experience-field",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-field",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{}",
+      "description": "We require three years of experience with ice-core instruments."
+    }
+  },
+  {
+    "id": 94,
+    "category": "experience-field",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-field",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{\"experience.years\":9,\"research.1.summary\":\"Ice cores\"}",
+      "description": "Must have four years of quality assurance experience."
+    }
+  },
+  {
+    "id": 95,
+    "category": "experience-field",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-field",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{\"skills\":[\"MATLAB\"]}",
+      "description": "Two years of professional experience in photonics are mandatory."
+    }
+  },
+  {
+    "id": 96,
+    "category": "experience-field",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "experience"
+    ],
+    "observed_hard": [
+      "experience"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "experience-field",
+      "decision": "UNKNOWN",
+      "hard": "experience",
+      "facts": "{\"availability.location\":\"Helsinki\"}",
+      "description": "We require three years of experience with ice-core instruments."
+    }
+  },
+  {
+    "id": 97,
+    "category": "education-level",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-level",
+      "decision": "NOT_SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"bachelor\"}",
+      "description": "A completed master's degree is a hard requirement."
+    }
+  },
+  {
+    "id": 98,
+    "category": "education-level",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-level",
+      "decision": "SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"master\"}",
+      "description": "A master's degree is mandatory."
+    }
+  },
+  {
+    "id": 99,
+    "category": "education-level",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-level",
+      "decision": "SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"MSc\"}",
+      "description": "Candidates must hold a master's degree."
+    }
+  },
+  {
+    "id": 100,
+    "category": "education-level",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-level",
+      "decision": "SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"doctorate\"}",
+      "description": "A completed master's degree is a hard requirement."
+    }
+  },
+  {
+    "id": 101,
+    "category": "education-level",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-level",
+      "decision": "NOT_SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"associate\"}",
+      "description": "A master's degree is mandatory."
+    }
+  },
+  {
+    "id": 102,
+    "category": "education-level",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-level",
+      "decision": "UNKNOWN",
+      "hard": "degree",
+      "facts": "{}",
+      "description": "Candidates must hold a master's degree."
+    }
+  },
+  {
+    "id": 103,
+    "category": "education-level",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-level",
+      "decision": "UNKNOWN",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"equivalent pending\"}",
+      "description": "A completed master's degree is a hard requirement."
+    }
+  },
+  {
+    "id": 104,
+    "category": "education-level",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-level",
+      "decision": "SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"M.Tech\"}",
+      "description": "A master's degree is mandatory."
+    }
+  },
+  {
+    "id": 105,
+    "category": "education-preference",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-preference",
+      "decision": "NOT_SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"bachelor\"}",
+      "description": "Doctorate preferred, master's degree required."
+    }
+  },
+  {
+    "id": 106,
+    "category": "education-preference",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-preference",
+      "decision": "SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"master\"}",
+      "description": "A doctorate is desirable; a master's degree is mandatory."
+    }
+  },
+  {
+    "id": 107,
+    "category": "education-preference",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-preference",
+      "decision": "SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"MSc\"}",
+      "description": "PhD preferred. We require a master's degree."
+    }
+  },
+  {
+    "id": 108,
+    "category": "education-preference",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-preference",
+      "decision": "SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"doctorate\"}",
+      "description": "Doctorate preferred, master's degree required."
+    }
+  },
+  {
+    "id": 109,
+    "category": "education-preference",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-preference",
+      "decision": "NOT_SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"associate\"}",
+      "description": "A doctorate is desirable; a master's degree is mandatory."
+    }
+  },
+  {
+    "id": 110,
+    "category": "education-preference",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-preference",
+      "decision": "UNKNOWN",
+      "hard": "degree",
+      "facts": "{}",
+      "description": "PhD preferred. We require a master's degree."
+    }
+  },
+  {
+    "id": 111,
+    "category": "education-preference",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-preference",
+      "decision": "UNKNOWN",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"under review\"}",
+      "description": "Doctorate preferred, master's degree required."
+    }
+  },
+  {
+    "id": 112,
+    "category": "education-preference",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree"
+    ],
+    "observed_hard": [
+      "degree"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-preference",
+      "decision": "SATISFIED",
+      "hard": "degree",
+      "facts": "{\"education.degree\":\"master\"}",
+      "description": "A doctorate is desirable; a master's degree is mandatory."
+    }
+  },
+  {
+    "id": 113,
+    "category": "education-conditional",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "experience"
+    ],
+    "observed_hard": [
+      "degree",
+      "experience"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-conditional",
+      "decision": "UNKNOWN",
+      "hard": "degree,experience",
+      "facts": "{\"education.degree\":\"doctorate\"}",
+      "description": "Graduate qualification requires a doctorate or six years of equivalent professional experience."
+    }
+  },
+  {
+    "id": 114,
+    "category": "education-conditional",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "experience"
+    ],
+    "observed_hard": [
+      "degree",
+      "experience"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-conditional",
+      "decision": "UNKNOWN",
+      "hard": "degree,experience",
+      "facts": "{\"experience.years\":9}",
+      "description": "A doctorate or seven years of research experience is mandatory."
+    }
+  },
+  {
+    "id": 115,
+    "category": "education-conditional",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "experience"
+    ],
+    "observed_hard": [
+      "degree",
+      "experience"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-conditional",
+      "decision": "UNKNOWN",
+      "hard": "degree,experience",
+      "facts": "{\"education.degree\":\"bachelor\",\"experience.years\":8}",
+      "description": "Applicants must have a doctorate or five years of relevant experience."
+    }
+  },
+  {
+    "id": 116,
+    "category": "education-conditional",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "experience"
+    ],
+    "observed_hard": [
+      "degree",
+      "experience"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-conditional",
+      "decision": "UNKNOWN",
+      "hard": "degree,experience",
+      "facts": "{}",
+      "description": "Graduate qualification requires a doctorate or six years of equivalent professional experience."
+    }
+  },
+  {
+    "id": 117,
+    "category": "education-conditional",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "experience"
+    ],
+    "observed_hard": [
+      "degree",
+      "experience"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-conditional",
+      "decision": "UNKNOWN",
+      "hard": "degree,experience",
+      "facts": "{\"education.degree\":\"master\",\"experience.years\":2}",
+      "description": "A doctorate or seven years of research experience is mandatory."
+    }
+  },
+  {
+    "id": 118,
+    "category": "education-conditional",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "experience"
+    ],
+    "observed_hard": [
+      "degree",
+      "experience"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-conditional",
+      "decision": "UNKNOWN",
+      "hard": "degree,experience",
+      "facts": "{\"education.degree\":{\"value\":\"doctorate\",\"verified\":false}}",
+      "description": "Applicants must have a doctorate or five years of relevant experience."
+    }
+  },
+  {
+    "id": 119,
+    "category": "education-conditional",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "experience"
+    ],
+    "observed_hard": [
+      "degree",
+      "experience"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-conditional",
+      "decision": "UNKNOWN",
+      "hard": "degree,experience",
+      "facts": "{\"education.degree\":\"doctorate\",\"experience.years\":7}",
+      "description": "Graduate qualification requires a doctorate or six years of equivalent professional experience."
+    }
+  },
+  {
+    "id": 120,
+    "category": "education-conditional",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "experience"
+    ],
+    "observed_hard": [
+      "degree",
+      "experience"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "education-conditional",
+      "decision": "UNKNOWN",
+      "hard": "degree,experience",
+      "facts": "{\"research.0.summary\":\"Experience noted without duration\"}",
+      "description": "A doctorate or seven years of research experience is mandatory."
+    }
+  },
+  {
+    "id": 121,
+    "category": "authorization-without",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-without",
+      "decision": "SATISFIED",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.australia.without-sponsorship\":true}",
+      "description": "Right to work in Australia without sponsorship is mandatory."
+    }
+  },
+  {
+    "id": 122,
+    "category": "authorization-without",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-without",
+      "decision": "NOT_SATISFIED",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.australia.without-sponsorship\":false}",
+      "description": "Applicants must not require sponsorship in Australia."
+    }
+  },
+  {
+    "id": 123,
+    "category": "authorization-without",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-without",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.australia\":true}",
+      "description": "Sponsorship is unavailable in Australia and this is mandatory."
+    }
+  },
+  {
+    "id": 124,
+    "category": "authorization-without",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-without",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"availability.location\":\"Sydney\"}",
+      "description": "Right to work in Australia without sponsorship is mandatory."
+    }
+  },
+  {
+    "id": 125,
+    "category": "authorization-without",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-without",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"identity.nationality\":\"Australian\"}",
+      "description": "Applicants must not require sponsorship in Australia."
+    }
+  },
+  {
+    "id": 126,
+    "category": "authorization-without",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-without",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{}",
+      "description": "Sponsorship is unavailable in Australia and this is mandatory."
+    }
+  },
+  {
+    "id": 127,
+    "category": "authorization-without",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-without",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.australia.without-sponsorship\":{\"value\":true,\"verified\":false}}",
+      "description": "Right to work in Australia without sponsorship is mandatory."
+    }
+  },
+  {
+    "id": 128,
+    "category": "authorization-without",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-without",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.germany.without-sponsorship\":true}",
+      "description": "Applicants must not require sponsorship in Australia."
+    }
+  },
+  {
+    "id": 129,
+    "category": "authorization-current",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-current",
+      "decision": "SATISFIED",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.india\":true}",
+      "description": "Current work authorization for India is mandatory."
+    }
+  },
+  {
+    "id": 130,
+    "category": "authorization-current",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-current",
+      "decision": "NOT_SATISFIED",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.india\":false}",
+      "description": "Applicants must have the right to work in India."
+    }
+  },
+  {
+    "id": 131,
+    "category": "authorization-current",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-current",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.canada\":true}",
+      "description": "Must be authorized to work in India."
+    }
+  },
+  {
+    "id": 132,
+    "category": "authorization-current",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-current",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"availability.location\":\"Chennai\"}",
+      "description": "Current work authorization for India is mandatory."
+    }
+  },
+  {
+    "id": 133,
+    "category": "authorization-current",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-current",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"identity.nationality\":\"Indian\"}",
+      "description": "Applicants must have the right to work in India."
+    }
+  },
+  {
+    "id": 134,
+    "category": "authorization-current",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-current",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{}",
+      "description": "Must be authorized to work in India."
+    }
+  },
+  {
+    "id": 135,
+    "category": "authorization-current",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-current",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.india\":{\"value\":true,\"context\":\"old engagement\"}}",
+      "description": "Current work authorization for India is mandatory."
+    }
+  },
+  {
+    "id": 136,
+    "category": "authorization-current",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_authorization"
+    ],
+    "observed_hard": [
+      "work_authorization"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "authorization-current",
+      "decision": "UNKNOWN",
+      "hard": "work_authorization",
+      "facts": "{\"work_authorization.india\":{\"value\":true,\"verified\":false}}",
+      "description": "Applicants must have the right to work in India."
+    }
+  },
+  {
+    "id": 137,
+    "category": "start-strict",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-strict",
+      "decision": "SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-02-18\"}",
+      "description": "The applicant must be available to start after 2030-02-17."
+    }
+  },
+  {
+    "id": 138,
+    "category": "start-strict",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-strict",
+      "decision": "NOT_SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-02-17\"}",
+      "description": "Candidates must be available to begin after 2030-02-17."
+    }
+  },
+  {
+    "id": 139,
+    "category": "start-strict",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-strict",
+      "decision": "NOT_SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-02-16\"}",
+      "description": "Work must commence after 2030-02-17."
+    }
+  },
+  {
+    "id": 140,
+    "category": "start-strict",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-strict",
+      "decision": "SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-03-05\"}",
+      "description": "The applicant must be available to start after 2030-02-17."
+    }
+  },
+  {
+    "id": 141,
+    "category": "start-strict",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-strict",
+      "decision": "UNKNOWN",
+      "hard": "start_date",
+      "facts": "{}",
+      "description": "Candidates must be available to begin after 2030-02-17."
+    }
+  },
+  {
+    "id": 142,
+    "category": "start-strict",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-strict",
+      "decision": "UNKNOWN",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"next week\"}",
+      "description": "Work must commence after 2030-02-17."
+    }
+  },
+  {
+    "id": 143,
+    "category": "start-strict",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-strict",
+      "decision": "SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2031-02-01\"}",
+      "description": "The applicant must be available to start after 2030-02-17."
+    }
+  },
+  {
+    "id": 144,
+    "category": "start-strict",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-strict",
+      "decision": "NOT_SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-01-25\"}",
+      "description": "Candidates must be available to begin after 2030-02-17."
+    }
+  },
+  {
+    "id": 145,
+    "category": "start-exact",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-exact",
+      "decision": "SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-03-11\"}",
+      "description": "Staff must start on 2030-03-11."
+    }
+  },
+  {
+    "id": 146,
+    "category": "start-exact",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-exact",
+      "decision": "NOT_SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-03-10\"}",
+      "description": "The internship requires you to commence on 2030-03-11."
+    }
+  },
+  {
+    "id": 147,
+    "category": "start-exact",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-exact",
+      "decision": "NOT_SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-03-12\"}",
+      "description": "Availability to begin on 2030-03-11 is required."
+    }
+  },
+  {
+    "id": 148,
+    "category": "start-exact",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-exact",
+      "decision": "NOT_SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-03-14\"}",
+      "description": "Staff must start on 2030-03-11."
+    }
+  },
+  {
+    "id": 149,
+    "category": "start-exact",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-exact",
+      "decision": "UNKNOWN",
+      "hard": "start_date",
+      "facts": "{}",
+      "description": "The internship requires you to commence on 2030-03-11."
+    }
+  },
+  {
+    "id": 150,
+    "category": "start-exact",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-exact",
+      "decision": "UNKNOWN",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"March\"}",
+      "description": "Availability to begin on 2030-03-11 is required."
+    }
+  },
+  {
+    "id": 151,
+    "category": "start-exact",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-exact",
+      "decision": "SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2030-03-11\"}",
+      "description": "Staff must start on 2030-03-11."
+    }
+  },
+  {
+    "id": 152,
+    "category": "start-exact",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "start_date"
+    ],
+    "observed_hard": [
+      "start_date"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "start-exact",
+      "decision": "NOT_SATISFIED",
+      "hard": "start_date",
+      "facts": "{\"availability.start_date\":\"2031-03-11\"}",
+      "description": "The internship requires you to commence on 2030-03-11."
+    }
+  },
+  {
+    "id": 153,
+    "category": "city-required",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "city-required",
+      "decision": "SATISFIED",
+      "hard": "location",
+      "facts": "{\"availability.location\":\"Durban\"}",
+      "description": "Applicants must be based in Durban."
+    }
+  },
+  {
+    "id": 154,
+    "category": "city-required",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "city-required",
+      "decision": "NOT_SATISFIED",
+      "hard": "location",
+      "facts": "{\"availability.location\":\"Cape Town\"}",
+      "description": "The employee must reside in Durban."
+    }
+  },
+  {
+    "id": 155,
+    "category": "city-required",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location",
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "city-required",
+      "decision": "SATISFIED",
+      "hard": "location",
+      "facts": "{\"availability.location\":\"durban\"}",
+      "description": "Working in Durban is required; applicants must work in Durban."
+    }
+  },
+  {
+    "id": 156,
+    "category": "city-required",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "city-required",
+      "decision": "UNKNOWN",
+      "hard": "location",
+      "facts": "{}",
+      "description": "Applicants must be based in Durban."
+    }
+  },
+  {
+    "id": 157,
+    "category": "city-required",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "city-required",
+      "decision": "SATISFIED",
+      "hard": "location",
+      "facts": "{\"availability.location\":[\"Durban\",\"Pretoria\"]}",
+      "description": "The employee must reside in Durban."
+    }
+  },
+  {
+    "id": 158,
+    "category": "city-required",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location",
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "city-required",
+      "decision": "NOT_SATISFIED",
+      "hard": "location",
+      "facts": "{\"availability.location\":\"Johannesburg\"}",
+      "description": "Working in Durban is required; applicants must work in Durban."
+    }
+  },
+  {
+    "id": 159,
+    "category": "city-required",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "city-required",
+      "decision": "NOT_SATISFIED",
+      "hard": "location",
+      "facts": "{\"availability.location\":\"Pinetown\"}",
+      "description": "Applicants must be based in Durban."
+    }
+  },
+  {
+    "id": 160,
+    "category": "city-required",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "location"
+    ],
+    "observed_hard": [
+      "location"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "city-required",
+      "decision": "SATISFIED",
+      "hard": "location",
+      "facts": "{\"availability.location\":\"DURBAN\"}",
+      "description": "The employee must reside in Durban."
+    }
+  },
+  {
+    "id": 161,
+    "category": "mode-required",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-required",
+      "decision": "SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"hybrid\"}",
+      "description": "Applicants must be available for hybrid work."
+    }
+  },
+  {
+    "id": 162,
+    "category": "mode-required",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-required",
+      "decision": "NOT_SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"remote\"}",
+      "description": "Hybrid work is required."
+    }
+  },
+  {
+    "id": 163,
+    "category": "mode-required",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-required",
+      "decision": "NOT_SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"onsite\"}",
+      "description": "We require hybrid availability."
+    }
+  },
+  {
+    "id": 164,
+    "category": "mode-required",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-required",
+      "decision": "SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":[\"hybrid\",\"onsite\"]}",
+      "description": "Applicants must be available for hybrid work."
+    }
+  },
+  {
+    "id": 165,
+    "category": "mode-required",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-required",
+      "decision": "UNKNOWN",
+      "hard": "work_mode",
+      "facts": "{}",
+      "description": "Hybrid work is required."
+    }
+  },
+  {
+    "id": 166,
+    "category": "mode-required",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-required",
+      "decision": "SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"HYBRID\"}",
+      "description": "We require hybrid availability."
+    }
+  },
+  {
+    "id": 167,
+    "category": "mode-required",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-required",
+      "decision": "NOT_SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"remote\"}",
+      "description": "Applicants must be available for hybrid work."
+    }
+  },
+  {
+    "id": 168,
+    "category": "mode-required",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-required",
+      "decision": "NOT_SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"onsite\"}",
+      "description": "Hybrid work is required."
+    }
+  },
+  {
+    "id": 169,
+    "category": "mode-negated",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-negated",
+      "decision": "SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"hybrid\"}",
+      "description": "The candidate must be available for a position that is not onsite."
+    }
+  },
+  {
+    "id": 170,
+    "category": "mode-negated",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "location",
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-negated",
+      "decision": "SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"remote\"}",
+      "description": "You must work in a way that is not onsite."
+    }
+  },
+  {
+    "id": 171,
+    "category": "mode-negated",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-negated",
+      "decision": "NOT_SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"onsite\"}",
+      "description": "A work pattern that is not onsite is required."
+    }
+  },
+  {
+    "id": 172,
+    "category": "mode-negated",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-negated",
+      "decision": "UNKNOWN",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":[\"onsite\",\"remote\"]}",
+      "description": "The candidate must be available for a position that is not onsite."
+    }
+  },
+  {
+    "id": 173,
+    "category": "mode-negated",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "location",
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-negated",
+      "decision": "NOT_SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"on-site\"}",
+      "description": "You must work in a way that is not onsite."
+    }
+  },
+  {
+    "id": 174,
+    "category": "mode-negated",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-negated",
+      "decision": "UNKNOWN",
+      "hard": "work_mode",
+      "facts": "{}",
+      "description": "A work pattern that is not onsite is required."
+    }
+  },
+  {
+    "id": 175,
+    "category": "mode-negated",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-negated",
+      "decision": "SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":\"remote\"}",
+      "description": "The candidate must be available for a position that is not onsite."
+    }
+  },
+  {
+    "id": 176,
+    "category": "mode-negated",
+    "expected": "SATISFIED",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "work_mode"
+    ],
+    "observed_hard": [
+      "location",
+      "work_mode"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "mode-negated",
+      "decision": "SATISFIED",
+      "hard": "work_mode",
+      "facts": "{\"availability.work_mode\":[\"remote\",\"hybrid\"]}",
+      "description": "You must work in a way that is not onsite."
+    }
+  },
+  {
+    "id": 177,
+    "category": "unmodeled",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "unmodeled",
+      "decision": "UNKNOWN",
+      "hard": "unclassified",
+      "facts": "{}",
+      "description": "The role requires a renewable peer-check authorization."
+    }
+  },
+  {
+    "id": 178,
+    "category": "unmodeled",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "unmodeled",
+      "decision": "UNKNOWN",
+      "hard": "unclassified",
+      "facts": "{\"education.degree\":\"master\"}",
+      "description": "Applicants must submit a special maintenance attestation letter."
+    }
+  },
+  {
+    "id": 179,
+    "category": "unmodeled",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "unmodeled",
+      "decision": "UNKNOWN",
+      "hard": "unclassified",
+      "facts": "{\"project.0.summary\":\"Maintenance work\"}",
+      "description": "Trainee allocation endorsement is mandatory."
+    }
+  },
+  {
+    "id": 180,
+    "category": "unmodeled",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "unmodeled",
+      "decision": "UNKNOWN",
+      "hard": "unclassified",
+      "facts": "{\"skills\":[\"bash\"]}",
+      "description": "The role requires a renewable peer-check authorization."
+    }
+  },
+  {
+    "id": 181,
+    "category": "unmodeled",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "unmodeled",
+      "decision": "UNKNOWN",
+      "hard": "unclassified",
+      "facts": "{\"experience.years\":9}",
+      "description": "Applicants must submit a special maintenance attestation letter."
+    }
+  },
+  {
+    "id": 182,
+    "category": "unmodeled",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "unmodeled",
+      "decision": "UNKNOWN",
+      "hard": "unclassified",
+      "facts": "{\"availability.location\":\"Ghent\"}",
+      "description": "Trainee allocation endorsement is mandatory."
+    }
+  },
+  {
+    "id": 183,
+    "category": "unmodeled",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "unmodeled",
+      "decision": "UNKNOWN",
+      "hard": "unclassified",
+      "facts": "{\"training.approved\":true}",
+      "description": "The role requires a renewable peer-check authorization."
+    }
+  },
+  {
+    "id": 184,
+    "category": "unmodeled",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "unclassified"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "unmodeled",
+      "decision": "UNKNOWN",
+      "hard": "unclassified",
+      "facts": "{\"research.0.summary\":\"Advisory paper\"}",
+      "description": "Applicants must submit a special maintenance attestation letter."
+    }
+  },
+  {
+    "id": 185,
+    "category": "conditional-skill",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "conditional-skill",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Docker\"]}",
+      "description": "Applicants must know Docker except when a waiver applies."
+    }
+  },
+  {
+    "id": 186,
+    "category": "conditional-skill",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "conditional-skill",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Rust\"]}",
+      "description": "Rust is required unless assigned to the graduate rotation."
+    }
+  },
+  {
+    "id": 187,
+    "category": "conditional-skill",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "conditional-skill",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"PostgreSQL\"]}",
+      "description": "Applicants must have PostgreSQL only if assigned to the migration."
+    }
+  },
+  {
+    "id": 188,
+    "category": "conditional-skill",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "conditional-skill",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Docker\",\"Rust\",\"PostgreSQL\"]}",
+      "description": "Applicants must know Docker except when a waiver applies."
+    }
+  },
+  {
+    "id": 189,
+    "category": "conditional-skill",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "conditional-skill",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{}",
+      "description": "Rust is required unless assigned to the graduate rotation."
+    }
+  },
+  {
+    "id": 190,
+    "category": "conditional-skill",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "conditional-skill",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Docker\",\"Linux\"]}",
+      "description": "Applicants must have PostgreSQL only if assigned to the migration."
+    }
+  },
+  {
+    "id": 191,
+    "category": "conditional-skill",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "conditional-skill",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"Terraform\"]}",
+      "description": "Applicants must know Docker except when a waiver applies."
+    }
+  },
+  {
+    "id": 192,
+    "category": "conditional-skill",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "skill"
+    ],
+    "observed_hard": [
+      "skill"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "conditional-skill",
+      "decision": "UNKNOWN",
+      "hard": "skill",
+      "facts": "{\"skills\":[\"sql\"]}",
+      "description": "Rust is required unless assigned to the graduate rotation."
+    }
+  },
+  {
+    "id": 193,
+    "category": "documents",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "documents",
+      "decision": "UNKNOWN",
+      "hard": "document",
+      "facts": "{}",
+      "description": "Please submit a research statement, as it is mandatory."
+    }
+  },
+  {
+    "id": 194,
+    "category": "documents",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "documents",
+      "decision": "UNKNOWN",
+      "hard": "document",
+      "facts": "{\"education.degree\":\"doctorate\"}",
+      "description": "The application requires a writing sample."
+    }
+  },
+  {
+    "id": 195,
+    "category": "documents",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "documents",
+      "decision": "UNKNOWN",
+      "hard": "document",
+      "facts": "{\"research.0.summary\":\"Unreviewed abstract\"}",
+      "description": "An academic transcript is mandatory."
+    }
+  },
+  {
+    "id": 196,
+    "category": "documents",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "documents",
+      "decision": "UNKNOWN",
+      "hard": "document",
+      "facts": "{\"education.school\":\"Fictional college\"}",
+      "description": "Please submit a research statement, as it is mandatory."
+    }
+  },
+  {
+    "id": 197,
+    "category": "documents",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "documents",
+      "decision": "UNKNOWN",
+      "hard": "document",
+      "facts": "{\"skills\":[\"Python\"]}",
+      "description": "The application requires a writing sample."
+    }
+  },
+  {
+    "id": 198,
+    "category": "documents",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "unclassified"
+    ],
+    "hard_matches": 0,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "documents",
+      "decision": "UNKNOWN",
+      "hard": "document",
+      "facts": "{\"document.locale\":\"en\"}",
+      "description": "An academic transcript is mandatory."
+    }
+  },
+  {
+    "id": 199,
+    "category": "documents",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "documents",
+      "decision": "UNKNOWN",
+      "hard": "document",
+      "facts": "{\"experience.years\":12}",
+      "description": "Please submit a research statement, as it is mandatory."
+    }
+  },
+  {
+    "id": 200,
+    "category": "documents",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "document"
+    ],
+    "observed_hard": [
+      "document"
+    ],
+    "hard_matches": 1,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "documents",
+      "decision": "UNKNOWN",
+      "hard": "document",
+      "facts": "{\"project.0.summary\":\"Report title\"}",
+      "description": "The application requires a writing sample."
+    }
+  },
+  {
+    "id": 201,
+    "category": "joint-role",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree",
+      "skill"
+    ],
+    "observed_hard": [
+      "degree",
+      "skill"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "joint-role",
+      "decision": "SATISFIED",
+      "hard": "skill,degree",
+      "facts": "{\"education.degree\":\"doctorate\",\"skills\":[\"CUDA\"]}",
+      "description": "Must be proficient in CUDA. A doctorate is required."
+    }
+  },
+  {
+    "id": 202,
+    "category": "joint-role",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree",
+      "skill"
+    ],
+    "observed_hard": [
+      "degree",
+      "skill"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "joint-role",
+      "decision": "NOT_SATISFIED",
+      "hard": "skill,degree",
+      "facts": "{\"education.degree\":\"master\",\"skills\":[\"CUDA\"]}",
+      "description": "A doctorate is mandatory. Applicants must know CUDA."
+    }
+  },
+  {
+    "id": 203,
+    "category": "joint-role",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "skill"
+    ],
+    "observed_hard": [
+      "degree",
+      "skill"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "joint-role",
+      "decision": "UNKNOWN",
+      "hard": "skill,degree",
+      "facts": "{\"education.degree\":\"doctorate\",\"skills\":[\"HPC\"]}",
+      "description": "Requirements: CUDA; doctorate."
+    }
+  },
+  {
+    "id": 204,
+    "category": "joint-role",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree",
+      "skill"
+    ],
+    "observed_hard": [
+      "degree",
+      "skill"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "joint-role",
+      "decision": "NOT_SATISFIED",
+      "hard": "skill,degree",
+      "facts": "{\"education.degree\":\"master\"}",
+      "description": "Must be proficient in CUDA. A doctorate is required."
+    }
+  },
+  {
+    "id": 205,
+    "category": "joint-role",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "skill"
+    ],
+    "observed_hard": [
+      "degree",
+      "skill"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "joint-role",
+      "decision": "UNKNOWN",
+      "hard": "skill,degree",
+      "facts": "{\"skills\":[\"CUDA\"]}",
+      "description": "A doctorate is mandatory. Applicants must know CUDA."
+    }
+  },
+  {
+    "id": 206,
+    "category": "joint-role",
+    "expected": "UNKNOWN",
+    "actual": "UNKNOWN",
+    "expected_hard": [
+      "degree",
+      "skill"
+    ],
+    "observed_hard": [
+      "degree",
+      "skill"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "joint-role",
+      "decision": "UNKNOWN",
+      "hard": "skill,degree",
+      "facts": "{}",
+      "description": "Requirements: CUDA; doctorate."
+    }
+  },
+  {
+    "id": 207,
+    "category": "joint-role",
+    "expected": "SATISFIED",
+    "actual": "SATISFIED",
+    "expected_hard": [
+      "degree",
+      "skill"
+    ],
+    "observed_hard": [
+      "degree",
+      "skill"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "joint-role",
+      "decision": "SATISFIED",
+      "hard": "skill,degree",
+      "facts": "{\"education.degree\":\"doctorate\",\"skills\":[\"cuda\",\"python\"]}",
+      "description": "Must be proficient in CUDA. A doctorate is required."
+    }
+  },
+  {
+    "id": 208,
+    "category": "joint-role",
+    "expected": "NOT_SATISFIED",
+    "actual": "NOT_SATISFIED",
+    "expected_hard": [
+      "degree",
+      "skill"
+    ],
+    "observed_hard": [
+      "degree",
+      "skill"
+    ],
+    "hard_matches": 2,
+    "unsupported_fact_references": 0,
+    "input": {
+      "category": "joint-role",
+      "decision": "NOT_SATISFIED",
+      "hard": "skill,degree",
+      "facts": "{\"education.degree\":\"bachelor\",\"skills\":[\"CUDA\"]}",
+      "description": "A doctorate is mandatory. Applicants must know CUDA."
+    }
+  }
+]

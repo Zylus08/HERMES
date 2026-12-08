@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "E:\HERMES\scripts\m111_browser_profile.py", line 77, in main
+    results[str(count)] = render(replica, count, 10)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\HERMES\scripts\m111_browser_profile.py", line 53, in render
+    expect(dialog.get_by_role("button", name="Confirm external batch submissions")).to_be_disabled()
+  File "E:\HERMES\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 14616, in to_be_disabled
+    self._sync(self._impl_obj.to_be_disabled(timeout=to_milliseconds(timeout)))
+  File "E:\HERMES\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "E:\HERMES\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 755, in to_be_disabled
+    await self._expect_impl(
+  File "E:\HERMES\.venv\Lib\site-packages\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "E:\HERMES\.venv\Lib\site-packages\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be disabled
+Actual value: None
+Error: element(s) not found
+Call log:
+  - Expect "to_be_disabled" get_by_role("dialog", name="Review exact batch actions").get_by_role("button", name="Confirm external batch submissions") with timeout 5000ms
+  - waiting for get_by_role("dialog", name="Review exact batch actions").get_by_role("button", name="Confirm external batch submissions")
+
+Aria snapshot:
+- link "Skip to workspace":
+  - /url: "#workspace-content"
+- complementary:
+  - link "HERMES Mission Control":
+    - /url: "#overview"

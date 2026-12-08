@@ -1,6 +1,6 @@
 # M12 owner activation checklist
 
-M11 classified HERMES as **RELEASE BLOCKED** for operational onboarding. A supervised Windows rehearsal may use fictional records, the bundled dashboard and controlled services. Clear the mandatory M11 gates before introducing real candidate data or externally authorizing actions.
+M11 and M11.1 classified HERMES as **RELEASE BLOCKED** for operational onboarding. A supervised Windows rehearsal may use fictional records, the bundled dashboard and controlled services. Clear the remaining mandatory workflow and operational gates before introducing real candidate data or externally authorizing actions. [Latest recovery assessment](../reports/m111-aegis-recovery.md)
 
 1. Close the extraction, hard-eligibility and dashboard gaps listed in the [AEGIS decision](../reports/m11-aegis-evaluation.md). Use a fresh frozen challenge set for a new release decision.
 2. Install the verified local wheel and Windows launcher under the intended Windows account. Launch on loopback from a private workstation. Use a separate disposable database for initial rehearsal.

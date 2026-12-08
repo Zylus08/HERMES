@@ -1,0 +1,209 @@
+category|decision|hard|facts|description
+composite-tools|UNKNOWN|skill|{"skills":["C++"]}|C++ and Kotlin are both mandatory for this role.
+composite-tools|UNKNOWN|skill|{"skills":["Kotlin"]}|We require both C++ and Kotlin.
+composite-tools|SATISFIED|skill|{"skills":["C++","Kotlin"]}|Candidates must be proficient in Kotlin and C++.
+composite-tools|SATISFIED|skill|{"skills":["Kotlin","C++","Go"]}|C++ and Kotlin are both mandatory for this role.
+composite-tools|UNKNOWN|skill|{"skills":["Java","C#"]}|We require both C++ and Kotlin.
+composite-tools|UNKNOWN|skill|{}|Candidates must be proficient in Kotlin and C++.
+composite-tools|UNKNOWN|skill|{"skills":["Kotlin","C#"]}|C++ and Kotlin are both mandatory for this role.
+composite-tools|SATISFIED|skill|{"skills":["CPP","Kotlin"]}|We require both C++ and Kotlin.
+alternate-tools|SATISFIED|skill_any|{"skills":["PostgreSQL"]}|A candidate must have PostgreSQL or Rust proficiency.
+alternate-tools|SATISFIED|skill_any|{"skills":["Rust"]}|PostgreSQL or Rust is required.
+alternate-tools|UNKNOWN|skill_any|{"skills":["mysql"]}|We require PostgreSQL or Rust.
+alternate-tools|UNKNOWN|skill_any|{"skills":["sql"]}|A candidate must have PostgreSQL or Rust proficiency.
+alternate-tools|SATISFIED|skill_any|{"skills":["Python","rust"]}|PostgreSQL or Rust is required.
+alternate-tools|UNKNOWN|skill_any|{}|We require PostgreSQL or Rust.
+alternate-tools|SATISFIED|skill_any|{"skills":["Rust","PostgreSQL"]}|A candidate must have PostgreSQL or Rust proficiency.
+alternate-tools|UNKNOWN|skill_any|{"skills":["C++"]}|PostgreSQL or Rust is required.
+different-stack|SATISFIED|skill|{"skills":["Terraform"]}|Proficiency in Terraform is mandatory.
+different-stack|SATISFIED|skill|{"skills":["terraform"]}|We require Terraform experience.
+different-stack|UNKNOWN|skill|{"skills":["Kubernetes"]}|Applicants must know Terraform.
+different-stack|UNKNOWN|skill|{"skills":["Python"]}|Proficiency in Terraform is mandatory.
+different-stack|UNKNOWN|skill|{}|We require Terraform experience.
+different-stack|SATISFIED|skill|{"skills":["AWS","Terraform"]}|Applicants must know Terraform.
+different-stack|UNKNOWN|skill|{"skills":["Ansible"]}|Proficiency in Terraform is mandatory.
+different-stack|UNKNOWN|skill|{"skills":["Terragrunt"]}|We require Terraform experience.
+graduation-inclusive|SATISFIED|graduation_year|{"education.graduation_year":"2033"}|Graduation by 2033 is mandatory.
+graduation-inclusive|SATISFIED|graduation_year|{"education.graduation_year":"2032"}|Candidates are eligible if graduating by 2033.
+graduation-inclusive|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2034"}|The hiring program requires graduation by 2033.
+graduation-inclusive|SATISFIED|graduation_year|{"education.graduation_year":"2033-12-31"}|Graduation by 2033 is mandatory.
+graduation-inclusive|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2035"}|Candidates are eligible if graduating by 2033.
+graduation-inclusive|UNKNOWN|graduation_year|{}|The hiring program requires graduation by 2033.
+graduation-inclusive|UNKNOWN|graduation_year|{"education.graduation_year":"pending"}|Graduation by 2033 is mandatory.
+graduation-inclusive|SATISFIED|graduation_year|{"education.graduation_year":"2031"}|Candidates are eligible if graduating by 2033.
+graduation-bounded|SATISFIED|graduation_year|{"education.graduation_year":"2029"}|The role requires graduation between 2029 and 2033.
+graduation-bounded|SATISFIED|graduation_year|{"education.graduation_year":"2033"}|Candidates must graduate from 2029 through 2033.
+graduation-bounded|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2028"}|A graduation year between 2029 and 2033 is mandatory.
+graduation-bounded|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2034"}|The role requires graduation between 2029 and 2033.
+graduation-bounded|SATISFIED|graduation_year|{"education.graduation_year":"2031"}|Candidates must graduate from 2029 through 2033.
+graduation-bounded|UNKNOWN|graduation_year|{}|A graduation year between 2029 and 2033 is mandatory.
+graduation-bounded|UNKNOWN|graduation_year|{"education.graduation_year":"soon"}|The role requires graduation between 2029 and 2033.
+graduation-bounded|SATISFIED|graduation_year|{"education.graduation_year":"2033-06-01"}|Candidates must graduate from 2029 through 2033.
+graduation-date-proof|NOT_SATISFIED|graduation_year|{"education.graduation":"2031-11-30"}|This track is restricted to students graduating after 2031.
+graduation-date-proof|SATISFIED|graduation_year|{"education.graduation":"2032-01-01"}|Only applicants graduating after 2031 can start.
+graduation-date-proof|SATISFIED|graduation_year|{"education.graduation":"2034-05-21"}|Class membership after graduation must be verified; applicants must graduate after 2031.
+graduation-date-proof|UNKNOWN|graduation_year|{}|This track is restricted to students graduating after 2031.
+graduation-date-proof|NOT_SATISFIED|graduation_year|{"education.graduation":"2031"}|Only applicants graduating after 2031 can start.
+graduation-date-proof|SATISFIED|graduation_year|{"education.graduation":"2036"}|Class membership after graduation must be verified; applicants must graduate after 2031.
+graduation-date-proof|UNKNOWN|graduation_year|{"education.graduation":"before summer"}|This track is restricted to students graduating after 2031.
+graduation-date-proof|NOT_SATISFIED|graduation_year|{"education.graduation":"2031-01-01"}|Only applicants graduating after 2031 can start.
+availability-extended|SATISFIED|duration_months|{"availability.duration_months":11}|The internship requires a commitment of at least eleven months.
+availability-extended|SATISFIED|duration_months|{"availability.duration_months":12}|Candidates must be available for eleven months of internship.
+availability-extended|NOT_SATISFIED|duration_months|{"availability.duration_months":10}|An eleven-month internship commitment is mandatory.
+availability-extended|NOT_SATISFIED|duration_months|{"availability.duration_months":0}|The internship requires a commitment of at least eleven months.
+availability-extended|UNKNOWN|duration_months|{}|Candidates must be available for eleven months of internship.
+availability-extended|UNKNOWN|duration_months|{"availability.duration_months":"long"}|An eleven-month internship commitment is mandatory.
+availability-extended|NOT_SATISFIED|duration_months|{"availability.duration_months":9.5}|The internship requires a commitment of at least eleven months.
+availability-extended|SATISFIED|duration_months|{"availability.duration_months":13}|Candidates must be available for eleven months of internship.
+duration-calendar|SATISFIED|duration_months|{"availability.exact_duration_months":7}|An exact seven-month contract commitment is mandatory.
+duration-calendar|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":6}|The role requires an internship of exactly seven months.
+duration-calendar|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":8}|The fixed seven-month contract is a mandatory availability requirement.
+duration-calendar|UNKNOWN|duration_months|{"availability.duration_months":7}|An exact seven-month contract commitment is mandatory.
+duration-calendar|UNKNOWN|duration_months|{"availability.duration_months":9}|The role requires an internship of exactly seven months.
+duration-calendar|UNKNOWN|duration_months|{}|The fixed seven-month contract is a mandatory availability requirement.
+duration-calendar|SATISFIED|duration_months|{"availability.exact_duration_months":7,"availability.duration_months":10}|An exact seven-month contract commitment is mandatory.
+duration-calendar|UNKNOWN|duration_months|{"availability.exact_duration_months":"seven"}|The role requires an internship of exactly seven months.
+duration-range|SATISFIED|duration_months|{"availability.exact_duration_months":3}|The role requires between three and five months of contract availability.
+duration-range|SATISFIED|duration_months|{"availability.exact_duration_months":5}|Candidates must commit to three to five months of this internship.
+duration-range|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":2}|Available for three–five months of this contract is mandatory.
+duration-range|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":6}|The role requires between three and five months of contract availability.
+duration-range|SATISFIED|duration_months|{"availability.exact_duration_months":4.5}|Candidates must commit to three to five months of this internship.
+duration-range|UNKNOWN|duration_months|{}|Available for three–five months of this contract is mandatory.
+duration-range|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":0}|The role requires between three and five months of contract availability.
+duration-range|UNKNOWN|duration_months|{"availability.exact_duration_months":"spring"}|Candidates must commit to three to five months of this internship.
+experience-upper|SATISFIED|experience|{"experience.years":5}|A maximum of five years of professional experience is mandatory.
+experience-upper|SATISFIED|experience|{"experience.years":4}|Applicants must have at most five years of work experience.
+experience-upper|NOT_SATISFIED|experience|{"experience.years":6}|We require no more than five years of experience.
+experience-upper|SATISFIED|experience|{"experience.years":0}|A maximum of five years of professional experience is mandatory.
+experience-upper|UNKNOWN|experience|{}|Applicants must have at most five years of work experience.
+experience-upper|UNKNOWN|experience|{"experience.years":"long"}|We require no more than five years of experience.
+experience-upper|NOT_SATISFIED|experience|{"experience.years":5.5}|A maximum of five years of professional experience is mandatory.
+experience-upper|SATISFIED|experience|{"experience.years":1}|Applicants must have at most five years of work experience.
+experience-strict|NOT_SATISFIED|experience|{"experience.years":3}|Must have more than three years of professional experience.
+experience-strict|SATISFIED|experience|{"experience.years":4}|Applicants need to have greater than three years of industry experience.
+experience-strict|NOT_SATISFIED|experience|{"experience.years":0}|Experience of more than three years is required.
+experience-strict|NOT_SATISFIED|experience|{"experience.years":2.95}|Must have more than three years of professional experience.
+experience-strict|SATISFIED|experience|{"experience.years":8}|Applicants need to have greater than three years of industry experience.
+experience-strict|UNKNOWN|experience|{}|Experience of more than three years is required.
+experience-strict|SATISFIED|experience|{"experience.years":3.1}|Must have more than three years of professional experience.
+experience-strict|UNKNOWN|experience|{"experience.years":"four"}|Applicants need to have greater than three years of industry experience.
+experience-field|UNKNOWN|experience|{"experience.years":8}|Two years of professional experience in photonics are mandatory.
+experience-field|UNKNOWN|experience|{"project.0.summary":"Photonics report"}|We require three years of experience with ice-core instruments.
+experience-field|UNKNOWN|experience|{"education.degree":"PhD"}|Must have four years of quality assurance experience.
+experience-field|UNKNOWN|experience|{"employment.start":"2019-01-01"}|Two years of professional experience in photonics are mandatory.
+experience-field|UNKNOWN|experience|{}|We require three years of experience with ice-core instruments.
+experience-field|UNKNOWN|experience|{"experience.years":9,"research.1.summary":"Ice cores"}|Must have four years of quality assurance experience.
+experience-field|UNKNOWN|experience|{"skills":["MATLAB"]}|Two years of professional experience in photonics are mandatory.
+experience-field|UNKNOWN|experience|{"availability.location":"Helsinki"}|We require three years of experience with ice-core instruments.
+education-level|NOT_SATISFIED|degree|{"education.degree":"bachelor"}|A completed master's degree is a hard requirement.
+education-level|SATISFIED|degree|{"education.degree":"master"}|A master's degree is mandatory.
+education-level|SATISFIED|degree|{"education.degree":"MSc"}|Candidates must hold a master's degree.
+education-level|SATISFIED|degree|{"education.degree":"doctorate"}|A completed master's degree is a hard requirement.
+education-level|NOT_SATISFIED|degree|{"education.degree":"associate"}|A master's degree is mandatory.
+education-level|UNKNOWN|degree|{}|Candidates must hold a master's degree.
+education-level|UNKNOWN|degree|{"education.degree":"equivalent pending"}|A completed master's degree is a hard requirement.
+education-level|SATISFIED|degree|{"education.degree":"M.Tech"}|A master's degree is mandatory.
+education-preference|NOT_SATISFIED|degree|{"education.degree":"bachelor"}|Doctorate preferred, master's degree required.
+education-preference|SATISFIED|degree|{"education.degree":"master"}|A doctorate is desirable; a master's degree is mandatory.
+education-preference|SATISFIED|degree|{"education.degree":"MSc"}|PhD preferred. We require a master's degree.
+education-preference|SATISFIED|degree|{"education.degree":"doctorate"}|Doctorate preferred, master's degree required.
+education-preference|NOT_SATISFIED|degree|{"education.degree":"associate"}|A doctorate is desirable; a master's degree is mandatory.
+education-preference|UNKNOWN|degree|{}|PhD preferred. We require a master's degree.
+education-preference|UNKNOWN|degree|{"education.degree":"under review"}|Doctorate preferred, master's degree required.
+education-preference|SATISFIED|degree|{"education.degree":"master"}|A doctorate is desirable; a master's degree is mandatory.
+education-conditional|UNKNOWN|degree,experience|{"education.degree":"doctorate"}|Graduate qualification requires a doctorate or six years of equivalent professional experience.
+education-conditional|UNKNOWN|degree,experience|{"experience.years":9}|A doctorate or seven years of research experience is mandatory.
+education-conditional|UNKNOWN|degree,experience|{"education.degree":"bachelor","experience.years":8}|Applicants must have a doctorate or five years of relevant experience.
+education-conditional|UNKNOWN|degree,experience|{}|Graduate qualification requires a doctorate or six years of equivalent professional experience.
+education-conditional|UNKNOWN|degree,experience|{"education.degree":"master","experience.years":2}|A doctorate or seven years of research experience is mandatory.
+education-conditional|UNKNOWN|degree,experience|{"education.degree":{"value":"doctorate","verified":false}}|Applicants must have a doctorate or five years of relevant experience.
+education-conditional|UNKNOWN|degree,experience|{"education.degree":"doctorate","experience.years":7}|Graduate qualification requires a doctorate or six years of equivalent professional experience.
+education-conditional|UNKNOWN|degree,experience|{"research.0.summary":"Experience noted without duration"}|A doctorate or seven years of research experience is mandatory.
+authorization-without|SATISFIED|work_authorization|{"work_authorization.australia.without-sponsorship":true}|Right to work in Australia without sponsorship is mandatory.
+authorization-without|NOT_SATISFIED|work_authorization|{"work_authorization.australia.without-sponsorship":false}|Applicants must not require sponsorship in Australia.
+authorization-without|UNKNOWN|work_authorization|{"work_authorization.australia":true}|Sponsorship is unavailable in Australia and this is mandatory.
+authorization-without|UNKNOWN|work_authorization|{"availability.location":"Sydney"}|Right to work in Australia without sponsorship is mandatory.
+authorization-without|UNKNOWN|work_authorization|{"identity.nationality":"Australian"}|Applicants must not require sponsorship in Australia.
+authorization-without|UNKNOWN|work_authorization|{}|Sponsorship is unavailable in Australia and this is mandatory.
+authorization-without|UNKNOWN|work_authorization|{"work_authorization.australia.without-sponsorship":{"value":true,"verified":false}}|Right to work in Australia without sponsorship is mandatory.
+authorization-without|UNKNOWN|work_authorization|{"work_authorization.germany.without-sponsorship":true}|Applicants must not require sponsorship in Australia.
+authorization-current|SATISFIED|work_authorization|{"work_authorization.india":true}|Current work authorization for India is mandatory.
+authorization-current|NOT_SATISFIED|work_authorization|{"work_authorization.india":false}|Applicants must have the right to work in India.
+authorization-current|UNKNOWN|work_authorization|{"work_authorization.canada":true}|Must be authorized to work in India.
+authorization-current|UNKNOWN|work_authorization|{"availability.location":"Chennai"}|Current work authorization for India is mandatory.
+authorization-current|UNKNOWN|work_authorization|{"identity.nationality":"Indian"}|Applicants must have the right to work in India.
+authorization-current|UNKNOWN|work_authorization|{}|Must be authorized to work in India.
+authorization-current|UNKNOWN|work_authorization|{"work_authorization.india":{"value":true,"context":"old engagement"}}|Current work authorization for India is mandatory.
+authorization-current|UNKNOWN|work_authorization|{"work_authorization.india":{"value":true,"verified":false}}|Applicants must have the right to work in India.
+start-strict|SATISFIED|start_date|{"availability.start_date":"2030-02-18"}|The applicant must be available to start after 2030-02-17.
+start-strict|NOT_SATISFIED|start_date|{"availability.start_date":"2030-02-17"}|Candidates must be available to begin after 2030-02-17.
+start-strict|NOT_SATISFIED|start_date|{"availability.start_date":"2030-02-16"}|Work must commence after 2030-02-17.
+start-strict|SATISFIED|start_date|{"availability.start_date":"2030-03-05"}|The applicant must be available to start after 2030-02-17.
+start-strict|UNKNOWN|start_date|{}|Candidates must be available to begin after 2030-02-17.
+start-strict|UNKNOWN|start_date|{"availability.start_date":"next week"}|Work must commence after 2030-02-17.
+start-strict|SATISFIED|start_date|{"availability.start_date":"2031-02-01"}|The applicant must be available to start after 2030-02-17.
+start-strict|NOT_SATISFIED|start_date|{"availability.start_date":"2030-01-25"}|Candidates must be available to begin after 2030-02-17.
+start-exact|SATISFIED|start_date|{"availability.start_date":"2030-03-11"}|Staff must start on 2030-03-11.
+start-exact|NOT_SATISFIED|start_date|{"availability.start_date":"2030-03-10"}|The internship requires you to commence on 2030-03-11.
+start-exact|NOT_SATISFIED|start_date|{"availability.start_date":"2030-03-12"}|Availability to begin on 2030-03-11 is required.
+start-exact|NOT_SATISFIED|start_date|{"availability.start_date":"2030-03-14"}|Staff must start on 2030-03-11.
+start-exact|UNKNOWN|start_date|{}|The internship requires you to commence on 2030-03-11.
+start-exact|UNKNOWN|start_date|{"availability.start_date":"March"}|Availability to begin on 2030-03-11 is required.
+start-exact|SATISFIED|start_date|{"availability.start_date":"2030-03-11"}|Staff must start on 2030-03-11.
+start-exact|NOT_SATISFIED|start_date|{"availability.start_date":"2031-03-11"}|The internship requires you to commence on 2030-03-11.
+city-required|SATISFIED|location|{"availability.location":"Durban"}|Applicants must be based in Durban.
+city-required|NOT_SATISFIED|location|{"availability.location":"Cape Town"}|The employee must reside in Durban.
+city-required|SATISFIED|location|{"availability.location":"durban"}|Working in Durban is required; applicants must work in Durban.
+city-required|UNKNOWN|location|{}|Applicants must be based in Durban.
+city-required|SATISFIED|location|{"availability.location":["Durban","Pretoria"]}|The employee must reside in Durban.
+city-required|NOT_SATISFIED|location|{"availability.location":"Johannesburg"}|Working in Durban is required; applicants must work in Durban.
+city-required|NOT_SATISFIED|location|{"availability.location":"Pinetown"}|Applicants must be based in Durban.
+city-required|SATISFIED|location|{"availability.location":"DURBAN"}|The employee must reside in Durban.
+mode-required|SATISFIED|work_mode|{"availability.work_mode":"hybrid"}|Applicants must be available for hybrid work.
+mode-required|NOT_SATISFIED|work_mode|{"availability.work_mode":"remote"}|Hybrid work is required.
+mode-required|NOT_SATISFIED|work_mode|{"availability.work_mode":"onsite"}|We require hybrid availability.
+mode-required|SATISFIED|work_mode|{"availability.work_mode":["hybrid","onsite"]}|Applicants must be available for hybrid work.
+mode-required|UNKNOWN|work_mode|{}|Hybrid work is required.
+mode-required|SATISFIED|work_mode|{"availability.work_mode":"HYBRID"}|We require hybrid availability.
+mode-required|NOT_SATISFIED|work_mode|{"availability.work_mode":"remote"}|Applicants must be available for hybrid work.
+mode-required|NOT_SATISFIED|work_mode|{"availability.work_mode":"onsite"}|Hybrid work is required.
+mode-negated|SATISFIED|work_mode|{"availability.work_mode":"hybrid"}|The candidate must be available for a position that is not onsite.
+mode-negated|SATISFIED|work_mode|{"availability.work_mode":"remote"}|You must work in a way that is not onsite.
+mode-negated|NOT_SATISFIED|work_mode|{"availability.work_mode":"onsite"}|A work pattern that is not onsite is required.
+mode-negated|UNKNOWN|work_mode|{"availability.work_mode":["onsite","remote"]}|The candidate must be available for a position that is not onsite.
+mode-negated|NOT_SATISFIED|work_mode|{"availability.work_mode":"on-site"}|You must work in a way that is not onsite.
+mode-negated|UNKNOWN|work_mode|{}|A work pattern that is not onsite is required.
+mode-negated|SATISFIED|work_mode|{"availability.work_mode":"remote"}|The candidate must be available for a position that is not onsite.
+mode-negated|SATISFIED|work_mode|{"availability.work_mode":["remote","hybrid"]}|You must work in a way that is not onsite.
+unmodeled|UNKNOWN|unclassified|{}|The role requires a renewable peer-check authorization.
+unmodeled|UNKNOWN|unclassified|{"education.degree":"master"}|Applicants must submit a special maintenance attestation letter.
+unmodeled|UNKNOWN|unclassified|{"project.0.summary":"Maintenance work"}|Trainee allocation endorsement is mandatory.
+unmodeled|UNKNOWN|unclassified|{"skills":["bash"]}|The role requires a renewable peer-check authorization.
+unmodeled|UNKNOWN|unclassified|{"experience.years":9}|Applicants must submit a special maintenance attestation letter.
+unmodeled|UNKNOWN|unclassified|{"availability.location":"Ghent"}|Trainee allocation endorsement is mandatory.
+unmodeled|UNKNOWN|unclassified|{"training.approved":true}|The role requires a renewable peer-check authorization.
+unmodeled|UNKNOWN|unclassified|{"research.0.summary":"Advisory paper"}|Applicants must submit a special maintenance attestation letter.
+conditional-skill|UNKNOWN|skill|{"skills":["Docker"]}|Applicants must know Docker except when a waiver applies.
+conditional-skill|UNKNOWN|skill|{"skills":["Rust"]}|Rust is required unless assigned to the graduate rotation.
+conditional-skill|UNKNOWN|skill|{"skills":["PostgreSQL"]}|Applicants must have PostgreSQL only if assigned to the migration.
+conditional-skill|UNKNOWN|skill|{"skills":["Docker","Rust","PostgreSQL"]}|Applicants must know Docker except when a waiver applies.
+conditional-skill|UNKNOWN|skill|{}|Rust is required unless assigned to the graduate rotation.
+conditional-skill|UNKNOWN|skill|{"skills":["Docker","Linux"]}|Applicants must have PostgreSQL only if assigned to the migration.
+conditional-skill|UNKNOWN|skill|{"skills":["Terraform"]}|Applicants must know Docker except when a waiver applies.
+conditional-skill|UNKNOWN|skill|{"skills":["sql"]}|Rust is required unless assigned to the graduate rotation.
+documents|UNKNOWN|document|{}|Please submit a research statement, as it is mandatory.
+documents|UNKNOWN|document|{"education.degree":"doctorate"}|The application requires a writing sample.
+documents|UNKNOWN|document|{"research.0.summary":"Unreviewed abstract"}|An academic transcript is mandatory.
+documents|UNKNOWN|document|{"education.school":"Fictional college"}|Please submit a research statement, as it is mandatory.
+documents|UNKNOWN|document|{"skills":["Python"]}|The application requires a writing sample.
+documents|UNKNOWN|document|{"document.locale":"en"}|An academic transcript is mandatory.
+documents|UNKNOWN|document|{"experience.years":12}|Please submit a research statement, as it is mandatory.
+documents|UNKNOWN|document|{"project.0.summary":"Report title"}|The application requires a writing sample.
+joint-role|SATISFIED|skill,degree|{"education.degree":"doctorate","skills":["CUDA"]}|Must be proficient in CUDA. A doctorate is required.
+joint-role|NOT_SATISFIED|skill,degree|{"education.degree":"master","skills":["CUDA"]}|A doctorate is mandatory. Applicants must know CUDA.
+joint-role|UNKNOWN|skill,degree|{"education.degree":"doctorate","skills":["HPC"]}|Requirements: CUDA; doctorate.
+joint-role|NOT_SATISFIED|skill,degree|{"education.degree":"master"}|Must be proficient in CUDA. A doctorate is required.
+joint-role|UNKNOWN|skill,degree|{"skills":["CUDA"]}|A doctorate is mandatory. Applicants must know CUDA.
+joint-role|UNKNOWN|skill,degree|{}|Requirements: CUDA; doctorate.
+joint-role|SATISFIED|skill,degree|{"education.degree":"doctorate","skills":["cuda","python"]}|Must be proficient in CUDA. A doctorate is required.
+joint-role|NOT_SATISFIED|skill,degree|{"education.degree":"bachelor","skills":["CUDA"]}|A doctorate is mandatory. Applicants must know CUDA.

@@ -1,0 +1,61 @@
+Independent local ATS and Gmail receive counts, three fresh Python processes.
+Trial 1
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 16%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [ 33%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[0] PASSED [ 50%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[1] PASSED [ 66%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[2] PASSED [ 83%]
+tests/test_m11_defensive.py::test_storage_failure_cannot_replay_a_claimed_external_task PASSED [100%]
+
+============================== 6 passed in 8.06s ==============================
+Trial 2
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 16%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [ 33%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[0] PASSED [ 50%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[1] PASSED [ 66%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[2] PASSED [ 83%]
+tests/test_m11_defensive.py::test_storage_failure_cannot_replay_a_claimed_external_task PASSED [100%]
+
+============================== 6 passed in 6.46s ==============================
+Trial 3
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0 -- E:\HERMES\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Fugue tests will be initialized with options:
+rootdir: E:\HERMES
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29, anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_m11_browser.py::test_concurrent_browser_confirmations_admit_once PASSED [ 16%]
+tests/test_m11_browser.py::test_concurrent_mail_confirmations_admit_once PASSED [ 33%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[0] PASSED [ 50%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[1] PASSED [ 66%]
+tests/test_m11_defensive.py::test_worker_survives_transient_lock_without_reexecuting[2] PASSED [ 83%]
+tests/test_m11_defensive.py::test_storage_failure_cannot_replay_a_claimed_external_task PASSED [100%]
+
+============================== 6 passed in 6.61s ==============================

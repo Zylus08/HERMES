@@ -1,0 +1,46 @@
+{
+  "baseline_commit": "246afa74ccb380a725fd4a546f92002bdf17ebf6",
+  "baseline": {
+    "PASSED": 186
+  },
+  "final": {
+    "PASSED": 218
+  },
+  "preserved": 186,
+  "missing": [],
+  "new": [
+    "tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Cloud Thread has three roles: Hardware Engineer (https://job-boards.greenhouse.io/fictional/jobs/401338) and Controls Engineer (https://jobs.lever.co/fictional/da122fda-28ad-4ea1-bccb-00b6672ed387).-expected2]",
+    "tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Employer: Moon Instruments\\nRole: Power Engineer\\nReference only: https://jobs.lever.co/fictional/da122fda-28ad-4ea1-bccb-00b6672ed387. Apply via https://job-boards.greenhouse.io/fictional/jobs/401338.-expected3]",
+    "tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Position: Electrical Engineer\\nCompany: Winter Workshop\\nOpening form\\nApply: https://job-boards.greenhouse.io/fictional/jobs/401338-expected0]",
+    "tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Role: FPGA Engineer\\nEmployer: Bridge House\\nMore reading: https://example.com/about. Careers: https://example.com/careers-expected4]",
+    "tests/test_m111_axon.py::test_sections_bind_roles_without_url_proximity[Saturn Controls \\u2014 Safety Engineer @ https://job-boards.greenhouse.io/fictional/jobs/401338\\nRiver Games \\u2014 Graphics Engineer @ https://jobs.lever.co/fictional/da122fda-28ad-4ea1-bccb-00b6672ed387-expected1]",
+    "tests/test_m111_axon.py::test_unresolved_source_cannot_prepare_by_default",
+    "tests/test_m111_performance.py::test_cached_dashboard_projections_refresh_after_edits_and_hide_stale_fit",
+    "tests/test_m111_performance.py::test_recruitment_detail_loads_only_the_requested_application",
+    "tests/test_m111_privacy.py::test_fileless_ocr_worker_interrupted_before_end_of_input",
+    "tests/test_m111_privacy.py::test_reviewed_source_association_drift_prevents_admission",
+    "tests/test_m111_privacy.py::test_wal_snapshot_preserves_expired_approval_audit_and_ambiguous_admission",
+    "tests/test_m111_reasoning.py::test_certification_noun_distinct_from_attestation",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[A six-month exact contract commitment is mandatory.-facts12-SATISFIED]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Candidates must be available to start before 2027-09-18.-facts4-NOT_SATISFIED]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Experience capped at a maximum of two years is mandatory.-facts11-NOT_SATISFIED]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Mandatory experience of no more than four years.-facts3-NOT_SATISFIED]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Must be available for exactly nine months of this internship.-facts1-UNKNOWN]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Must be available for exactly nine months of this internship.-facts2-SATISFIED]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Must have Python and Go.-facts5-UNKNOWN]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Only applicants graduating before 2032 can join.-facts0-NOT_SATISFIED]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Python is required unless the applicant already holds a waiver.-facts8-UNKNOWN]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Remote is preferred, bachelor's degree is required.-facts7-SATISFIED]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Rust and Kotlin are required to maintain both toolchains.-facts10-UNKNOWN]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[Rust or C++ is required.-facts6-SATISFIED]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[The applicant must not require sponsorship in Canada.-facts9-NOT_SATISFIED]",
+    "tests/test_m111_reasoning.py::test_typed_conditions_preserve_unknown_and_exact_scope[The successful applicant must accept an office role that is not remote.-facts13-UNKNOWN]",
+    "tests/test_m111_workflows.py::test_ambiguous_mail_inbox_reconciles_after_restart_without_replay",
+    "tests/test_m111_workflows.py::test_application_draft_rejects_informational_address_in_same_source_line",
+    "tests/test_m111_workflows.py::test_dashboard_handoffs_keep_five_intervention_states_out_of_execution",
+    "tests/test_m111_workflows.py::test_exact_mail_and_deadline_reviews_remain_resolved_across_restart",
+    "tests/test_m111_workflows.py::test_production_resume_registration_and_intervention_deferral_survive_restart",
+    "tests/test_m111_workflows.py::test_screening_resolutions_persist_and_changed_context_returns_for_review"
+  ],
+  "frozen_files_verified": 8
+}

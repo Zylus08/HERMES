@@ -1,0 +1,15 @@
+
+> hermes-nexus@0.1.0 test
+> node --test
+
+✔ manual handoff accepts an explicit credentialless HTTPS destination (0.7862ms)
+✔ a calendar date preserves the announced calendar day (33.3709ms)
+✔ status formatting preserves the verified and unverified distinction (0.4495ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.4869

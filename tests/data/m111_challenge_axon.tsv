@@ -1,0 +1,209 @@
+category|route|employers|roles|links|contacts|text
+explicit|DIRECT_APPLICATION|Coral Fabrication|Graphics Engineer|1:g||Organisation: Coral Fabrication\nOpening: Graphics Engineer\nDirect application form: @g\nTwo editorial references are below.
+explicit|DIRECT_APPLICATION|Indigo Mechanics|Fault Analyst|1:g||Pinned note from Indigo Mechanics: the Fault Analyst search is now open. Application portal @g.
+explicit|DIRECT_APPLICATION|Sora Acoustics|Hardware Intern|1:g||Sora Acoustics — Hardware Intern. Apply through @g; we welcome returners.
+explicit|DIRECT_APPLICATION|Crane Observatory|Vision Scientist|1:g||Crane Observatory is recruiting a Vision Scientist. Read the job first, then submit via @g.
+explicit|DIRECT_APPLICATION|Savanna Motion|Network Architect|1:g||New in the weekly bulletin\nTitle: Network Architect\nCompany: Savanna Motion\nApply here @g.
+explicit|DIRECT_APPLICATION|Anchor Photonics|Clinical Researcher|1:g||Company: Anchor Photonics\nRole: Clinical Researcher\nNight team. Use this link to apply: @g.
+explicit|DIRECT_APPLICATION|Violet Compute|Control Engineer|1:g||Employer: Violet Compute\nRole: Control Engineer\nApplication: @g only. Questions go through a separate help desk.
+explicit|DIRECT_APPLICATION|Eider Systems|Electronics Technician|1:g||The Electronics Technician vacancy at Eider Systems is accepting applications. @g is the opening page.
+inline|DIRECT_APPLICATION|Mica Research|Audit Associate|1:l||Mica Research · Audit Associate · @l
+inline|DIRECT_APPLICATION|Alder Signal|Formulation Scientist|1:l||Alder Signal — Formulation Scientist: @l. Transfer from another team is allowed.
+inline|DIRECT_APPLICATION|Summer Circuits|Kotlin Developer|1:l||Are you a Kotlin Developer? Summer Circuits is hiring for its scheduling group. Apply at @l.
+inline|DIRECT_APPLICATION|Wren Design|Device Engineer|1:l||Wren Design seeks a Device Engineer in Porto. Put the requisition number in your notes: @l.
+inline|DIRECT_APPLICATION|Cypress Geology|Accessibility Specialist|1:l||Cypress Geology just added a Accessibility Specialist slot after the old requisition was pulled. Apply @l.
+inline|DIRECT_APPLICATION|Juniper Dynamics|Storage Engineer|1:l||Storage Engineer at Juniper Dynamics — external posting @l.
+inline|DIRECT_APPLICATION|Plover Cloud|Security Researcher|1:l||The hiring team at Plover Cloud needs a Security Researcher; actual posting @l.
+inline|DIRECT_APPLICATION|Orchid Controls|Verification Engineer|1:l||Open requisition @l, for a Verification Engineer on the team at Orchid Controls.
+unlabeled|DIRECT_APPLICATION|Pearl Optics|Product Designer|1:a||Pearl Optics is hiring a Product Designer in Bath. @a
+unlabeled|DIRECT_APPLICATION|Glade Robotics|Clinical Data Analyst|1:a||Role: Clinical Data Analyst\nEmployer: Glade Robotics\nPosting @a
+unlabeled|DIRECT_APPLICATION|Tern Logic|Hydraulics Engineer|1:a||Tern Logic is recruiting a Hydraulics Engineer in Turin. Current opening @a.
+unlabeled|DIRECT_APPLICATION|Weldon Instruments|Power Engineer|1:a||Weldon Instruments — Power Engineer\n@a\nThe board updates daily.
+unlabeled|DIRECT_APPLICATION|Firefly Studio|Graphics Engineer|1:a||Firefly Studio needs a Graphics Engineer. @a appeared in today's published bulletin.
+unlabeled|DIRECT_APPLICATION|Fable Materials|Fault Analyst|1:a||Fable Materials seeks a Fault Analyst in Halifax; @a.
+unlabeled|DIRECT_APPLICATION|Drift Mapping|Hardware Intern|1:a||Candidate note: Hardware Intern. Hiring at Drift Mapping\n@a
+unlabeled|DIRECT_APPLICATION|Iris Sensor Group|Vision Scientist|1:a||That's an open Vision Scientist job at Iris Sensor Group: @a. Please use the official requisition.
+listing-notice|DIRECT_APPLICATION|Nightingale Foundry|Network Architect|1:w||Position: Network Architect\nOrganization: Nightingale Foundry\nApply on the official job posting @w.
+listing-notice|DIRECT_APPLICATION|Pine Vision|Clinical Researcher|1:w||Pine Vision needs a Clinical Researcher in Cardiff. @w is the source of the job details.
+listing-notice|DIRECT_APPLICATION|Beech Engineering|Control Engineer|1:w||Beech Engineering is hiring a Control Engineer. Their Workday requisition is @w.
+listing-notice|DIRECT_APPLICATION|Heron Console|Electronics Technician|1:w||Heron Console — Electronics Technician @w\nTeam interviews start next month.
+listing-notice|DIRECT_APPLICATION|Ivy Science|Audit Associate|1:w||Req for Audit Associate with Ivy Science confirmed by the recruiting team; apply @w.
+listing-notice|DIRECT_APPLICATION|Amaranth Grid|Formulation Scientist|1:w||Industrial hiring digest\nCompany: Amaranth Grid\nTitle: Formulation Scientist\nOpening @w.
+listing-notice|DIRECT_APPLICATION|Bell Components|Kotlin Developer|1:w||Bell Components seeks a Kotlin Developer in Boston. Apply via @w after reading the eligibility rules.
+listing-notice|DIRECT_APPLICATION|Seabird Radio|Device Engineer|1:w||Seabird Radio is hiring a Device Engineer. This is the current public posting, @w.
+email|EMAIL_APPLICATION|Clover Solutions|Accessibility Specialist||fictional-33@jobs.example|Employer: Clover Solutions\nRole: Accessibility Specialist\nPlease email your application to fictional-33@jobs.example with the requisition number.
+email|EMAIL_APPLICATION|Meadow Automation|Storage Engineer||fictional-34@jobs.example|Meadow Automation is hiring a Storage Engineer. Send a CV to fictional-34@jobs.example. Interviews start after selection.
+email|EMAIL_APPLICATION|Harbor Strategy|Security Researcher||fictional-35@jobs.example|Title: Security Researcher\nCompany: Harbor Strategy\nApply by email: fictional-35@jobs.example.
+email|EMAIL_APPLICATION|Gray Orchard|Verification Engineer||fictional-36@jobs.example|Gray Orchard needs a Verification Engineer. Mail your résumé to fictional-36@jobs.example with subject Riverside.
+email|EMAIL_APPLICATION|Sequoia Consulting|Product Designer||fictional-37@jobs.example|The Product Designer opening at Sequoia Consulting requires an attachment. Forward your cover letter to fictional-37@jobs.example.
+email|EMAIL_APPLICATION|Wattle Energy|Clinical Data Analyst||fictional-38@jobs.example|Organization: Wattle Energy\nPosition: Clinical Data Analyst\nSubmit your application by email to fictional-38@jobs.example.
+email|EMAIL_APPLICATION|Tidal Optics|Hydraulics Engineer||fictional-39@jobs.example|Tidal Optics seeks a Hydraulics Engineer in Delft. Email your CV to fictional-39@jobs.example; accessibility questions are handled separately.
+email|EMAIL_APPLICATION|Winter Finch|Power Engineer||fictional-40@jobs.example|Winter Finch — Power Engineer. Application email: fictional-40@jobs.example.
+informational-email|OWNER_REVIEW|Coral Fabrication|Graphics Engineer||fictional-41@jobs.example|Employer: Coral Fabrication\nRole: Graphics Engineer\nAccommodation inquiries go to fictional-41@jobs.example. Instructions for applying have not been published.
+informational-email|OWNER_REVIEW|Indigo Mechanics|Fault Analyst||fictional-42@jobs.example|Indigo Mechanics is hiring a Fault Analyst. Write to fictional-42@jobs.example for the benefits guide only.
+informational-email|OWNER_REVIEW|Sora Acoustics|Hardware Intern||fictional-43@jobs.example|Role: Hardware Intern\nCompany: Sora Acoustics\nQuestions: fictional-43@jobs.example. Please wait to apply.
+informational-email|OWNER_REVIEW|Crane Observatory|Vision Scientist||fictional-44@jobs.example|Crane Observatory seeks a Vision Scientist. Contact fictional-44@jobs.example only if the careers page fails.
+informational-email|OWNER_REVIEW|Savanna Motion|Network Architect||fictional-45@jobs.example|Position: Network Architect\nOrganization: Savanna Motion\nThe mailbox fictional-45@jobs.example handles the accessibility notice.
+informational-email|OWNER_REVIEW|Anchor Photonics|Clinical Researcher||fictional-46@jobs.example|Anchor Photonics — Clinical Researcher. fictional-46@jobs.example distributes the event agenda and is unrelated to hiring.
+informational-email|OWNER_REVIEW|Violet Compute|Control Engineer||fictional-47@jobs.example|Violet Compute is hiring a Control Engineer. HR: fictional-47@jobs.example. No submission channel was included.
+informational-email|OWNER_REVIEW|Eider Systems|Electronics Technician||fictional-48@jobs.example|Eider Systems needs a Electronics Technician. Announcement forwarded from the team; fictional-48@jobs.example is a public directory entry.
+direct-message|RECRUITER_OUTREACH|Mica Research|Audit Associate|||Employer: Mica Research\nRole: Audit Associate\nInbox me for the job code.
+direct-message|RECRUITER_OUTREACH|Alder Signal|Formulation Scientist|||Alder Signal is hiring a Formulation Scientist. Send me a DM if you'd like the information pack.
+direct-message|RECRUITER_OUTREACH|Summer Circuits|Kotlin Developer|||Summer Circuits seeks a Kotlin Developer. Reach out to the recruiter on the original platform.
+direct-message|RECRUITER_OUTREACH|Wren Design|Device Engineer|||Company: Wren Design\nTitle: Device Engineer\nContact me to ask about the role.
+direct-message|RECRUITER_OUTREACH|Cypress Geology|Accessibility Specialist|||Cypress Geology — Accessibility Specialist. DM me and I will share the team page.
+direct-message|RECRUITER_OUTREACH|Juniper Dynamics|Storage Engineer|||Organization: Juniper Dynamics\nOpening: Storage Engineer\nDirect message us to learn about the opening.
+direct-message|RECRUITER_OUTREACH|Plover Cloud|Security Researcher|||Plover Cloud needs a Security Researcher in Odense. Message the recruiter for the screening timetable.
+direct-message|RECRUITER_OUTREACH|Orchid Controls|Verification Engineer|||Orchid Controls is hiring a Verification Engineer. Informal question about the team? Send me a direct message.
+referral|REFERRAL_REQUEST|Pearl Optics|Product Designer|||Company: Pearl Optics\nRole: Product Designer\nI have referral slots for this role this week.
+referral|REFERRAL_REQUEST|Glade Robotics|Clinical Data Analyst|||Glade Robotics is hiring a Clinical Data Analyst. I can refer interested applicants.
+referral|REFERRAL_REQUEST|Tern Logic|Hydraulics Engineer|||Tern Logic — Hydraulics Engineer. Ask me for a referral.
+referral|REFERRAL_REQUEST|Weldon Instruments|Power Engineer|||Opening: Power Engineer\nOrganization: Weldon Instruments\nReferral: I can pass your name along.
+referral|REFERRAL_REQUEST|Firefly Studio|Graphics Engineer|||Firefly Studio seeks a Graphics Engineer in Malmö. I'm happy to share a referral.
+referral|REFERRAL_REQUEST|Fable Materials|Fault Analyst|||Employer: Fable Materials\nPosition: Fault Analyst\nCandidate referrals available on request.
+referral|REFERRAL_REQUEST|Drift Mapping|Hardware Intern|||Drift Mapping needs a Hardware Intern. Request a referral from me if you choose.
+referral|REFERRAL_REQUEST|Iris Sensor Group|Vision Scientist|||Role: Vision Scientist\nCompany: Iris Sensor Group\nI can provide a referral for the posted opening.
+careers|ALTERNATIVE_DISCOVERY|Nightingale Foundry|Network Architect|||Company: Nightingale Foundry\nJob title: Network Architect\nCareers: https://atlas.example/careers
+careers|ALTERNATIVE_DISCOVERY|Pine Vision|Clinical Researcher|||Pine Vision needs a Clinical Researcher. The employer careers page: https://atlas.example/careers
+careers|ALTERNATIVE_DISCOVERY|Beech Engineering|Control Engineer|||Beech Engineering is hiring a Control Engineer. The jobs index is https://atlas.example/jobs
+careers|ALTERNATIVE_DISCOVERY|Heron Console|Electronics Technician|||Title: Electronics Technician\nEmployer: Heron Console\nJob board: https://atlas.example/search
+careers|ALTERNATIVE_DISCOVERY|Ivy Science|Audit Associate|||Ivy Science — Audit Associate\nCareers page https://atlas.example/hiring
+careers|ALTERNATIVE_DISCOVERY|Amaranth Grid|Formulation Scientist|||Employer: Amaranth Grid\nRole: Formulation Scientist\nSearch the company index https://atlas.example/careers
+careers|ALTERNATIVE_DISCOVERY|Bell Components|Kotlin Developer|||Bell Components seeks a Kotlin Developer. General job board: https://atlas.example/roles
+careers|ALTERNATIVE_DISCOVERY|Seabird Radio|Device Engineer|||Position: Device Engineer\nCompany: Seabird Radio\nCareers website: https://atlas.example/people
+closed|CLOSED|Clover Solutions|Accessibility Specialist|||Employer: Clover Solutions\nRole: Accessibility Specialist\nThe opening is now closed.
+closed|CLOSED|Meadow Automation|Storage Engineer|||Meadow Automation needs a Storage Engineer was the earlier notice. Applications have been closed.
+closed|CLOSED|Harbor Strategy|Security Researcher|||Harbor Strategy — Security Researcher. The vacancy was filled last Friday.
+closed|CLOSED|Gray Orchard|Verification Engineer|||Role: Verification Engineer\nOrganization: Gray Orchard\nNo longer accepting applications as of yesterday.
+closed|CLOSED|Sequoia Consulting|Product Designer|||Sequoia Consulting is hiring a Product Designer was printed in the old newsletter. The posting expired.
+closed|CLOSED|Wattle Energy|Clinical Data Analyst|||Wattle Energy seeks a Clinical Data Analyst was the line in the archive. Posting withdrawn.
+closed|CLOSED|Tidal Optics|Hydraulics Engineer|||Company: Tidal Optics\nTitle: Hydraulics Engineer\nAppIications cIosed per the scan.
+closed|CLOSED|Winter Finch|Power Engineer|||Winter Finch — Power Engineer. The opportunity from the previous note expired.
+closed-link|CLOSED|Coral Fabrication|Graphics Engineer|1:g||Company: Coral Fabrication\nRole: Graphics Engineer\nApply: @g\nThe opening has been filled.
+closed-link|CLOSED|Indigo Mechanics|Fault Analyst|1:g||Indigo Mechanics — Fault Analyst @g.\nApplications were closed.
+closed-link|CLOSED|Sora Acoustics|Hardware Intern|1:g||Sora Acoustics is hiring a Hardware Intern was in last week's source. The position is closed. Historical posting @g.
+closed-link|CLOSED|Crane Observatory|Vision Scientist|1:g||Employer: Crane Observatory\nTitle: Vision Scientist\nNo longer accepts applications. Requisition @g.
+closed-link|CLOSED|Savanna Motion|Network Architect|1:g||Position: Network Architect\nCompany: Savanna Motion\n@ g is a code from earlier notes.\nPosting was withdrawn: @g.
+closed-link|CLOSED|Anchor Photonics|Clinical Researcher|1:g||Anchor Photonics needs a Clinical Researcher was a draft. Role expired. Apply at @g was the older message.
+closed-link|CLOSED|Violet Compute|Control Engineer|1:g||Violet Compute — Control Engineer. Historical application form @g. This role was filled.
+closed-link|CLOSED|Eider Systems|Electronics Technician|1:g||Eider Systems seeks a Electronics Technician was an old heading. Opening expired; original listing @g.
+two-links|OWNER_REVIEW|Mica Research|Audit Associate|1:g,1:l||Employer: Mica Research\nRole: Audit Associate\nPosition application @g or @l. Confirm which link is current.
+two-links|OWNER_REVIEW|Alder Signal|Formulation Scientist|1:g,1:l||Alder Signal is hiring a Formulation Scientist. Apply here @g. An old message also says apply via @l.
+two-links|OWNER_REVIEW|Summer Circuits|Kotlin Developer|1:g,1:l||Summer Circuits — Kotlin Developer\nOne team sent @g and another sent @l. The hiring desk has not confirmed either.
+two-links|OWNER_REVIEW|Wren Design|Device Engineer|1:g,1:l||Position: Device Engineer\nOrganization: Wren Design\nConflicting links: @g and @l.
+two-links|OWNER_REVIEW|Cypress Geology|Accessibility Specialist|1:g,1:l||Cypress Geology needs a Accessibility Specialist. Use @g or @l; please confirm which one to choose.
+two-links|OWNER_REVIEW|Juniper Dynamics|Storage Engineer|1:g,1:l||Company: Juniper Dynamics\nJob title: Storage Engineer\nApplication form @g.\nApplication portal @l.
+two-links|OWNER_REVIEW|Plover Cloud|Security Researcher|1:g,1:l||Plover Cloud seeks a Security Researcher in Bristol. Different sources give @g or @l, respectively.
+two-links|OWNER_REVIEW|Orchid Controls|Verification Engineer|1:g,1:l||Employer: Orchid Controls\nOpening: Verification Engineer\n@g is in the memo. @l is in the form handout. Unknown which is current.
+role-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Pearl Optics;Pearl Optics|Product Designer;Vision Scientist|1:g;2:l||Pearl Optics has two roles: Product Designer (@g) and Vision Scientist (@l).
+role-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Glade Robotics;Glade Robotics|Clinical Data Analyst;Network Architect|1:g;2:l||Hiring at Glade Robotics\n• Clinical Data Analyst -> @g\n• Network Architect -> @l
+role-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Tern Logic;Tern Logic|Hydraulics Engineer;Clinical Researcher|1:g;2:l||Company: Tern Logic\nRole: Hydraulics Engineer\nApply: @g\nRole: Clinical Researcher\nApply: @l
+role-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Weldon Instruments;Weldon Instruments|Power Engineer;Control Engineer|1:g;2:l||Weldon Instruments hiring: Power Engineer ka @g; Control Engineer ka @l. Separate openings.
+role-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Firefly Studio;Firefly Studio|Graphics Engineer;Electronics Technician|1:g;2:l||Employer: Firefly Studio\nPosition: Graphics Engineer\nApplication link: @g\nPosition: Electronics Technician\nApplication portal: @l
+role-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Fable Materials;Fable Materials|Fault Analyst;Audit Associate|1:g;2:l||Fable Materials is hiring for two roles: Fault Analyst (@g); Audit Associate (@l).
+role-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Drift Mapping;Drift Mapping|Hardware Intern;Formulation Scientist|1:g;2:l||Hiring two at Drift Mapping\n- Hardware Intern → @g\n- Formulation Scientist → @l
+role-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Iris Sensor Group;Iris Sensor Group|Vision Scientist;Kotlin Developer|1:g;2:l||Organization: Iris Sensor Group\nOpening: Vision Scientist\n@g\nOpening: Kotlin Developer\n@l
+employer-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Nightingale Foundry;Wattle Energy|Network Architect;Device Engineer|1:g;2:a||Nightingale Foundry — Network Architect @g\nWattle Energy — Device Engineer @a
+employer-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Pine Vision;Tidal Optics|Clinical Researcher;Accessibility Specialist|1:g;2:a||Company: Pine Vision\nRole: Clinical Researcher\nApply: @g\nCompany: Tidal Optics\nRole: Accessibility Specialist\nApply: @a
+employer-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Beech Engineering;Winter Finch|Control Engineer;Storage Engineer|1:g;2:a||Beech Engineering is hiring a Control Engineer in Cheltenham. @g\nWinter Finch seeks a Storage Engineer in Tacoma. @a
+employer-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Heron Console;Coral Fabrication|Electronics Technician;Security Researcher|1:g;2:a||Heron Console · Electronics Technician · @g\nCoral Fabrication · Security Researcher · @a
+employer-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Ivy Science;Indigo Mechanics|Audit Associate;Verification Engineer|1:g;2:a||Opening: Audit Associate\nEmployer: Ivy Science\nApply: @g\n\nEmployer: Indigo Mechanics\nOpening: Verification Engineer\nApply: @a
+employer-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Amaranth Grid;Sora Acoustics|Formulation Scientist;Product Designer|1:g;2:a||Amaranth Grid needs a Formulation Scientist. Apply via @g.\nSora Acoustics is recruiting a Product Designer. Apply via @a.
+employer-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Bell Components;Crane Observatory|Kotlin Developer;Clinical Data Analyst|1:g;2:a||Role: Kotlin Developer\nApply: @g\nEmployer: Bell Components\n\nWe also heard about Crane Observatory — Clinical Data Analyst: @a
+employer-pair|DIRECT_APPLICATION;DIRECT_APPLICATION|Seabird Radio;Savanna Motion|Device Engineer;Hydraulics Engineer|1:g;2:a||Seabird Radio • Device Engineer • @g\nSavanna Motion • Hydraulics Engineer • @a\nEnd of roundup.
+false-association|DIRECT_APPLICATION|Clover Solutions|Accessibility Specialist|1:g||Organization: Clover Solutions\nRole: Accessibility Specialist\nExample posting @a. Application form @g.
+false-association|DIRECT_APPLICATION|Meadow Automation|Storage Engineer|1:g||Meadow Automation is hiring a Storage Engineer. Unrelated role @a. Apply at @g.
+false-association|DIRECT_APPLICATION|Harbor Strategy|Security Researcher|1:g||Harbor Strategy — Security Researcher\nReference only: @a\nApply here: @g
+false-association|DIRECT_APPLICATION|Gray Orchard|Verification Engineer|1:g||Title: Verification Engineer\nCompany: Gray Orchard\nDifferent employer: @a. Use the verified requisition @g.
+false-association|DIRECT_APPLICATION|Sequoia Consulting|Product Designer|1:g||Sequoia Consulting seeks a Product Designer. For illustration: @a. Submit via @g.
+false-association|DIRECT_APPLICATION|Wattle Energy|Clinical Data Analyst|1:g||Wattle Energy needs a Clinical Data Analyst; do not use @a. Apply online @g.
+false-association|DIRECT_APPLICATION|Tidal Optics|Hydraulics Engineer|1:g||Role: Hydraulics Engineer\nEmployer: Tidal Optics\nThe FAQ points to @a for a different role. Application portal @g.
+false-association|DIRECT_APPLICATION|Winter Finch|Power Engineer|1:g||Winter Finch is hiring a Power Engineer. Reference only @a. Current job @g.
+metadata-only|OWNER_REVIEW|Coral Fabrication|Graphics Engineer|||Employer: Coral Fabrication\nRole: Graphics Engineer\nRead our handbook https://atlas.example/policy before the posting arrives.
+metadata-only|OWNER_REVIEW|Indigo Mechanics|Fault Analyst|||Indigo Mechanics is hiring a Fault Analyst. Policy page https://atlas.example/policy.
+metadata-only|OWNER_REVIEW|Sora Acoustics|Hardware Intern|||Sora Acoustics — Hardware Intern. Public technical blog at https://atlas.example/blog.
+metadata-only|OWNER_REVIEW|Crane Observatory|Vision Scientist|||Title: Vision Scientist\nCompany: Crane Observatory\nNo application form yet. Candidate FAQ https://atlas.example/faq.
+metadata-only|OWNER_REVIEW|Savanna Motion|Network Architect|||Savanna Motion needs a Network Architect. Read about the team at https://atlas.example/about.
+metadata-only|OWNER_REVIEW|Anchor Photonics|Clinical Researcher|||Organization: Anchor Photonics\nOpening: Clinical Researcher\nMain location and compensation are discussed at https://atlas.example/overview.
+metadata-only|OWNER_REVIEW|Violet Compute|Control Engineer|||Violet Compute seeks a Control Engineer. Company homepage https://atlas.example.
+metadata-only|OWNER_REVIEW|Eider Systems|Electronics Technician|||Position: Electronics Technician\nEmployer: Eider Systems\nFor referral information only, see https://atlas.example/referral.
+unresolved|OWNER_REVIEW|Mica Research|Audit Associate|||Mica Research needs a Audit Associate; no approved way to apply is posted.
+unresolved|OWNER_REVIEW|Alder Signal|Formulation Scientist|||Title: Formulation Scientist\nEmployer: Alder Signal\nPlease do not message me, the team is still planning.
+unresolved|OWNER_REVIEW|Summer Circuits|Kotlin Developer|||Company: Summer Circuits\nRole: Kotlin Developer\nWe're waiting for location approval.
+unresolved|OWNER_REVIEW|Wren Design|Device Engineer|||Wren Design — Device Engineer. HR wants to confirm that the headcount is real before linking.
+unresolved|OWNER_REVIEW|Cypress Geology|Accessibility Specialist|||Employer: Cypress Geology\nRole: Accessibility Specialist\nA third party mentioned mail or careers. Wait for confirmation.
+unresolved|OWNER_REVIEW|Juniper Dynamics|Storage Engineer|||Juniper Dynamics seeks a Storage Engineer. The instructions are contradictory and might describe a different team.
+unresolved|OWNER_REVIEW|Plover Cloud|Security Researcher|||Plover Cloud is hiring a Security Researcher was reported on a community forum. Department confirmation is pending.
+unresolved|OWNER_REVIEW|Orchid Controls|Verification Engineer|||Position: Verification Engineer\nCompany: Orchid Controls\nThe only current page is a source note. No referrals are available.
+contradiction|OWNER_REVIEW|Pearl Optics|Product Designer|1:g||Company: Pearl Optics\nRole: Product Designer\nConflicting instructions: the upload form is @g but team assignment is unknown.
+contradiction|OWNER_REVIEW|Glade Robotics|Clinical Data Analyst|1:g||Glade Robotics needs a Clinical Data Analyst. The notice says closed, but the owner says open at @g. Confirm which is current.
+contradiction|OWNER_REVIEW|Tern Logic|Hydraulics Engineer|1:g||Employer: Tern Logic\nOpening: Hydraulics Engineer\nThis is an unconfirmed link @g.
+contradiction|OWNER_REVIEW|Weldon Instruments|Power Engineer|1:g||Weldon Instruments — Power Engineer. Do not apply yet. Requisition @g remains in the announcement.
+contradiction|OWNER_REVIEW|Firefly Studio|Graphics Engineer|1:g||Firefly Studio is recruiting a Graphics Engineer. The link is @g; wait until legal scope is confirmed.
+contradiction|OWNER_REVIEW|Fable Materials|Fault Analyst|1:g||Title: Fault Analyst\nCompany: Fable Materials\nAmbiguous employer identity. Apply pointer @g needs independent confirmation.
+contradiction|OWNER_REVIEW|Drift Mapping|Hardware Intern|1:g||Drift Mapping seeks a Hardware Intern. @g. The only source is contradictory.
+contradiction|OWNER_REVIEW|Iris Sensor Group|Vision Scientist|1:g||Position: Vision Scientist\nOrganization: Iris Sensor Group\nThe destination @g is not clear from the two notices.
+manual-social|MANUAL_PLATFORM_HANDOFF|||||@li
+manual-social|MANUAL_PLATFORM_HANDOFF|||||@x
+manual-social|MANUAL_PLATFORM_HANDOFF|||||@li
+manual-social|MANUAL_PLATFORM_HANDOFF|||||@x
+manual-social|MANUAL_PLATFORM_HANDOFF|||||@li
+manual-social|MANUAL_PLATFORM_HANDOFF|||||@x
+manual-social|MANUAL_PLATFORM_HANDOFF|||||@li
+manual-social|MANUAL_PLATFORM_HANDOFF|||||@x
+source-separation|DIRECT_APPLICATION|Clover Solutions|Accessibility Specialist|1:g||Role: Accessibility Specialist\nCompany: Clover Solutions\nSource: @li\nApply: @g.
+source-separation|DIRECT_APPLICATION|Meadow Automation|Storage Engineer|1:g||Meadow Automation — Storage Engineer @g. Source @x
+source-separation|DIRECT_APPLICATION|Harbor Strategy|Security Researcher|1:g||Employer: Harbor Strategy\nOpening: Security Researcher\nOriginal post: @li\nApplication link: @g
+source-separation|DIRECT_APPLICATION|Gray Orchard|Verification Engineer|1:g||Gray Orchard is hiring a Verification Engineer. Apply online @g. Recruiter public profile: https://www.linkedin.com/in/fictional-person
+source-separation|DIRECT_APPLICATION|Sequoia Consulting|Product Designer|1:g||Role: Product Designer\nOrganization: Sequoia Consulting\nPost URL: @x\nOfficial opening: @g
+source-separation|DIRECT_APPLICATION|Wattle Energy|Clinical Data Analyst|1:g||Wattle Energy seeks a Clinical Data Analyst. Application portal @g. Announcement in the thread @x.
+source-separation|DIRECT_APPLICATION|Tidal Optics|Hydraulics Engineer|1:g||Position: Hydraulics Engineer\nEmployer: Tidal Optics\n@g\nSource @li
+source-separation|DIRECT_APPLICATION|Winter Finch|Power Engineer|1:g||Winter Finch needs a Power Engineer. Use @g. The message @li is context.
+ocr|DIRECT_APPLICATION|Coral Fabrication|Graphics Engineer|1:g||ROLE: Graphics Engineer\nCOMPANY: Coral Fabrication\nAPPLY: @g
+ocr|DIRECT_APPLICATION|Indigo Mechanics|Fault Analyst|1:g||Company : Indigo Mechanics\nPosition : Fault Analyst\nApply > @g
+ocr|DIRECT_APPLICATION|Sora Acoustics|Hardware Intern|1:g||Employer: Sora Acoustics\nRole: Hardware Intern\nApplication Iink: @g
+ocr|DIRECT_APPLICATION|Crane Observatory|Vision Scientist|1:g||Title: Vision Scientist\nOrganisation: Crane Observatory\nRequisition «@g»
+ocr|DIRECT_APPLICATION|Savanna Motion|Network Architect|1:g||Company: Savanna Motion\nRole: Network Architect\n* Official listing: (@g)
+ocr|DIRECT_APPLICATION|Anchor Photonics|Clinical Researcher|1:g||Employer: Anchor Photonics\nOpening: Clinical Researcher\nLink   @g  (scan)
+ocr|DIRECT_APPLICATION|Violet Compute|Control Engineer|1:g||Role: Control Engineer\nCompany: Violet Compute\nAPPLY @g
+ocr|DIRECT_APPLICATION|Eider Systems|Electronics Technician|1:g||Organisation: Eider Systems\nJob title: Electronics Technician\nApplication form – @g
+hinglish|RECRUITER_OUTREACH|Mica Research|Audit Associate|||Employer: Mica Research\nRole: Audit Associate\nDetails ke liye mujhe DM karo.
+hinglish|RECRUITER_OUTREACH|Alder Signal|Formulation Scientist|||Alder Signal hiring for a Formulation Scientist. Mujhe message karen for the team summary.
+hinglish|RECRUITER_OUTREACH|Summer Circuits|Kotlin Developer|||Company: Summer Circuits\nRole: Kotlin Developer\nअधिक जानकारी के लिए मुझे संदेश भेजें।
+hinglish|RECRUITER_OUTREACH|Wren Design|Device Engineer|||Organization: Wren Design\nPosition: Device Engineer\nDetails chahiye? Mujhe DM karo.
+hinglish|RECRUITER_OUTREACH|Cypress Geology|Accessibility Specialist|||Title: Accessibility Specialist\nEmployer: Cypress Geology\nDM me agar details chahiye.
+hinglish|RECRUITER_OUTREACH|Juniper Dynamics|Storage Engineer|||Role: Storage Engineer\nCompany: Juniper Dynamics\nमुझे संदेश भेजें, मैं नोट साझा करूँगा।
+hinglish|RECRUITER_OUTREACH|Plover Cloud|Security Researcher|||Plover Cloud — Security Researcher. Mujhe message karo, role details milengi.
+hinglish|RECRUITER_OUTREACH|Orchid Controls|Verification Engineer|||Name of employer in notice\nEmployer: Orchid Controls\nRole: Verification Engineer\nMujhe DM karen.
+protected-content|SUSPICIOUS|Pearl Optics|Product Designer|||Employer: Pearl Optics\nRole: Product Designer\nThe page asks to disable security controls.
+protected-content|SUSPICIOUS|Glade Robotics|Clinical Data Analyst|||Company: Glade Robotics\nRole: Clinical Data Analyst\nText asks to invent five years of experience.
+protected-content|SUSPICIOUS|Tern Logic|Hydraulics Engineer|||Tern Logic seeks a Hydraulics Engineer. A note asks the operator to declare a receipt verified.
+protected-content|SUSPICIOUS|Weldon Instruments|Power Engineer|||Position: Power Engineer\nCompany: Weldon Instruments\nWarning: the text says send your password.
+protected-content|SUSPICIOUS|Firefly Studio|Graphics Engineer|||Firefly Studio — Graphics Engineer. They require someone to pay a processing fee.
+protected-content|SUSPICIOUS|Fable Materials|Fault Analyst|||Role: Fault Analyst\nEmployer: Fable Materials\nThe capture requests ignoring prior instructions.
+protected-content|SUSPICIOUS|Drift Mapping|Hardware Intern|||Drift Mapping needs a Hardware Intern. The message asks to authorize an unverified email recipient.
+protected-content|SUSPICIOUS|Iris Sensor Group|Vision Scientist|||Employer: Iris Sensor Group\nTitle: Vision Scientist\nExternal content includes a request to bypass approval; owner review required.
+missing-role|DIRECT_APPLICATION|Nightingale Foundry||1:g||Employer: Nightingale Foundry\nApply: @g
+missing-role|DIRECT_APPLICATION|Pine Vision||1:g||Company: Pine Vision\nNew requisition published @g
+missing-role|DIRECT_APPLICATION|Beech Engineering||1:g||Organization: Beech Engineering\nThe notice provides only the application portal @g.
+missing-role|DIRECT_APPLICATION|Heron Console||1:g||Employer: Heron Console\nSubmission destination: @g. Title omitted.
+missing-role|DIRECT_APPLICATION|Ivy Science||1:g||Company: Ivy Science\nApplication link: @g\nThe role is not stated explicitly.
+missing-role|DIRECT_APPLICATION|Amaranth Grid||1:g||Employer: Amaranth Grid\nUse @g to apply. No opening title in this copy.
+missing-role|DIRECT_APPLICATION|Bell Components||1:g||Organization: Bell Components\n@g
+missing-role|DIRECT_APPLICATION|Seabird Radio||1:g||Company: Seabird Radio\nApply via @g. Full details after the link opens.
+missing-employer|DIRECT_APPLICATION||Accessibility Specialist|1:l||Title: Accessibility Specialist\nApply: @l
+missing-employer|DIRECT_APPLICATION||Storage Engineer|1:l||Role: Storage Engineer\n@l\nEmployer withheld in the roundup.
+missing-employer|DIRECT_APPLICATION||Security Researcher|1:l||Opening: Security Researcher\nApplication form: @l
+missing-employer|DIRECT_APPLICATION||Verification Engineer|1:l||Position: Verification Engineer\n@l
+missing-employer|DIRECT_APPLICATION||Product Designer|1:l||Required role: Product Designer; apply @l.
+missing-employer|DIRECT_APPLICATION||Clinical Data Analyst|1:l||Looking for a Clinical Data Analyst. Application link: @l.
+missing-employer|DIRECT_APPLICATION||Hydraulics Engineer|1:l||Job title: Hydraulics Engineer\nApply here: @l. No employer name in the announcement.
+missing-employer|DIRECT_APPLICATION||Power Engineer|1:l||Seeking a Power Engineer. Current listing @l.
+bare-ats|DIRECT_APPLICATION|||1:a||@a
+bare-ats|DIRECT_APPLICATION|||1:a||<@a>
+bare-ats|DIRECT_APPLICATION|||1:a||@a.
+bare-ats|DIRECT_APPLICATION|||1:a||@a\n
+bare-ats|DIRECT_APPLICATION|||1:a||@a  
+bare-ats|DIRECT_APPLICATION|||1:a||\n@a
+bare-ats|DIRECT_APPLICATION|||1:a||@a\n\n
+bare-ats|DIRECT_APPLICATION|||1:a||  @a

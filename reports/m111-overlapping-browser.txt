@@ -1,0 +1,132 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+__________________ test_one_controlled_dashboard_walkthrough __________________
+tests\test_m910_journey.py:158: in test_one_controlled_dashboard_walkthrough
+    expect(page.locator(".status").filter(has_text="Human input required")).to_be_visible(timeout=15000)
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: element(s) not found
+E   Call log:
+E     - Expect "to_be_visible" locator(".status").filter(has_text="Human input required") with timeout 15000ms
+E     - waiting for locator(".status").filter(has_text="Human input required")
+E
+E   Aria snapshot:
+E   - link "Skip to workspace":
+E     - /url: "#workspace-content"
+E   - complementary:
+E     - link "HERMES Mission Control":
+E       - /url: "#overview"
+E       - strong: HERMES
+E       - text: Career operations
+E     - navigation "Primary navigation":
+E       - paragraph: Operations
+E       - link "Mission Control":
+E         - /url: "#overview"
+E       - link "Universal Intake":
+E         - /url: "#intake"
+E       - link "Opportunities":
+E         - /url: "#opportunities"
+E       - link "Applications":
+E         - /url: "#applications"
+E       - link "Interventions":
+E         - /url: "#interventions"
+E       - paragraph: Intelligence
+E       - link "Communications":
+E         - /url: "#communications"
+E       - link "Discovery":
+E         - /url: "#discovery"
+E       - link "Candidate Intelligence":
+E         - /url: "#candidate"
+E       - link "Deadlines":
+E         - /url: "#deadlines"
+E       - link "Analytics":
+E         - /url: "#analytics"
+E       - paragraph: System
+E       - link "Settings":
+E         - /url: "#settings"
+E       - link "System Health":
+E         - /url: "#health"
+E     - button "Local workspace 127.0.0.1"
+E   - text: NEXUS
+E   - strong: Applications
+E   - button "Search HERMES": Search HERMES Ctrl K
+E   - button "Local mode"
+E   - main:
+E     - button "\u2190 Applications"
+E     - heading "Screening job" [level=1]
+E     - paragraph: Independent applicant fixture
+E     - text: Application prepared
+E     - link "Open manual handoff \u2197":
+E       - /url: https://applicants.independent.example/unknown/start
+E     - status:
+E       - text: Application inspect
+E       - progressbar
+E     - heading "Application review" [level=2]
+E     - button "Prepare application" [disabled]
+E     - term: Recruitment
+E     - definition: Prepared
+E     - term: Capability
+E     - definition: L3
+E     - term: Authorization
+E     - definition: No active approval
+E     - term: Destination
+E     - definition: https://applicants.independent.example/unknown/start
+E     - term: Candidate revision
+E     - definition: "1"
+E     - term: R�sum�
+E     - definition: Independent fictional role r�sum�
+E     - term: Eligibility
+E     - definition: Unknown
+E     - term: Compatibility
+E     - definition: Missing evidence
+E     - group: Required answers and evidence
+E     - group: Unresolved requirements
+E     - group: Supporting documents and drafts
+E     - group: Candidate fit and criteria
+E     - link "Export approved r�sum�":
+E       - /url: /api/application/1e815323-d36a-4146-905b-f4769699e5ff/resume
+E     - heading "Recruitment timeline" [level=2]
+E     - group: Source-backed lifecycle events
+E     - group: Execution history
+E     - group: Submission and owner evidence
+E     - text: Recruitment outcome
+E     - combobox "Recruitment outcome":
+E       - option "Employer acknowledged" [selected]
+E       - option "Assessment pending"
+E       - option "Assessment completed"
+E       - option "Interview requested"
+E       - option "Interview scheduled"
+E       - option "Interview completed"
+E       - option "Rejected"
+E       - option "Offer received"
+E       - option "Offer accepted"
+E       - option "Offer declined"
+E       - option "Withdrawn"
+E     - text: Owner evidence
+E     - textbox "Owner evidence":
+E       - /placeholder: What confirmed this?
+E     - button "Record recruitment outcome" [disabled]
+E     - heading "Browser operations" [level=2]
+E     - term: Browser permission
+E     - definition: permit-unknown
+E     - term: Last checkpoint
+E     - definition: No browser checkpoint
+E     - term: Next action
+E     - definition: Browser submit eligible after current manifest owner approval
+E     - button "Inspect application form" [disabled]
+E     - button "Pause" [disabled]
+E     - button "Cancel application" [disabled]
+E     - button "Check recorded submission evidence" [disabled]
+E     - heading "Manual outcome" [level=2]
+E     - text: Evidence source
+E     - textbox "Evidence source":
+E       - /placeholder: Employer portal or confirmation email
+E     - text: Reference
+E     - textbox "Reference"
+E     - button "Record owner-reported submission" [disabled]
+E     - heading "Related records" [level=2]
+E     - button "Open communications"
+E     - button "Discover alternatives" [disabled]
+=========================== short test summary info ===========================
+FAILED tests/test_m910_journey.py::test_one_controlled_dashboard_walkthrough
+1 failed, 1 passed in 65.06s (0:01:05)

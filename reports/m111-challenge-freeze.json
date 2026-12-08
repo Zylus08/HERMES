@@ -1,0 +1,18 @@
+{
+  "files": {
+    "m111_challenge_axon.tsv": {
+      "sha256": "fc2bd1803d0e75cbe1e5bf50897c8b15cf1216677602cbf8a7a27e90b1d5ea5e",
+      "annotations": 208
+    },
+    "m111_challenge_candidate.tsv": {
+      "sha256": "7860ae68ee34267b16068783ce9d9642149e35cd410baaefe8c5bfebcaad8af5",
+      "annotations": 208
+    },
+    "m111_challenge_screening.tsv": {
+      "sha256": "9b176f2305a9f7b27352d32303a75ef22505c6f80718df6f716d738066406266",
+      "annotations": 52
+    }
+  },
+  "frozen_before_evaluation_utc": "2026-12-07T15:10:34.032681+00:00",
+  "annotation_scope": "New manually authored phrasing and challenge expectations. Each file binds text and annotations. Single annotator."
+}

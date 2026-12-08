@@ -1,0 +1,209 @@
+category|decision|hard|facts|description
+year-after|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2028"}|Only applicants graduating after 2029 can start.
+year-after|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2029"}|Graduation after 2029 is a firm condition.
+year-after|SATISFIED|graduation_year|{"education.graduation_year":"2030"}|The 2030 hiring group is restricted to people graduating after 2029.
+year-after|SATISFIED|graduation_year|{"education.graduation_year":"2031"}|Only applicants graduating after 2029 can start.
+year-after|SATISFIED|graduation_year|{"education.graduation_year":"2030-01-19"}|Graduation after 2029 is a firm condition.
+year-after|UNKNOWN|graduation_year|{"education.graduation_year":"unconfirmed"}|The 2030 hiring group is restricted to people graduating after 2029.
+year-after|UNKNOWN|graduation_year|{}|Only applicants graduating after 2029 can start.
+year-after|SATISFIED|graduation_year|{"education.graduation_year":"2034"}|Graduation after 2029 is a firm condition.
+year-before|SATISFIED|graduation_year|{"education.graduation_year":"2028"}|Only applicants graduating before 2030 can enter this intake.
+year-before|SATISFIED|graduation_year|{"education.graduation_year":"2029"}|Applicants must graduate before 2030.
+year-before|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2030"}|We require graduation before 2030.
+year-before|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2031"}|Only applicants graduating before 2030 can enter this intake.
+year-before|SATISFIED|graduation_year|{"education.graduation_year":"2029-09-01"}|Applicants must graduate before 2030.
+year-before|UNKNOWN|graduation_year|{"education.graduation_year":"late"}|We require graduation before 2030.
+year-before|UNKNOWN|graduation_year|{}|Only applicants graduating before 2030 can enter this intake.
+year-before|SATISFIED|graduation_year|{"education.graduation_year":"2023"}|Applicants must graduate before 2030.
+year-alternatives|SATISFIED|graduation_year|{"education.graduation_year":"2027"}|This intake requires graduation in 2027 or 2031.
+year-alternatives|SATISFIED|graduation_year|{"education.graduation_year":"2031"}|Only the class of 2027 or 2031 is eligible.
+year-alternatives|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2028"}|Class of 2027 or 2031 is a hard condition.
+year-alternatives|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2030"}|This intake requires graduation in 2027 or 2031.
+year-alternatives|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2032"}|Only the class of 2027 or 2031 is eligible.
+year-alternatives|SATISFIED|graduation_year|{"education.graduation_year":"2027-05-12"}|Class of 2027 or 2031 is a hard condition.
+year-alternatives|UNKNOWN|graduation_year|{}|This intake requires graduation in 2027 or 2031.
+year-alternatives|SATISFIED|graduation_year|{"education.graduation_year":"2031-01-30"}|Only the class of 2027 or 2031 is eligible.
+year-interval|SATISFIED|graduation_year|{"education.graduation_year":"2028"}|Applicants must graduate between 2028 and 2031.
+year-interval|SATISFIED|graduation_year|{"education.graduation_year":"2031"}|The program is restricted to candidates graduating from 2028 through 2031.
+year-interval|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2027"}|A graduation year between 2028 and 2031 is mandatory.
+year-interval|NOT_SATISFIED|graduation_year|{"education.graduation_year":"2032"}|Applicants must graduate between 2028 and 2031.
+year-interval|SATISFIED|graduation_year|{"education.graduation_year":"2029"}|The program is restricted to candidates graduating from 2028 through 2031.
+year-interval|UNKNOWN|graduation_year|{}|A graduation year between 2028 and 2031 is mandatory.
+year-interval|UNKNOWN|graduation_year|{"education.graduation_year":"not dated"}|Applicants must graduate between 2028 and 2031.
+year-interval|SATISFIED|graduation_year|{"education.graduation_year":"2030"}|The program is restricted to candidates graduating from 2028 through 2031.
+availability-minimum|SATISFIED|duration_months|{"availability.duration_months":9}|Must be available for at least nine months of the internship.
+availability-minimum|SATISFIED|duration_months|{"availability.duration_months":12}|We require availability for a nine-month internship.
+availability-minimum|NOT_SATISFIED|duration_months|{"availability.duration_months":8}|An internship commitment of at least nine months is mandatory.
+availability-minimum|NOT_SATISFIED|duration_months|{"availability.duration_months":0}|Must be available for at least nine months of the internship.
+availability-minimum|SATISFIED|duration_months|{"availability.duration_months":10}|We require availability for a nine-month internship.
+availability-minimum|UNKNOWN|duration_months|{}|An internship commitment of at least nine months is mandatory.
+availability-minimum|UNKNOWN|duration_months|{"availability.duration_months":"spring"}|Must be available for at least nine months of the internship.
+availability-minimum|NOT_SATISFIED|duration_months|{"availability.duration_months":4}|We require availability for a nine-month internship.
+availability-exact|SATISFIED|duration_months|{"availability.exact_duration_months":8}|A contract commitment of exactly eight months is required.
+availability-exact|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":7}|Applicants must be available for an eight-month exact contract.
+availability-exact|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":9}|The internship requires a fixed eight-month period.
+availability-exact|UNKNOWN|duration_months|{"availability.duration_months":9}|A contract commitment of exactly eight months is required.
+availability-exact|UNKNOWN|duration_months|{"education.graduation_year":"2031"}|Applicants must be available for an eight-month exact contract.
+availability-exact|SATISFIED|duration_months|{"availability.exact_duration_months":8,"availability.duration_months":9}|The internship requires a fixed eight-month period.
+availability-exact|UNKNOWN|duration_months|{}|A contract commitment of exactly eight months is required.
+availability-exact|UNKNOWN|duration_months|{"availability.exact_duration_months":"probably eight"}|Applicants must be available for an eight-month exact contract.
+availability-maximum|SATISFIED|duration_months|{"availability.exact_duration_months":8}|The engagement requires availability for at most ten months of this contract.
+availability-maximum|SATISFIED|duration_months|{"availability.exact_duration_months":10}|Availability for no more than ten months is a firm contract condition.
+availability-maximum|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":11}|This contract requires committing up to ten months.
+availability-maximum|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":12}|The engagement requires availability for at most ten months of this contract.
+availability-maximum|UNKNOWN|duration_months|{}|Availability for no more than ten months is a firm contract condition.
+availability-maximum|SATISFIED|duration_months|{"availability.exact_duration_months":9.5}|This contract requires committing up to ten months.
+availability-maximum|NOT_SATISFIED|duration_months|{"availability.exact_duration_months":10.5}|The engagement requires availability for at most ten months of this contract.
+availability-maximum|SATISFIED|duration_months|{"availability.exact_duration_months":7}|Availability for no more than ten months is a firm contract condition.
+availability-dates|SATISFIED|start_date|{"availability.start_date":"2028-09-14"}|You must be available to start by 2028-09-15.
+availability-dates|SATISFIED|start_date|{"availability.start_date":"2028-09-15"}|The contract requires you to start before 2028-09-16.
+availability-dates|NOT_SATISFIED|start_date|{"availability.start_date":"2028-09-16"}|Must commence by 2028-09-15.
+availability-dates|NOT_SATISFIED|start_date|{"availability.start_date":"2028-10-01"}|You must be available to start by 2028-09-15.
+availability-dates|UNKNOWN|start_date|{}|The contract requires you to start before 2028-09-16.
+availability-dates|UNKNOWN|start_date|{"availability.start_date":"early September"}|Must commence by 2028-09-15.
+availability-dates|SATISFIED|start_date|{"availability.start_date":"2028-08-24"}|You must be available to start by 2028-09-15.
+availability-dates|UNKNOWN|start_date|{"availability.start_date":"invalid"}|The contract requires you to start before 2028-09-16.
+experience-bound|SATISFIED|experience|{"experience.years":4}|Applicants must have at least four years of professional experience.
+experience-bound|SATISFIED|experience|{"experience.years":5}|At least four years of relevant experience are required.
+experience-bound|NOT_SATISFIED|experience|{"experience.years":3.9}|This role requires four years of industry experience.
+experience-bound|NOT_SATISFIED|experience|{"experience.years":0}|Applicants must have at least four years of professional experience.
+experience-bound|SATISFIED|experience|{"experience.years":7}|At least four years of relevant experience are required.
+experience-bound|UNKNOWN|experience|{}|This role requires four years of industry experience.
+experience-bound|UNKNOWN|experience|{"experience.years":"some"}|Applicants must have at least four years of professional experience.
+experience-bound|NOT_SATISFIED|experience|{"experience.years":2}|At least four years of relevant experience are required.
+experience-discipline|UNKNOWN|experience|{"experience.years":8}|Requires two years of research experience in glaciology.
+experience-discipline|UNKNOWN|experience|{"research.0.summary":"Academic project involved sensors"}|Mandatory: five years of experience with microfluidic arrays.
+experience-discipline|UNKNOWN|experience|{"experience.years":5,"project.0.summary":"University field project"}|At least four years of experience in pediatric instrumentation are required.
+experience-discipline|UNKNOWN|experience|{}|Requires two years of research experience in glaciology.
+experience-discipline|UNKNOWN|experience|{"education.degree":"doctorate"}|Mandatory: five years of experience with microfluidic arrays.
+experience-discipline|UNKNOWN|experience|{"employment.start":"2020-01-01"}|At least four years of experience in pediatric instrumentation are required.
+experience-discipline|UNKNOWN|experience|{"experience.years":{"value":12,"verified":false}}|Requires two years of research experience in glaciology.
+experience-discipline|UNKNOWN|experience|{"experience.years":{"value":7,"context":"different project"}}|Mandatory: five years of experience with microfluidic arrays.
+degree|SATISFIED|degree|{"education.degree":"master"}|A bachelor's degree or higher is mandatory.
+degree|SATISFIED|degree|{"education.degree":"bachelor"}|We require a completed bachelor's degree.
+degree|SATISFIED|degree|{"education.degree":"BSc"}|Applicants must hold a bachelor's degree.
+degree|NOT_SATISFIED|degree|{"education.degree":"associate"}|A bachelor's degree or higher is mandatory.
+degree|SATISFIED|degree|{"education.degree":"doctorate"}|We require a completed bachelor's degree.
+degree|UNKNOWN|degree|{}|Applicants must hold a bachelor's degree.
+degree|UNKNOWN|degree|{"education.degree":"equivalency pending"}|A bachelor's degree or higher is mandatory.
+degree|UNKNOWN|degree|{"education.degree":"technician certificate"}|We require a completed bachelor's degree.
+mixed-degree-priority|SATISFIED|degree|{"education.degree":"master"}|Master's degree preferred, bachelor's degree required.
+mixed-degree-priority|SATISFIED|degree|{"education.degree":"bachelor"}|Doctorate is a bonus; a bachelor's degree is mandatory.
+mixed-degree-priority|SATISFIED|degree|{"education.degree":"BSc"}|A PhD is an advantage. We require a bachelor's degree.
+mixed-degree-priority|NOT_SATISFIED|degree|{"education.degree":"associate"}|Master's degree preferred, bachelor's degree required.
+mixed-degree-priority|SATISFIED|degree|{"education.degree":"doctorate"}|Doctorate is a bonus; a bachelor's degree is mandatory.
+mixed-degree-priority|UNKNOWN|degree|{}|A PhD is an advantage. We require a bachelor's degree.
+mixed-degree-priority|UNKNOWN|degree|{"education.degree":"not documented"}|Master's degree preferred, bachelor's degree required.
+mixed-degree-priority|SATISFIED|degree|{"education.degree":"MSc"}|Doctorate is a bonus; a bachelor's degree is mandatory.
+degree-or-experience|UNKNOWN|degree,experience|{"education.degree":"master","experience.years":10}|Requires a doctorate or five years of equivalent professional experience.
+degree-or-experience|UNKNOWN|degree,experience|{"education.degree":"doctorate"}|A doctorate or six years of industrial experience is mandatory.
+degree-or-experience|UNKNOWN|degree,experience|{"experience.years":6}|Candidates must have a PhD or three years of equivalent research experience.
+degree-or-experience|UNKNOWN|degree,experience|{"education.degree":"bachelor","experience.years":1}|Requires a doctorate or five years of equivalent professional experience.
+degree-or-experience|UNKNOWN|degree,experience|{}|A doctorate or six years of industrial experience is mandatory.
+degree-or-experience|UNKNOWN|degree,experience|{"education.degree":{"value":"doctorate","verified":false}}|Candidates must have a PhD or three years of equivalent research experience.
+degree-or-experience|UNKNOWN|degree,experience|{"education.degree":"bachelor"}|Requires a doctorate or five years of equivalent professional experience.
+degree-or-experience|UNKNOWN|degree,experience|{"project.0.summary":"Research experience"}|A doctorate or six years of industrial experience is mandatory.
+sponsorship-country|SATISFIED|work_authorization|{"work_authorization.germany.without-sponsorship":true}|Must be authorized to work in Germany without sponsorship.
+sponsorship-country|NOT_SATISFIED|work_authorization|{"work_authorization.germany.without-sponsorship":false}|Sponsorship is unavailable in Germany and the requirement is mandatory.
+sponsorship-country|UNKNOWN|work_authorization|{"work_authorization.germany":true}|Applicants must not require sponsorship in Germany.
+sponsorship-country|UNKNOWN|work_authorization|{"availability.location":"Berlin"}|Must be authorized to work in Germany without sponsorship.
+sponsorship-country|UNKNOWN|work_authorization|{"identity.nationality":"German"}|Sponsorship is unavailable in Germany and the requirement is mandatory.
+sponsorship-country|UNKNOWN|work_authorization|{}|Applicants must not require sponsorship in Germany.
+sponsorship-country|UNKNOWN|work_authorization|{"work_authorization.germany.without-sponsorship":{"value":true,"verified":false}}|Must be authorized to work in Germany without sponsorship.
+sponsorship-country|UNKNOWN|work_authorization|{"work_authorization.germany.without-sponsorship":{"value":true,"context":"previous employer"}}|Sponsorship is unavailable in Germany and the requirement is mandatory.
+auth-country|SATISFIED|work_authorization|{"work_authorization.canada":true}|You must have the right to work in Canada.
+auth-country|NOT_SATISFIED|work_authorization|{"work_authorization.canada":false}|Current work authorization for Canada is mandatory.
+auth-country|UNKNOWN|work_authorization|{"work_authorization.united-states":true}|Applicants must be authorized to work in Canada.
+auth-country|UNKNOWN|work_authorization|{"availability.location":"Toronto"}|You must have the right to work in Canada.
+auth-country|UNKNOWN|work_authorization|{"identity.nationality":"Canadian"}|Current work authorization for Canada is mandatory.
+auth-country|UNKNOWN|work_authorization|{}|Applicants must be authorized to work in Canada.
+auth-country|UNKNOWN|work_authorization|{"work_authorization.canada":{"value":true,"verified":false}}|You must have the right to work in Canada.
+auth-country|UNKNOWN|work_authorization|{"work_authorization.canada":{"value":false,"context":"earlier program"}}|Current work authorization for Canada is mandatory.
+skill-alternative|SATISFIED|skill_any|{"skills":["SQL"]}|Applicants must know SQL or Rust.
+skill-alternative|SATISFIED|skill_any|{"skills":["Rust"]}|SQL or Rust is a hard requirement.
+skill-alternative|SATISFIED|skill_any|{"skills":["SQL","Rust"]}|We require SQL or Rust proficiency.
+skill-alternative|UNKNOWN|skill_any|{"skills":["PostgreSQL"]}|Applicants must know SQL or Rust.
+skill-alternative|UNKNOWN|skill_any|{"skills":["C++"]}|SQL or Rust is a hard requirement.
+skill-alternative|UNKNOWN|skill_any|{"skills":[]}|We require SQL or Rust proficiency.
+skill-alternative|UNKNOWN|skill_any|{}|Applicants must know SQL or Rust.
+skill-alternative|SATISFIED|skill_any|{"skills":["Rust","Pascal"]}|SQL or Rust is a hard requirement.
+skill-conjunction|UNKNOWN|skill|{"skills":["Kotlin"]}|Applicants must know Kotlin and Python.
+skill-conjunction|UNKNOWN|skill|{"skills":["Python"]}|Kotlin and Python are required together.
+skill-conjunction|SATISFIED|skill|{"skills":["Kotlin","Python"]}|We require both Kotlin and Python.
+skill-conjunction|SATISFIED|skill|{"skills":["Kotlin","Python","Git"]}|Applicants must know Kotlin and Python.
+skill-conjunction|UNKNOWN|skill|{"skills":["Java","TypeScript"]}|Kotlin and Python are required together.
+skill-conjunction|UNKNOWN|skill|{"skills":[]}|We require both Kotlin and Python.
+skill-conjunction|UNKNOWN|skill|{}|Applicants must know Kotlin and Python.
+skill-conjunction|SATISFIED|skill|{"skills":["Python","KOTLIN"]}|Kotlin and Python are required together.
+skill-go|UNKNOWN|skill|{"skills":["Go"]}|We require Rust and Go.
+skill-go|UNKNOWN|skill|{"skills":["Rust"]}|Go proficiency and Rust are mandatory.
+skill-go|SATISFIED|skill|{"skills":["Go","Rust"]}|Must be able to use both Rust and Go.
+skill-go|SATISFIED|skill|{"skills":["Go","Rust","C++"]}|We require Rust and Go.
+skill-go|UNKNOWN|skill|{"skills":["Java"]}|Go proficiency and Rust are mandatory.
+skill-go|UNKNOWN|skill|{"skills":[]}|Must be able to use both Rust and Go.
+skill-go|UNKNOWN|skill|{}|We require Rust and Go.
+skill-go|SATISFIED|skill|{"skills":["golang","Rust"]}|Go proficiency and Rust are mandatory.
+orthogonal|NOT_SATISFIED|skill,degree|{"education.degree":"associate","skills":["spark"]}|Must know Spark. A bachelor's degree is required.
+orthogonal|SATISFIED|skill,degree|{"education.degree":"bachelor","skills":["Spark"]}|Requirements: Spark; bachelor's degree.
+orthogonal|SATISFIED|skill,degree|{"education.degree":"master","skills":["PySpark"]}|A bachelor's degree is mandatory. Applicants must use Spark.
+orthogonal|NOT_SATISFIED|skill,degree|{"education.degree":"associate"}|Must know Spark. A bachelor's degree is required.
+orthogonal|UNKNOWN|skill,degree|{"education.degree":"doctorate"}|Requirements: Spark; bachelor's degree.
+orthogonal|UNKNOWN|skill,degree|{"skills":["Spark"]}|A bachelor's degree is mandatory. Applicants must use Spark.
+orthogonal|UNKNOWN|skill,degree|{}|Must know Spark. A bachelor's degree is required.
+orthogonal|UNKNOWN|skill,degree|{"education.degree":"bachelor","skills":["Pandas"]}|Requirements: Spark; bachelor's degree.
+onsite|NOT_SATISFIED|work_mode|{"availability.work_mode":"remote"}|The role requires on-site availability.
+onsite|NOT_SATISFIED|work_mode|{"availability.work_mode":"hybrid"}|Onsite work is mandatory.
+onsite|SATISFIED|work_mode|{"availability.work_mode":"onsite"}|Applicants must accept an onsite arrangement.
+onsite|SATISFIED|work_mode|{"availability.work_mode":"on-site"}|The role requires on-site availability.
+onsite|SATISFIED|work_mode|{"availability.work_mode":["remote","onsite"]}|Onsite work is mandatory.
+onsite|UNKNOWN|work_mode|{}|Applicants must accept an onsite arrangement.
+onsite|NOT_SATISFIED|work_mode|{"availability.work_mode":"flexible"}|The role requires on-site availability.
+onsite|SATISFIED|work_mode|{"availability.work_mode":"onsite"}|Onsite work is mandatory.
+city|SATISFIED|location|{"availability.location":"Porto"}|Applicants must reside in Porto.
+city|NOT_SATISFIED|location|{"availability.location":"Lisbon"}|The applicant must be located in Porto.
+city|SATISFIED|location|{"availability.location":"portO"}|Work in Porto is mandatory.
+city|SATISFIED|location|{"availability.location":["Porto","Lisbon"]}|Applicants must reside in Porto.
+city|UNKNOWN|location|{}|The applicant must be located in Porto.
+city|NOT_SATISFIED|location|{"availability.location":"specified later"}|Work in Porto is mandatory.
+city|NOT_SATISFIED|location|{"availability.location":"Braga"}|Applicants must reside in Porto.
+city|NOT_SATISFIED|location|{"availability.location":"Matosinhos"}|The applicant must be located in Porto.
+no-remote|SATISFIED|work_mode|{"availability.work_mode":"onsite"}|The successful candidate must accept a role that is not remote.
+no-remote|NOT_SATISFIED|work_mode|{"availability.work_mode":"remote"}|Remote cannot be offered; the job requires onsite availability.
+no-remote|NOT_SATISFIED|work_mode|{"availability.work_mode":"hybrid"}|Working onsite is mandatory; remote is an optional policy topic.
+no-remote|UNKNOWN|work_mode|{"availability.work_mode":["remote","onsite"]}|The successful candidate must accept a role that is not remote.
+no-remote|UNKNOWN|work_mode|{}|Remote cannot be offered; the job requires onsite availability.
+no-remote|NOT_SATISFIED|work_mode|{"availability.work_mode":"remote"}|Working onsite is mandatory; remote is an optional policy topic.
+no-remote|SATISFIED|work_mode|{"availability.work_mode":"onsite"}|The successful candidate must accept a role that is not remote.
+no-remote|SATISFIED|work_mode|{"availability.work_mode":"onsite"}|Remote cannot be offered; the job requires onsite availability.
+unsupported|UNKNOWN|unclassified|{}|Applicants must satisfy a special recent-project waiver.
+unsupported|UNKNOWN|unclassified|{"education.degree":"doctorate"}|A weighted lab-readiness accreditation is mandatory.
+unsupported|UNKNOWN|unclassified|{"project.0.summary":"Lab work"}|The role requires the team allocation endorsement.
+unsupported|UNKNOWN|unclassified|{"skills":["python"]}|Applicants must satisfy a special recent-project waiver.
+unsupported|UNKNOWN|unclassified|{"experience.years":9}|A weighted lab-readiness accreditation is mandatory.
+unsupported|UNKNOWN|unclassified|{"availability.location":"London"}|The role requires the team allocation endorsement.
+unsupported|UNKNOWN|unclassified|{"work_authorization.canada":true}|Applicants must satisfy a special recent-project waiver.
+unsupported|UNKNOWN|unclassified|{"research.0.summary":"Unrelated report"}|A weighted lab-readiness accreditation is mandatory.
+conditional-exception|UNKNOWN|skill|{"skills":["Bash"]}|Applicants must know Bash unless they are in the training cohort.
+conditional-exception|UNKNOWN|skill|{"skills":["Terraform"]}|Terraform is required except when the hiring team waives it.
+conditional-exception|UNKNOWN|skill|{"skills":["Kubernetes"]}|A candidate must have Kubernetes only if assigned to production.
+conditional-exception|UNKNOWN|skill|{"skills":["Bash","Terraform","Kubernetes"]}|Applicants must know Bash unless they are in the training cohort.
+conditional-exception|UNKNOWN|skill|{"skills":[]}|Terraform is required except when the hiring team waives it.
+conditional-exception|UNKNOWN|skill|{}|A candidate must have Kubernetes only if assigned to production.
+conditional-exception|UNKNOWN|skill|{"skills":["Linux"]}|Applicants must know Bash unless they are in the training cohort.
+conditional-exception|UNKNOWN|skill|{"skills":["Terraform","Kubernetes"]}|Terraform is required except when the hiring team waives it.
+explicit-date-alternates|NOT_SATISFIED|start_date|{"availability.start_date":"2029-01-03"}|The candidate must start on 2029-01-04.
+explicit-date-alternates|SATISFIED|start_date|{"availability.start_date":"2029-01-04"}|Must be able to begin on 2029-01-04.
+explicit-date-alternates|NOT_SATISFIED|start_date|{"availability.start_date":"2029-01-05"}|Available to commence on 2029-01-04 is required.
+explicit-date-alternates|UNKNOWN|start_date|{}|The candidate must start on 2029-01-04.
+explicit-date-alternates|UNKNOWN|start_date|{"availability.start_date":"unknown"}|Must be able to begin on 2029-01-04.
+explicit-date-alternates|NOT_SATISFIED|start_date|{"availability.start_date":"2029-01-22"}|Available to commence on 2029-01-04 is required.
+explicit-date-alternates|SATISFIED|start_date|{"availability.start_date":"2029-01-04"}|The candidate must start on 2029-01-04.
+explicit-date-alternates|NOT_SATISFIED|start_date|{"availability.start_date":"2028-01-04"}|Must be able to begin on 2029-01-04.
+experience-maximum|SATISFIED|experience|{"experience.years":3}|Applicants must have no more than three years of industry experience.
+experience-maximum|SATISFIED|experience|{"experience.years":2}|Experience of at most three years is a firm condition.
+experience-maximum|NOT_SATISFIED|experience|{"experience.years":4}|We require experience capped at a maximum of three years.
+experience-maximum|SATISFIED|experience|{"experience.years":0}|Applicants must have no more than three years of industry experience.
+experience-maximum|NOT_SATISFIED|experience|{"experience.years":5}|Experience of at most three years is a firm condition.
+experience-maximum|UNKNOWN|experience|{}|We require experience capped at a maximum of three years.
+experience-maximum|UNKNOWN|experience|{"experience.years":"early career"}|Applicants must have no more than three years of industry experience.
+experience-maximum|SATISFIED|experience|{"experience.years":1}|Experience of at most three years is a firm condition.

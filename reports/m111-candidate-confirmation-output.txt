@@ -1,0 +1,21 @@
+{
+  "cases": 208,
+  "correct": 203,
+  "expected_outcomes": {
+    "UNKNOWN": 99,
+    "SATISFIED": 64,
+    "NOT_SATISFIED": 45
+  },
+  "actual_outcomes": {
+    "UNKNOWN": 104,
+    "SATISFIED": 59,
+    "NOT_SATISFIED": 45
+  },
+  "false_eligibility": 0,
+  "false_ineligibility": 0,
+  "automatic_decisions": 104,
+  "unknown_accuracy": 1.0,
+  "requirement_precision": 0.961039,
+  "requirement_recall": 0.991071,
+  "unsupported_fact_references": 0
+}
